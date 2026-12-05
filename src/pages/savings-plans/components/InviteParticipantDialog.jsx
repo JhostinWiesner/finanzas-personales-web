@@ -6,6 +6,7 @@ import useForm from '../../../hooks/useForm';
 import useNotification from '../../../hooks/useNotification';
 import FormDialog from '../../../components/FormDialog';
 import { getErrorMessage, getFieldErrors } from '../../../utils/apiError';
+import MoneyField from '../../../components/MoneyField';
 
 const EMPTY_VALUES = { inviteeEmail: '', individualGoal: '' };
 const GOAL_ERROR = 'El monto debe ser mayor que cero.';
@@ -91,11 +92,10 @@ export default function InviteParticipantDialog({ planId, onClose, onSaved }) {
           error={Boolean(errors.inviteeEmail)} helperText={errors.inviteeEmail} disabled={submitting}
           required autoFocus autoComplete="off"
         />
-        <TextField
-          label="Meta individual" name="individualGoal" type="number" value={values.individualGoal}
+        <MoneyField
+          label="Meta individual" name="individualGoal" value={values.individualGoal}
           onChange={handleChange} error={Boolean(errors.individualGoal)}
           helperText={errors.individualGoal ?? 'Opcional'} disabled={submitting}
-          slotProps={{ htmlInput: { min: 0, step: '0.01' } }}
         />
       </Stack>
     </FormDialog>

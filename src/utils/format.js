@@ -101,3 +101,15 @@ export function currentMonthInBogota(now = new Date()) {
   const { year, month } = bogotaParts(now);
   return { month: Number(month), year: Number(year) };
 }
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Días entre hoy (Bogotá) y una fecha 'yyyy-MM-dd': negativo si ya pasó, 0 si es hoy. */
+export function daysFromToday(isoDate, now = new Date()) {
+  if (!isoDate) {
+    return null;
+  }
+  const today = Date.parse(`${todayInBogota(now)}T00:00:00Z`);
+  const target = Date.parse(`${isoDate}T00:00:00Z`);
+  return Math.round((target - today) / DAY_MS);
+}

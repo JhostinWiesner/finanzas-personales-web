@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { TextField } from '@mui/material';
 
 import * as savingsPlanService from '../../../services/savingsPlanService';
 import useForm from '../../../hooks/useForm';
 import useNotification from '../../../hooks/useNotification';
 import FormDialog from '../../../components/FormDialog';
 import { getErrorMessage, getFieldErrors } from '../../../utils/apiError';
+import MoneyField from '../../../components/MoneyField';
 
 /** Valor inicial: vacío si no tiene meta (el backend manda `null`). */
 function toFormValues(participant) {
@@ -65,11 +65,11 @@ export default function ParticipantGoalDialog({ planId, participant, onClose, on
       submitting={submitting}
       error={formError}
     >
-      <TextField
-        label="Meta individual" name="individualGoal" type="number" value={values.individualGoal}
+      <MoneyField
+        label="Meta individual" name="individualGoal" value={values.individualGoal}
         onChange={handleChange} error={Boolean(errors.individualGoal)}
         helperText={errors.individualGoal ?? 'Déjalo vacío para quitar la meta.'} disabled={submitting}
-        fullWidth autoFocus slotProps={{ htmlInput: { min: 0, step: '0.01' } }}
+        fullWidth autoFocus
       />
     </FormDialog>
   );

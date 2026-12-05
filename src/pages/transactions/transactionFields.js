@@ -8,14 +8,24 @@ export function accountOptions(accounts, selectedId) {
   return toOptions(accounts.filter((account) => account.status === 'A' || account.id === selectedId));
 }
 
+// Opciones de categoría con su tipo (I/G), para que el formulario las filtre por Gasto / Ingreso.
+const categoryOptions = (categories) => categories.map(({ id, name, type }) => ({ value: id, label: name, type }));
+
 export function catalogFields(accounts, categories, selectedId) {
   return [
+    TYPE_FIELD,
     { name: 'financialAccountId', label: 'Cuenta', required: true, options: accountOptions(accounts, selectedId) },
-    { name: 'categoryId', label: 'Categoría', required: true, options: toOptions(categories) },
+    { name: 'categoryId', label: 'Categoría', required: true, options: categoryOptions(categories), byType: true },
   ];
 }
 
-export const AMOUNT_FIELD = { name: 'amount', label: 'Monto', type: 'number', required: true };
+// Tipo inicial: el de la categoría que ya tiene la fila; si no, Gasto.
+export function categoryTypeOf(categories, row) {
+  return row?.categoryType ?? categories.find((category) => category.id === row?.categoryId)?.type ?? 'G';
+}
+
+export const TYPE_FIELD = { name: 'categoryType', kind: 'categoryType' };
+export const AMOUNT_FIELD = { name: 'amount', label: 'Monto', type: 'money', required: true };
 export const DATE_FIELD = { name: 'date', label: 'Fecha', type: 'date', required: true };
 export const DESCRIPTION_FIELD = { name: 'description', label: 'Descripción' };
 export const RECEIPT_FIELD = { name: 'receiptImage', label: 'Referencia del comprobante' };
@@ -32,8 +42,10 @@ export function transactionValues(row = {}) {
 }
 
 export function transactionBody(values) {
+  // categoryType solo filtra el formulario: el backend deduce el tipo de la categoría.
+  const { categoryType, ...rest } = values;
   return {
-    ...values,
+    ...rest,
     financialAccountId: Number(values.financialAccountId) || null,
     categoryId: Number(values.categoryId) || null,
     amount: values.amount === '' ? null : Number(values.amount),

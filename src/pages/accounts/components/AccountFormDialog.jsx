@@ -10,6 +10,7 @@ import ErrorAlert from '../../../components/ErrorAlert';
 import FormDialog from '../../../components/FormDialog';
 import { ACCOUNT_STATUSES } from '../../../constants/domainCodes';
 import { getErrorMessage, getFieldErrors } from '../../../utils/apiError';
+import MoneyField from '../../../components/MoneyField';
 
 const EMPTY_VALUES = { accountTypeId: '', name: '', initialBalance: '', status: 'A' };
 const STATUS_OPTIONS = Object.entries(ACCOUNT_STATUSES);
@@ -189,17 +190,15 @@ export default function AccountFormDialog({ account = null, onClose, onSaved }) 
             ))}
           </TextField>
         ) : (
-          <TextField
+          <MoneyField
             label="Saldo inicial"
             name="initialBalance"
-            type="number"
             value={values.initialBalance}
             onChange={handleChange}
             error={Boolean(errors.initialBalance)}
             helperText={errors.initialBalance}
             disabled={submitting}
             required
-            slotProps={{ htmlInput: { min: 0, step: '0.01' } }}
           />
         )}
       </Stack>

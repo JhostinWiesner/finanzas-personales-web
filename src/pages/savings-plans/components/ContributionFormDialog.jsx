@@ -9,6 +9,7 @@ import useNotification from '../../../hooks/useNotification';
 import FormDialog from '../../../components/FormDialog';
 import { getErrorMessage, getFieldErrors } from '../../../utils/apiError';
 import { todayInBogota } from '../../../utils/format';
+import MoneyField from '../../../components/MoneyField';
 
 /** Solo lo obvio, con los mensajes del backend (RN-13). Sin cuentas que elegir, no se llama al API (CA-29). */
 function validate(values) {
@@ -116,10 +117,10 @@ export default function ContributionFormDialog({ planId, onClose, onSaved }) {
           value={values.financialAccountId} onChange={handleChange} error={errors.financialAccountId}
           accounts={activeAccounts} loading={accountsFetch.loading} disabled={submitting}
         />
-        <TextField
-          label="Monto" name="amount" type="number" value={values.amount} onChange={handleChange}
+        <MoneyField
+          label="Monto" name="amount" value={values.amount} onChange={handleChange}
           error={Boolean(errors.amount)} helperText={errors.amount} disabled={submitting}
-          required slotProps={{ htmlInput: { min: 0, step: '0.01' } }}
+          required
         />
         <TextField
           label="Fecha" name="date" type="date" value={values.date} onChange={handleChange}

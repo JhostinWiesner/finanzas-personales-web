@@ -8,6 +8,7 @@ import FormDialog from '../../../components/FormDialog';
 import { SAVINGS_PLAN_SHARED } from '../../../constants/domainCodes';
 import { getErrorMessage, getFieldErrors } from '../../../utils/apiError';
 import { todayInBogota } from '../../../utils/format';
+import MoneyField from '../../../components/MoneyField';
 
 const EMPTY_VALUES = { name: '', description: '', targetAmount: '', targetDate: '', shared: 'N' };
 const SHARED_OPTIONS = Object.entries(SAVINGS_PLAN_SHARED);
@@ -122,10 +123,10 @@ export default function SavingsPlanFormDialog({ plan = null, onClose, onSaved })
           error={Boolean(errors.description)} helperText={errors.description} disabled={submitting}
           multiline minRows={2} slotProps={{ htmlInput: { maxLength: 255 } }}
         />
-        <TextField
-          label="Meta" name="targetAmount" type="number" value={values.targetAmount} onChange={handleChange}
+        <MoneyField
+          label="Meta" name="targetAmount" value={values.targetAmount} onChange={handleChange}
           error={Boolean(errors.targetAmount)} helperText={errors.targetAmount} disabled={submitting}
-          required slotProps={{ htmlInput: { min: 0, step: '0.01' } }}
+          required
         />
         <TextField
           label="Fecha objetivo" name="targetDate" type="date" value={values.targetDate} onChange={handleChange}
