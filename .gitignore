@@ -25,3 +25,6 @@ dist-ssr
 
 # Variables de entorno locales
 .env
+
+# Paquetes de despliegue
+*.war
