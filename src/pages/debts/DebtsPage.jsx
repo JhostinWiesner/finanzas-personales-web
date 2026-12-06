@@ -14,6 +14,7 @@ import PageHeader from '../../components/PageHeader';
 import { DEBT_STATUSES, DEBT_TYPES, getCodeInfo } from '../../constants/domainCodes';
 import { hasPermission, PERMISSIONS } from '../../utils/authorities';
 import { formatDate } from '../../utils/format';
+import DebtCard from './components/DebtCard';
 import DebtFilters from './components/DebtFilters';
 import DebtFormDialog from './components/DebtFormDialog';
 import DebtSummary from './components/DebtSummary';
@@ -39,6 +40,24 @@ const EMPTY_FILTERS = { type: '', status: '' };
 function applyFilters(debts, filters) {
   return (debts ?? []).filter(
     (debt) => (!filters.type || debt.type === filters.type) && (!filters.status || debt.status === filters.status),
+  );
+}
+
+function DebtsList({ debts, loading, filters, onFiltersChange, onOpen }) {
+  const filtered = Boolean(filters.type || filters.status);
+  return (
+    <>
+      <DebtFilters filters={filters} onChange={onFiltersChange} />
+      <DataTable
+        columns={COLUMNS}
+        rows={applyFilters(debts, filters)}
+        loading={loading}
+        emptyMessage="No hay deudas con estos filtros."
+        emptyAction={filtered ? <Button onClick={() => onFiltersChange(EMPTY_FILTERS)}>Quitar filtros</Button> : undefined}
+        onRowClick={(row) => onOpen(row.id)}
+        renderCard={(row, { onClick }) => <DebtCard debt={row} onClick={onClick} />}
+      />
+    </>
   );
 }
 
@@ -84,16 +103,7 @@ export default function DebtsPage() {
       {error ? <ErrorAlert error={error} onRetry={reload} /> : null}
       {hasNoDebts ? <EmptyState message="Aún no tienes deudas registradas" action={createButton} /> : null}
       {showTable ? (
-        <>
-          <DebtFilters filters={filters} onChange={setFilters} />
-          <DataTable
-            columns={COLUMNS}
-            rows={applyFilters(debts, filters)}
-            loading={loading}
-            emptyMessage="No hay deudas con estos filtros."
-            onRowClick={(row) => openDebt(row.id)}
-          />
-        </>
+        <DebtsList debts={debts} loading={loading} filters={filters} onFiltersChange={setFilters} onOpen={openDebt} />
       ) : null}
       {createOpen ? <DebtFormDialog onClose={() => setCreateOpen(false)} onSaved={handleCreated} /> : null}
     </>

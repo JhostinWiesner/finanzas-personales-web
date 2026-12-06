@@ -63,5 +63,6 @@ No hay cuenta semilla con la **moneda pendiente**: se crea asignando el rol `USE
 | `ui-polish` | Revisión visual transversal contra el requisito 8 y recorrido completo con USER, ADMIN y sin permisos. | Todos | todos los anteriores |
 | `personal-edition` | Edición personal: registro con moneda base, montos en la moneda de la sesión, moneda pendiente y retiro de los catálogos que ya no se administran. | A — Jhostin | backend `personal-edition`, `ui-polish` |
 | `brand-theme` | Identidad visual Squared²: paleta grafito y lima, fuente Outfit, tema claro/oscuro y barra superior sin recortes. | A — Jhostin | `personal-edition` |
+| `list-patterns` | Filtros segmentados reutilizables y tarjetas en celular dentro de `DataTable` para todos los listados. | A — Jhostin | `brand-theme` |
 
 Cómo se repartió y se integra el trabajo: [`CONTRIBUTING.md`](../../CONTRIBUTING.md).

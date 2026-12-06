@@ -1,12 +1,13 @@
-import { MenuItem, Stack, Tab, Tabs, TextField } from '@mui/material';
+import { Stack, Tab, Tabs } from '@mui/material';
 
-import { CATEGORY_TYPES } from '../../../constants/domainCodes';
+import SegmentedFilter from '../../../components/SegmentedFilter';
+import { CATEGORY_TYPES, codeFilterOptions } from '../../../constants/domainCodes';
 
-const TYPE_OPTIONS = Object.entries(CATEGORY_TYPES);
-const TYPE_SELECT_SX = { minWidth: 160 };
+const TYPE_OPTIONS = codeFilterOptions(CATEGORY_TYPES, ['G', 'I']);
 
 /**
- * Filtros de categorías: pestañas por alcance (todas, propias, globales) y selector por tipo (I/G).
+ * Filtros de categorías: pestañas por alcance (todas, propias, globales) y filtro segmentado por tipo (I/G).
+ * En el celular van en dos filas (C-04).
  * Responsable: Juan José (Persona B)
  * Props: scope ('all' | 'own' | 'global'), type ('' | 'I' | 'G'), onScopeChange, onTypeChange,
  *        globalOnly (false; ADMIN sin FINANCE_WRITE: no tiene categorías propias, así que no hay pestañas)
@@ -25,19 +26,8 @@ export default function CategoryFilters({ scope, type, onScopeChange, onTypeChan
           <Tab label="Globales" value="global" />
         </Tabs>
       )}
-      <TextField
-        select
-        size="small"
-        label="Tipo"
-        value={type}
-        onChange={(event) => onTypeChange(event.target.value)}
-        sx={TYPE_SELECT_SX}
-      >
-        <MenuItem value="">Todos</MenuItem>
-        {TYPE_OPTIONS.map(([code, info]) => (
-          <MenuItem key={code} value={code}>{info.label}</MenuItem>
-        ))}
-      </TextField>
+      <SegmentedFilter value={type} onChange={onTypeChange} options={TYPE_OPTIONS} allLabel="Todos"
+        aria-label="Tipo de categoría" />
     </Stack>
   );
 }
