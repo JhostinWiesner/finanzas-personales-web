@@ -9,7 +9,7 @@
 | **Rutas y layouts** | `ProtectedRoute`, `AppLayout`, `AuthLayout` | — | — |
 | **Componentes** | `LoadingButton`, `ErrorAlert`, `EmptyState` | `DataTable`, `FormDialog`, `ConfirmDialog` | `PageHeader`, `StatCard`, `MoneyText`, `ChartCard` |
 | **Servicios** | `auth`, `catalog`, `profile` | `account`, `category`, `transaction`, `recurring`, `budget` | `debt`, `savingsPlan`, `report` |
-| **Páginas** | Login, Registro, Perfil, 403/404, Admin: Monedas, Programas, Tipos de cuenta | Cuentas, Categorías, Movimientos, Recurrentes, Presupuestos | Deudas y detalle, Planes de ahorro, detalle e invitaciones, Inicio (dashboard), Reportes |
+| **Páginas** | Login, Registro, Perfil, 403/404, Admin: Tipos de cuenta | Cuentas, Categorías, Movimientos, Recurrentes, Presupuestos | Deudas y detalle, Planes de ahorro, detalle e invitaciones, Inicio (dashboard), Reportes |
 
 ## Fases
 

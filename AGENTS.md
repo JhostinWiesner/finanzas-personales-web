@@ -4,7 +4,7 @@
 
 ## Proyecto
 
-Finanzas Personales — Frontend (Universidad Icesi, Computación en Internet 2, último taller): SPA en React que consume el API REST con JWT del backend en Spring Boot.
+Finanzas Personales — Frontend (proyecto personal de portafolio): SPA en React que consume el API REST con JWT del backend en Spring Boot.
 React 19 + Vite 8, React Router 8 (`react-router`), Axios, Material UI 9, MUI X Charts, ESLint 10.
 Backend: repositorio hermano `../finanzas-personales` (API en `http://localhost:8080/finanzas-personales/rest`). Frontend en `http://localhost:5173`.
 
@@ -24,10 +24,10 @@ Backend: repositorio hermano `../finanzas-personales` (API en `http://localhost:
 
 | Archivo | Descripción |
 |---------|-------------|
-| [`memory/prd.md`](.claude/memory/prd.md) | Propósito, roles, usuarios semilla, rúbrica del taller, backlog de features y responsables. |
+| [`memory/prd.md`](.claude/memory/prd.md) | Propósito, roles, usuarios semilla, requisitos de calidad, backlog de features y responsables. |
 | [`memory/architecture.md`](.claude/memory/architecture.md) | Capas y carpetas de `src/`, rutas y su protección, sesión y token JWT, estado global, manejo de errores de `ProblemDetail` y contrato con el backend. |
 | [`memory/conventions.md`](.claude/memory/conventions.md) | Nombres, componentes, hooks, servicios, formularios, errores, autorización en la UI, diseño, códigos del dominio, ESLint, verificación y git. |
-| [`memory/professor-s14-s16.md`](.claude/memory/professor-s14-s16.md) | Guía obligatoria del profesor (S14 React, S15 Hooks y Router, S16 Axios, guardas, Context y despliegue): patrones, prohibiciones y cómo citarlos al explicar el código. |
+| [`memory/professor-s14-s16.md`](.claude/memory/professor-s14-s16.md) | Guía obligatoria de patrones de React (base, hooks y router, Axios, guardas, Context y despliegue): patrones, prohibiciones y cómo citarlos al explicar el código. |
 
 Fuentes de verdad del dominio y del API (en el backend): `../finanzas-personales/docs/modelo_datos.md` (reglas `RFxx`), `../finanzas-personales/.claude/specs/` y `../finanzas-personales/.claude/plan/` (contrato de cada endpoint) y Swagger (`/finanzas-personales/swagger-ui.html`).
 

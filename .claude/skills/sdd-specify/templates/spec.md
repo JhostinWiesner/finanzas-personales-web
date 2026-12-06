@@ -10,7 +10,7 @@
 
 ## 1. Contexto y objetivo
 
-<Qué podrá hacer la persona usuaria en la interfaz y qué requisito del taller cubre. 3–5 líneas.>
+<Qué podrá hacer la persona usuaria en la interfaz y qué requisito de calidad cubre. 3–5 líneas.>
 
 ## 2. Actores y visibilidad
 
@@ -18,7 +18,7 @@
 |-------|---------------|--------------------------|
 | USER | `FINANCE_READ` / `FINANCE_WRITE` / `SAVINGS_MANAGE` | <...> |
 | ADMIN | `ADMIN` | <...> |
-| Sin permisos (`sin.permisos@icesi.edu.co`) | — | <redirección a `/forbidden` / 403> |
+| Sin permisos (`sin.permisos@example.com`) | — | <redirección a `/forbidden` / 403> |
 
 ## 3. Historias de usuario
 
