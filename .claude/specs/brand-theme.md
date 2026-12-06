@@ -4,7 +4,7 @@
 |-------|-------|
 | Slug | `brand-theme` |
 | Responsable | A — Jhostin |
-| Estado | Borrador |
+| Estado | Clarificada |
 | Última actualización | 2026-12-05 |
 | Fuentes | `src/theme/theme.js`, `src/layouts/AppLayout.jsx`, `UserMenu.jsx`, `AuthBrand.jsx`, `index.html`, `public/favicon.svg`, `README.md`; `conventions.md` (§Diseño); `specs/ui-polish.md` (contraste, colores con significado). No consume endpoints. |
 
@@ -37,7 +37,7 @@ Como visitante quiero ver una marca clara para recordar la app.
 - **CA-01** — Dado cualquier lugar donde hoy dice «Finanzas Personales» (barra superior, `AuthBrand`, `<title>`, README, `AGENTS.md`, `.claude/memory`), cuando se revisa, entonces dice **Squared²**. En identificadores técnicos (rutas, nombres de archivo, `base` de Vite, nombre del WAR) **no** se cambia nada (ver Fuera de alcance).
 - **CA-02** — Dado el logo, cuando se muestra, entonces es un componente `BrandLogo` reutilizable: un ícono cuadrado (marca propia en SVG, no un ícono de MUI) y la palabra «Squared» con el «²» en el color de acento (lima), como superíndice real (`<sup>`), y con `aria-label="Squared²"`.
 - **CA-03** — Dado el `<title>` del documento, cuando se carga la app, entonces es «Squared²», y la pestaña muestra un favicon nuevo con la misma marca cuadrada.
-- **CA-04** — Dado el panel de bienvenida del login (escritorio), cuando se ve, entonces muestra `BrandLogo` y un lema corto debajo (P-01), con los cuatro puntos actuales.
+- **CA-04** — Dado el panel de bienvenida del login (escritorio), cuando se ve, entonces muestra `BrandLogo` y el lema «Tus cuentas, cuadradas.» debajo, con los cuatro puntos actuales.
 
 ### HU-02: Una paleta y una fuente propias
 Como persona usuaria quiero una interfaz con personalidad, cómoda de leer.
@@ -57,7 +57,7 @@ Como persona usuaria quiero usar la app en modo oscuro de noche.
 **Criterios de aceptación**
 
 - **CA-11** — Dado el tema, cuando se construye, entonces usa `createTheme({ cssVariables: { colorSchemeSelector: 'class' }, colorSchemes: { light, dark } })` de MUI 9, y los componentes siguen leyendo `theme.palette.*` sin saber en qué modo están.
-- **CA-12** — Dada la barra superior y la pantalla de acceso, cuando se ven, entonces tienen un `IconButton` (sol/luna) con `aria-label` «Cambiar a tema oscuro» / «Cambiar a tema claro» que usa `useColorScheme()`.
+- **CA-12** — Dado el selector de tema (`ThemeToggle`: `IconButton` sol/luna con `aria-label` «Cambiar a tema oscuro» / «Cambiar a tema claro», que usa `useColorScheme()`), cuando se ve, entonces: en la barra desde `sm` aparece como ícono; en `xs` aparece como ítem dentro del menú de usuario (CA-16, CA-18); y en login y registro (sin menú de usuario) aparece siempre como ícono, en cualquier ancho.
 - **CA-13** — Dada la primera visita, cuando no hay elección guardada, entonces el modo sigue al sistema operativo (`defaultMode: 'system'`); al elegir uno, se recuerda en el navegador entre visitas (lo hace MUI con `localStorage`).
 - **CA-14** — Dada una recarga en modo oscuro, cuando la página carga, entonces no hay parpadeo blanco: `index.html` aplica la clase del modo antes de que cargue React (`InitColorSchemeScript` o su equivalente en línea).
 - **CA-15** — Dado el modo oscuro, cuando se recorren todas las pantallas (incluidos diálogos, menús, `Drawer` de filtros, tarjetas de movimientos, chips y `Alert`), entonces no hay texto ilegible ni superficies blancas sueltas.
@@ -67,9 +67,9 @@ Como persona usuaria quiero ver la marca y saber con qué cuenta entré, en cual
 
 **Criterios de aceptación**
 
-- **CA-16** — Dada la barra en celular (`xs`), cuando se ve, entonces muestra el botón de menú, `BrandLogo` y, a la derecha, el selector de tema y un `Avatar` con las iniciales de la persona; no muestra el nombre.
-- **CA-17** — Dada la barra desde `sm`, cuando se ve, entonces muestra además el **primer nombre** junto al avatar, con ancho máximo y `Tooltip` con el nombre completo si se recorta.
-- **CA-18** — Dado el menú de usuario, cuando se abre, entonces su encabezado muestra el nombre completo y el correo (que pueden ocupar varias líneas), seguido de «Mi perfil» y «Cerrar sesión».
+- **CA-16** — Dada la barra en celular (`xs`), cuando se ve, entonces muestra el botón de menú, `BrandLogo` y, a la derecha, un `Avatar` con las iniciales de la persona; no muestra el nombre ni el ícono de tema (va en el menú de usuario).
+- **CA-17** — Dada la barra desde `sm`, cuando se ve, entonces muestra además el ícono de tema y el **primer nombre** junto al avatar, con ancho máximo y `Tooltip` con el nombre completo si se recorta.
+- **CA-18** — Dado el menú de usuario, cuando se abre, entonces su encabezado muestra el nombre completo y el correo (que pueden ocupar varias líneas), seguido de «Mi perfil», el ítem de tema (solo en `xs`: «Tema oscuro» / «Tema claro», con ícono) y «Cerrar sesión».
 - **CA-19** — Dado cualquier ancho desde 320 px y un nombre largo («María Fernanda de los Ángeles Restrepo»), cuando se ve la barra, entonces el logo nunca se recorta ni aparece con «…».
 - **CA-20** — Dado un nombre de una sola palabra o vacío, cuando se calculan las iniciales, entonces el avatar muestra una o dos letras (o un ícono de persona si no hay nombre), sin errores.
 
@@ -114,14 +114,33 @@ Como persona usuaria quiero ver la marca y saber con qué cuenta entré, en cual
 - La marca en el backend (pantallas MVC y Swagger): se puede hacer después con la misma paleta.
 - Componentes reutilizables de filtros y tarjetas para otras páginas (feature aparte, `list-patterns`).
 - Logo en mapa de bits o variantes para redes sociales.
+- El artifact de la sustentación del taller: no se actualiza ni se toca (decisión C-04).
+- Fondo lima en la barra superior (descartado, C-02).
 
 ## 9. Preguntas abiertas
 
-- **P-01** — Lema bajo el logo en el login: ¿«Tus cuentas, cuadradas.», «Finanzas personales, cuadradas.» u otro?
-- **P-02** — En modo oscuro, ¿la barra superior va en el papel oscuro (`#1A1D23`, más sobria) o en lima (más llamativa)? Propuesto: papel oscuro con el logo en lima.
-- **P-03** — ¿El selector de tema va solo como ícono en la barra, o también como opción dentro del menú de usuario en celular para ahorrar espacio?
-- **P-04** — ¿Se actualiza el artifact de la sustentación con la marca nueva o se deja como evidencia del taller?
+Ninguna. Resueltas en la ronda 1 (sección 10).
 
 ## 10. Clarificaciones
 
-_(pendiente de `/sdd-clarify`)_
+### Ronda 1 — 2026-12-05
+
+| # | Pregunta | Opciones consideradas | Decisión | Afecta a |
+|---|----------|-----------------------|----------|----------|
+| C-01 | Lema bajo el logo en el login (P-01). | A) «Tus cuentas, cuadradas.» · B) «Finanzas personales, cuadradas.» · C) «Tus finanzas, sin rodeos.» | A: corto y conserva el juego con «squared up». | CA-04 |
+| C-02 | Color de la barra superior en modo oscuro (P-02). | A) Papel oscuro `#1A1D23` con logo lima · B) Lima | A: más sobria y no compite con los colores semánticos. | CA-07, CA-15, HU-04 |
+| C-03 | Ubicación del selector de tema en celular (P-03). | A) Ícono siempre en la barra · B) Ícono desde `sm`; en `xs` dentro del menú de usuario | B: libera espacio a 320 px. En login y registro no hay menú de usuario, así que ahí el ícono se ve siempre. | CA-12, CA-16, CA-17, CA-18 |
+| C-04 | Artifact de la sustentación del taller (P-04). | A) Dejarlo como evidencia · B) Actualizarlo | Ya no interesa: no se toca y queda fuera de alcance. | §8 |
+
+**Cambios aplicados a la spec**
+
+- CA-04: lema fijo «Tus cuentas, cuadradas.».
+- CA-12 reescrito: dónde vive `ThemeToggle` según ancho y pantalla.
+- CA-16, CA-17, CA-18: el ícono de tema sale de la barra en `xs` y pasa al menú de usuario; desde `sm` está en la barra.
+- §8: se agregan el artifact y la barra lima como fuera de alcance.
+- §9: sin preguntas abiertas; estado `Clarificada`.
+
+**Cambios pendientes fuera de la spec** (requieren confirmación)
+
+- `conventions.md` §Diseño, línea «Identidad»: hoy dice «sin logo de imagen; icono de `@mui/icons-material` + «Finanzas Personales»»; debe pasar a `BrandLogo` + «Squared²». También el nombre en `prd.md`, `architecture.md` y `AGENTS.md` (CA-01); se hace en la implementación, no ahora.
+- Fila de `brand-theme` en el índice de `AGENTS.md` (aún no existe).
