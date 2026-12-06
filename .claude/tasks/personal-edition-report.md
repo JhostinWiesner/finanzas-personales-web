@@ -1,0 +1,48 @@
+# Informe de implementación: Edición personal (personal-edition)
+
+| Campo | Valor |
+|-------|-------|
+| Slug | `personal-edition` |
+| Rama | `feature/front-personal-edition` |
+| Fecha de inicio | 2026-12-05 |
+
+## 1. Análisis de reutilización
+
+### Se reutiliza tal cual
+
+| Elemento | Ubicación | Para qué |
+|----------|-----------|----------|
+| `ConfirmDialog`, `ErrorAlert`, `LoadingButton` | `components/` | confirmación de moneda y estados de la lista |
+| `useFetch`, `useForm`, `useAuth`, `useNotification` | `hooks/` | carga, formulario, logout y avisos |
+| `getPublicCurrencies` | `services/catalogService.js` | lista de monedas |
+| `updateSettings`, `getMe` | `services/profileService.js` | perfil y moneda pendiente |
+| `hasPermission` | `utils/authorities.js` | base de `isCurrencyPending` |
+| `FormDialog` | `components/` | el 409 de invitar ya se muestra ahí |
+
+### Se extiende
+
+| Elemento | Ubicación | Cambio necesario |
+|----------|-----------|------------------|
+| `session`, `format`, `authorities`, `homeRoute` | `utils/` | moneda de la sesión y moneda pendiente |
+| `MoneyText`, `MoneyField` | `components/` | moneda de la sesión |
+| `ProtectedRoute` | `router/` | prop `requiresCurrency` |
+
+### Se crea nuevo (y por qué no existía nada reutilizable)
+
+| Elemento | Motivo |
+|----------|--------|
+| `CurrencyAutocomplete` | `CatalogSelect` no permite buscar entre más de 100 opciones |
+| `CurrencyChoiceCard` | no hay pantalla para elegir la moneda pendiente |
+
+### Contradicciones entre el código, la memoria y el backend
+
+- Las previstas en el plan §13 (montos siempre en COP en `conventions.md`, catálogos eliminados). Al empezar, el backend en ejecución ya sirve la lista nueva de monedas y responde 404 a programas, pero su semilla conserva los correos `@icesi.edu.co`.
+
+### Impacto en el plan
+
+- Ninguno.
+
+## 2. Bitácora
+
+| Tarea | Commit | Archivos | Verificación | Desviaciones |
+|-------|--------|----------|--------------|--------------|
