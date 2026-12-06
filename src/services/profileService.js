@@ -7,11 +7,12 @@ import { api } from '../api/axiosClient';
  * Endpoints (base: VITE_API_URL = .../finanzas-personales/rest). Todos operan sobre la cuenta del token:
  *   GET /me
  *   PUT /me               (fullName y photo)
- *   PUT /me/settings      (moneda y programa; solo cuentas con rol USER)
+ *   PUT /me/settings      (elige la moneda base pendiente, una sola vez)
  *   PUT /me/password      (204 sin cuerpo)
  */
 
-/** Perfil de la cuenta del token: `{ id, email, fullName, photo, registrationDate, roles, academicProgramId, ... }`. */
+/** Perfil de la cuenta del token: `{ id, email, fullName, photo, registrationDate, roles, currencyCode,
+ *  currencyName, currencySymbol }` (los tres de moneda en `null` si no la ha elegido). */
 export async function getMe() {
   const res = await api.get('/me');
   return res.data;
@@ -23,7 +24,7 @@ export async function updateMe(body) {
   return res.data;
 }
 
-/** Reemplaza moneda y programa. Body: `{ academicProgramId, currencyCode }` (programa nulo lo quita). */
+/** Fija la moneda base. Body: `{ currencyCode }`. 409 si la cuenta ya tiene una. */
 export async function updateSettings(body) {
   const res = await api.put('/me/settings', body);
   return res.data;

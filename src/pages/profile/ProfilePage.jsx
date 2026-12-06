@@ -7,7 +7,6 @@ import PageHeader from '../../components/PageHeader';
 import * as profileService from '../../services/profileService';
 import { hasPermission, hasRole, PERMISSIONS, ROLES } from '../../utils/authorities';
 import PasswordForm from './components/PasswordForm';
-import PreferencesForm from './components/PreferencesForm';
 import ProfileDataForm from './components/ProfileDataForm';
 import ProfileSummary from './components/ProfileSummary';
 
@@ -15,7 +14,7 @@ const CONTENT_SX = { maxWidth: 720 };
 const LOADER_SX = { display: 'flex', justifyContent: 'center', py: 6 };
 
 /**
- * Mi perfil: resumen de la cuenta y tres tarjetas para editarla (datos, preferencias y contraseña).
+ * Mi perfil: resumen de la cuenta (con la moneda base, de solo lectura) y tarjetas para editar datos y contraseña.
  * Responsable: Jhostin (Persona A)
  *
  * Es la pantalla a la que llega una sesión sin permisos de finanzas (`sin.permisos`): por eso muestra el
@@ -40,7 +39,6 @@ export default function ProfilePage() {
         ) : null}
         {profile ? <ProfileSummary profile={profile} /> : null}
         {profile ? <ProfileDataForm profile={profile} onSaved={reload} /> : null}
-        {profile ? <PreferencesForm profile={profile} onSaved={reload} /> : null}
         {profile ? <PasswordForm /> : null}
       </Stack>
     </>

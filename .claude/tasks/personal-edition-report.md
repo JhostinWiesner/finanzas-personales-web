@@ -48,3 +48,4 @@
 |-------|--------|----------|--------------|--------------|
 | T01 | `59d4fc1` | 4 | lint + build + Edge sin interfaz: cuenta USD muestra «US$» en inicio, cuentas, movimientos, deudas, campo de saldo y diálogo de eliminar abono; `laura.perez` sigue en «$ 316.000» y campo «$»; sin errores de consola | La cuenta USD se creó por API (el registro en pantalla se prueba en T03) |
 | T02 | `d041af3` | 3 | lint + build + Edge: ejes «500 k», «1,5 M» sin símbolo con cuentas USD y COP (1280 y 375 px); tooltips «US$ 1.500.000,50» y «$ 200.000»; sin errores de consola | Ninguna |
+| T03 | `7252815` | 5 | lint + build + Edge: moneda vacía con su ayuda, sin programa; «dólar», «dolar estad» y «usd» filtran; sin moneda no hay POST; `ana…@gmail.com` con USD crea la cuenta y va a /login con el body de CA-05; sin lista, «Reintentar» y botón deshabilitado (petición bloqueada en el navegador); sin errores de consola | La búsqueda ignora tildes |

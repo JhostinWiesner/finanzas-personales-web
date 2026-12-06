@@ -14,7 +14,7 @@
 - [x] T01 — Montos en la moneda de la sesión
 - [x] T02 — Ejes de las gráficas sin símbolo [P]
 - [x] T03 — Selector de moneda y registro
-- [ ] T04 — Perfil sin preferencias, con moneda base
+- [x] T04 — Perfil sin preferencias, con moneda base
 - [ ] T05 — Guarda de moneda pendiente
 - [ ] T06 — Elegir la moneda pendiente
 - [ ] T07 — Ayuda al invitar a un plan [P]
