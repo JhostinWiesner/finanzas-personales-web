@@ -40,7 +40,7 @@ export default function ProfileSummary({ profile }) {
   return (
     <Card variant="outlined">
       <CardContent>
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3} alignItems={{ sm: 'center' }}>
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3} sx={{ alignItems: { sm: 'center' } }}>
           <Avatar src={profile.photo ?? undefined} alt={profile.fullName} sx={AVATAR_SX}>
             {getInitials(profile.fullName)}
           </Avatar>
