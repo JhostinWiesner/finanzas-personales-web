@@ -56,3 +56,4 @@
 | T06 | `e363419` | 2 | lint 0/0 + build OK; recorrido en navegador pendiente de la persona (/login y /register en claro/oscuro a 1280, 768 y 375 px) | Ninguna |
 | T07 | `4a92c2b` | 3 | lint 0/0 + build OK; recorrido en navegador pendiente de la persona (/reports en claro y oscuro, dona con 8+ categorías, ejes y tooltip legibles) | Riesgo D-04 (MUI X Charts con variables CSS) sin comprobar hasta el recorrido |
 | T08 | — | 0 | Recorrido en navegador por la persona en claro y oscuro: todo se ve bien, sin hallazgos | Sin cambios, sin commit |
+| T09 | `5653f1e` | 5 | grep de «Finanzas Personales»: solo quedan identificadores técnicos y documentos históricos | Ninguna |

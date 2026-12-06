@@ -19,7 +19,7 @@
 - [x] T06 — Marca y selector de tema en login y registro
 - [x] T07 — Colores de las gráficas desde el tema
 - [x] T08 — Barrido del modo oscuro en todas las pantallas
-- [ ] T09 — Nombre Squared² en documentos y memoria [P]
+- [x] T09 — Nombre Squared² en documentos y memoria [P]
 - [ ] T10 — Verificación final
 
 **Para todas las tareas:** backend en perfil `dev`, frontend en `http://localhost:5173/finanzas-personales-front/`, contraseña `password123`. Los colores de §12 paso 1 se miden en T01. Los guiones de medición viven en el *scratchpad*, no en el repo.
