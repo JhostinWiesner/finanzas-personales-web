@@ -134,6 +134,8 @@ Si el backend agrega un código, se actualiza esta tabla y `domainCodes.js` en e
 - **`DataTable` con `renderCard(row, { onClick })`**: desde `md` hacia abajo muestra tarjetas en vez de la tabla, con la misma carga, vacío y paginación. Sin `renderCard` se comporta como siempre. `emptyAction` (nodo) va bajo el mensaje de vacío: cuando el vacío viene de un filtro se pasa «Quitar filtros» y el mensaje dice «No hay <registros> con estos filtros.»; sin filtros, el mensaje de vacío de la página.
 - **`ListCard`**: la estructura de toda tarjeta (`title`, `subtitle`, `trailing`, `meta`, `actions`, `onClick`). Con `onClick`, un `ButtonBase` envuelve todo menos `actions`, que va abajo fuera del botón (un botón dentro de otro no es válido). Nada interactivo dentro del área clicable. Cada página arma su tarjeta en `pages/<feature>/components/<X>Card.jsx` y comparte con la tabla sus acciones y chips (`<X>Actions`, `<X>StatusChip`); no copia JSX.
 
+- **`RowActions`** (`components/`): las acciones de una fila o tarjeta. Editar y eliminar siempre como icono neutro (`onEdit`, `onDelete`; `name` arma el `aria-label` «Editar Netflix»); las acciones del dominio como texto con `extra: [{ label, onClick }]`. No se escriben `IconButton` de editar o eliminar sueltos en las páginas.
+
 ```jsx
 <SegmentedFilter value={status} onChange={setStatus} options={codeFilterOptions(DEBT_STATUSES)}
   allLabel="Todas" aria-label="Estado de la deuda" />

@@ -1,17 +1,11 @@
-import UndoIcon from '@mui/icons-material/Undo';
-import { IconButton, Tooltip } from '@mui/material';
+import RowActions from '../../../components/RowActions';
 
 /**
- * «Retirar aporte», en la tabla y en la tarjeta de aportes.
+ * «Retirar» un aporte (texto: un icono no lo explica), en la tabla y en la tarjeta de aportes.
  * Responsable: Persona C
  * Props: contribution, onWithdraw(contribution)
  */
 export default function WithdrawButton({ contribution, onWithdraw }) {
-  return (
-    <Tooltip title="Retirar aporte">
-      <IconButton size="small" color="error" aria-label="Retirar aporte" onClick={() => onWithdraw(contribution)}>
-        <UndoIcon fontSize="small" />
-      </IconButton>
-    </Tooltip>
-  );
+  const extra = [{ label: 'Retirar', ariaLabel: 'Retirar aporte', onClick: () => onWithdraw(contribution) }];
+  return <RowActions name="aporte" extra={extra} />;
 }

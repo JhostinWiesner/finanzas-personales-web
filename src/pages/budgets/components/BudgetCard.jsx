@@ -2,9 +2,9 @@ import { Box, Chip, LinearProgress, Typography } from '@mui/material';
 
 import ListCard from '../../../components/ListCard';
 import MoneyText from '../../../components/MoneyText';
+import RowActions from '../../../components/RowActions';
 import { BUDGET_ALERT_LEVELS, getCodeInfo } from '../../../constants/domainCodes';
 import { formatMoney, formatPercent } from '../../../utils/format';
-import FinanceActions from '../../transactions/components/FinanceActions';
 
 function BudgetMeta({ row }) {
   const { label, color } = getCodeInfo(BUDGET_ALERT_LEVELS, row.alertLevel);
@@ -36,7 +36,9 @@ export default function BudgetCard({ row, open }) {
       subtitle={`${formatMoney(row.consumedAmount)} de ${formatMoney(row.capAmount)}`}
       trailing={formatPercent(row.percentage)}
       meta={<BudgetMeta row={row} />}
-      actions={open ? <FinanceActions neutral onEdit={() => open('edit', row)} onDelete={() => open('delete', row)} /> : null}
+      actions={open ? (
+        <RowActions name={row.categoryName} onEdit={() => open('edit', row)} onDelete={() => open('delete', row)} />
+      ) : null}
     />
   );
 }

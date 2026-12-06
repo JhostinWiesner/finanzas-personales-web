@@ -58,6 +58,7 @@
 | T13 | `12dc4e4` | ContributionCard, WithdrawButton (nuevos), ContributionsSection | lint y build OK; recorrido en navegador pendiente de la persona | Se agregó WithdrawButton para compartir el botón |
 | T14 | `7e1b2f6` | CategoryCard, CategoryActions, CategoryChips (nuevos), CategoryFilters, CategoriesPage | lint y build OK; recorrido en navegador pendiente de la persona | Se extrajeron CategoryActions y CategoryChips para compartir tabla y tarjeta |
 | T15 | `5c2a630` | conventions.md, architecture.md | lectura: coincide con las props reales | — |
+| T17 | (este commit) | RowActions, RecurringActions (nuevos); acciones de 7 pantallas; se elimina FinanceActions | lint y build OK; recorrido en navegador pendiente | Tarea agregada tras revisar las tarjetas (C-08, C-09) |
 
 ## 3. Pendiente
 

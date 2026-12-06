@@ -1,8 +1,8 @@
 import ListCard from '../../../components/ListCard';
 import MoneyText from '../../../components/MoneyText';
 import { getCodeInfo, RECURRING_FREQUENCIES } from '../../../constants/domainCodes';
-import FinanceActions from '../../transactions/components/FinanceActions';
 import NextDate from './NextDate';
+import RecurringActions from './RecurringActions';
 import RecurringStatusChip from './RecurringStatusChip';
 
 /**
@@ -23,10 +23,7 @@ export default function RecurringCard({ row, open, onClick }) {
           <RecurringStatusChip status={row.status} />
         </>
       )}
-      actions={open ? (
-        <FinanceActions neutral onEdit={() => open('edit', row)} onDelete={() => open('delete', row)}
-          onConfirm={row.status === 'A' ? () => open('confirm', row) : undefined} />
-      ) : null}
+      actions={open ? <RecurringActions row={row} open={open} /> : null}
       onClick={onClick}
     />
   );

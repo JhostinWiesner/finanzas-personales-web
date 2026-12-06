@@ -15,8 +15,8 @@ import * as accountsApi from '../../services/accountService';
 import * as categoriesApi from '../../services/categoryService';
 import * as recurring from '../../services/recurringService';
 import { hasPermission, PERMISSIONS } from '../../utils/authorities';
-import FinanceActions from '../transactions/components/FinanceActions';
 import NextDate from './components/NextDate';
+import RecurringActions from './components/RecurringActions';
 import RecurringCard from './components/RecurringCard';
 import RecurringDialogs from './components/RecurringDialogs';
 import RecurringStatusChip from './components/RecurringStatusChip';
@@ -36,8 +36,7 @@ function columnsFor(open) {
   ];
   if (open) {
     columns.push({ field: 'actions', header: 'Acciones', render: (row) => (
-      <FinanceActions onEdit={() => open('edit', row)} onDelete={() => open('delete', row)}
-        onConfirm={row.status === 'A' ? () => open('confirm', row) : undefined} />
+      <RecurringActions row={row} open={open} />
     ) });
   }
   return columns;

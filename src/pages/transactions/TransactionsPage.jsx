@@ -6,6 +6,7 @@ import DataTable from '../../components/DataTable';
 import ErrorAlert from '../../components/ErrorAlert';
 import MoneyText from '../../components/MoneyText';
 import PageHeader from '../../components/PageHeader';
+import RowActions from '../../components/RowActions';
 import useAuth from '../../hooks/useAuth';
 import useDebounce from '../../hooks/useDebounce';
 import useFetch from '../../hooks/useFetch';
@@ -15,7 +16,6 @@ import * as categoriesApi from '../../services/categoryService';
 import * as transactions from '../../services/transactionService';
 import { hasPermission, PERMISSIONS } from '../../utils/authorities';
 import { formatDate } from '../../utils/format';
-import FinanceActions from './components/FinanceActions';
 import TransactionCard from './components/TransactionCard';
 import TransactionDialogs from './components/TransactionDialogs';
 import TransactionFilters from './components/TransactionFilters';
@@ -36,7 +36,7 @@ function columnsFor(typeOf, edit, remove) {
   ];
   if (edit) {
     columns.push({ field: 'actions', header: 'Acciones', render: (row) => (
-      <FinanceActions onEdit={() => edit(row)} onDelete={() => remove(row)} />
+      <RowActions name="movimiento" onEdit={() => edit(row)} onDelete={() => remove(row)} />
     ) });
   }
   return columns;

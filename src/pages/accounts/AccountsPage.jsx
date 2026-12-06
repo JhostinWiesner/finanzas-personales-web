@@ -51,7 +51,7 @@ function applyStatusFilter(accounts, statusFilter) {
   return (accounts ?? []).filter((account) => account.status === statusFilter);
 }
 
-function buildColumns({ balancesById, canWrite, onViewBalance, onEdit, onDelete }) {
+function buildColumns({ balancesById, canWrite, onEdit, onDelete }) {
   return [
     { field: 'name', header: 'Nombre' },
     { field: 'accountTypeName', header: 'Tipo' },
@@ -61,8 +61,7 @@ function buildColumns({ balancesById, canWrite, onViewBalance, onEdit, onDelete 
       field: 'actions',
       header: 'Acciones',
       render: (row) => (
-        <AccountActions account={row} canWrite={canWrite} onViewBalance={onViewBalance} onEdit={onEdit}
-          onDelete={onDelete} />
+        <AccountActions account={row} canWrite={canWrite} onEdit={onEdit} onDelete={onDelete} />
       ),
     },
   ];
@@ -165,7 +164,6 @@ export default function AccountsPage() {
   const balancesById = buildBalancesById(consolidated.data);
   const actionProps = {
     canWrite,
-    onViewBalance: setBalanceAccount,
     onEdit: setFormAccount,
     onDelete: setDeleteTarget,
   };

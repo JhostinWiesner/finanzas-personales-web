@@ -28,6 +28,7 @@ Cada tarea cierra con `npm run lint` (0/0) y `npm run build` en verde. Las tarea
 - [x] T13 — Aportes de un plan como tarjetas [P]
 - [x] T14 — Categorías: filtro segmentado y tarjetas [P]
 - [x] T15 — Documentar en `conventions.md` y `architecture.md`
+- [x] T17 — `RowActions`: acciones unificadas (editar y eliminar como icono, el resto como texto)
 - [ ] T16 — Verificación final
 
 `[P]` = no depende de otra tarea de su mismo nivel. T05 a T14 dependen de T01 a T04 y entre sí son independientes (tocan archivos distintos).
@@ -407,6 +408,29 @@ Cada tarea cierra con `npm run lint` (0/0) y `npm run build` en verde. Las tarea
 - Revisión de lectura: lo documentado coincide con las props y firmas reales.
 
 **Commit:** `docs(memory): document list patterns (list-patterns T15)`
+
+---
+
+## T17 — `RowActions`: acciones unificadas (C-09, agregada tras revisar las tarjetas)
+
+**Cubre:** CA-15, C-09
+**Depende de:** T05 a T14
+
+**Archivos**
+
+- `[nuevo]` `src/components/RowActions.jsx`, `src/pages/recurring/components/RecurringActions.jsx`
+- `[modificar]` acciones y tarjetas de Movimientos, Recurrentes, Presupuestos, Cuentas, Categorías, Abonos y Aportes
+- `[eliminar]` `src/pages/transactions/components/FinanceActions.jsx`
+
+**Cambios**
+
+- Editar y eliminar como icono neutro con `aria-label` por registro; «Confirmar» y «Retirar» como texto; se quita «Ver saldo».
+
+**Validación**
+
+- `npm run lint` y `npm run build` en verde; recorrido en navegador pendiente de la persona (tablas a 1280 px y tarjetas a 375 px).
+
+**Commit:** `refactor(list-patterns): unify row actions in RowActions (list-patterns T17)`
 
 ---
 

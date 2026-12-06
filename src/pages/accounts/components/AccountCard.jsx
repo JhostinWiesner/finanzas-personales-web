@@ -5,17 +5,16 @@ import AccountStatusChip from './AccountStatusChip';
 /**
  * Tarjeta de una cuenta para el celular (DataTable → renderCard).
  * Responsable: Juan José (Persona B)
- * Props: account, balance (nodo con el saldo actual), canWrite, onViewBalance, onEdit, onDelete, onClick?
+ * Props: account, balance (nodo con el saldo actual), canWrite, onEdit, onDelete, onClick?
  */
-export default function AccountCard({ account, balance, canWrite, onViewBalance, onEdit, onDelete, onClick }) {
+export default function AccountCard({ account, balance, canWrite, onEdit, onDelete, onClick }) {
   return (
     <ListCard
       title={account.name}
       subtitle={account.accountTypeName}
       trailing={balance}
       meta={<AccountStatusChip status={account.status} />}
-      actions={<AccountActions account={account} canWrite={canWrite} onViewBalance={onViewBalance}
-        onEdit={onEdit} onDelete={onDelete} />}
+      actions={<AccountActions account={account} canWrite={canWrite} onEdit={onEdit} onDelete={onDelete} />}
       onClick={onClick}
     />
   );

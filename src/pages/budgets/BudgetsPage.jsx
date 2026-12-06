@@ -6,6 +6,7 @@ import DataTable from '../../components/DataTable';
 import ErrorAlert from '../../components/ErrorAlert';
 import MoneyText from '../../components/MoneyText';
 import PageHeader from '../../components/PageHeader';
+import RowActions from '../../components/RowActions';
 import { BUDGET_ALERT_LEVELS, getCodeInfo } from '../../constants/domainCodes';
 import useAuth from '../../hooks/useAuth';
 import useDebounce from '../../hooks/useDebounce';
@@ -15,7 +16,6 @@ import * as budgets from '../../services/budgetService';
 import * as categoriesApi from '../../services/categoryService';
 import { hasPermission, PERMISSIONS } from '../../utils/authorities';
 import { currentMonthInBogota, formatPercent } from '../../utils/format';
-import FinanceActions from '../transactions/components/FinanceActions';
 import BudgetCard from './components/BudgetCard';
 import BudgetDialogs from './components/BudgetDialogs';
 import BudgetPeriod from './components/BudgetPeriod';
@@ -50,7 +50,7 @@ function columnsFor(open) {
   ];
   if (open) {
     columns.push({ field: 'actions', header: 'Acciones', render: (row) => (
-      <FinanceActions onEdit={() => open('edit', row)} onDelete={() => open('delete', row)} />
+      <RowActions name={row.categoryName} onEdit={() => open('edit', row)} onDelete={() => open('delete', row)} />
     ) });
   }
   return columns;
