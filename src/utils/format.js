@@ -5,6 +5,7 @@
  *
  * - formatMoney(1234567.5, 'COP') → «$ 1.234.568» (sin decimales); formatMoney(1234.5, 'USD') → «US$ 1.234,50».
  * - getCurrencySymbol('USD') → «US$» (adorno de los campos de dinero).
+ * - formatCurrencyName('Dólar estadounidense', 'US$') → «Dólar estadounidense (US$)».
  * - formatDate('2026-11-28') → «28 de nov de 2026» (el día nunca se corre por la zona horaria).
  * - todayInBogota() → '2026-11-28' y currentMonthInBogota() → { month: 11, year: 2026 }, en hora de Colombia.
  * - formatCompactNumber(134000) → «134 k», formatCompactNumber(1500000) → «1,5 M» (ejes de las gráficas, sin símbolo).
@@ -50,6 +51,11 @@ export function formatCompactNumber(value) {
 export function getCurrencySymbol(currency = getSessionCurrency()) {
   const formatter = new Intl.NumberFormat(LOCALE, { style: 'currency', currency });
   return formatter.formatToParts(0).find((part) => part.type === 'currency').value;
+}
+
+/** Moneda como la nombra el API (`name` y `symbol`): «Peso colombiano ($)». */
+export function formatCurrencyName(name, symbol) {
+  return `${name} (${symbol})`;
 }
 
 /** Porcentaje del backend (0–100 o más) como «73,88 %»; hasta dos decimales. */

@@ -7,7 +7,7 @@ import { api } from '../api/axiosClient';
  * Endpoints (base: VITE_API_URL = .../finanzas-personales/rest):
  *   POST /public/auth/login     { email, password } → { accessToken }
  *   POST /public/auth/register  { email, fullName, password, confirmPassword,
- *                                 academicProgramId?, currencyCode? } → perfil creado (sin token)
+ *                                 currencyCode } → perfil creado (sin token)
  */
 
 /** Intercambia correo y contraseña por un token de acceso. */
