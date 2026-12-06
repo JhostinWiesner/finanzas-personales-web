@@ -52,27 +52,30 @@ No se agregan dependencias sin que un plan aprobado lo pida y lo justifique.
 | `components/` | Componentes reutilizables de presentación (`DataTable`, `FormDialog`, `ConfirmDialog`, `StatCard`, `MoneyText`, …). | No llaman servicios ni leen contextos de dominio; todo entra por props. Solo se suben aquí si los usan ≥ 2 features. | `ui-kit`, `data-display`, `front-foundation` |
 | `pages/<feature>/` | `<Nombre>Page.jsx` (una por ruta) y, si hace falta, `components/` propios de esa página (`AccountForm.jsx`). | La página orquesta: datos, acciones, permisos y navegación. | cada feature |
 | `theme/theme.js` | `createTheme`: paleta, tipografía, `shape` y overrides. | Única fuente de colores. | `front-foundation` |
-| `utils/` | `session` (token), `authorities` (`hasRole`, `hasPermission`), `homeRoute` (`getHomeRoute`: ruta de inicio de una sesión, regla única que reutiliza el login), `apiError` (lectura de `ProblemDetail`), `format` (dinero y fechas). | Funciones puras, sin React. | varios |
+| `utils/` | `session` (token y `getSessionCurrency`), `authorities` (`hasRole`, `hasPermission`, `isCurrencyPending`), `homeRoute` (`getHomeRoute`: ruta de inicio de una sesión, regla única que reutiliza el login), `apiError` (lectura de `ProblemDetail`), `format` (dinero y fechas; toma la moneda de la sesión). | Sin React. | varios |
 | `constants/` | `domainCodes.js`: códigos del dominio → etiqueta en español y color. | Los códigos no se escriben sueltos en las páginas. | `data-display` |
 
 ## Rutas
 
 | Ruta | Página | Protección |
 |------|--------|------------|
-| `/login`, `/register` | `LoginPage`, `RegisterPage` | Públicas (`AuthLayout`; con sesión activa redirige a `location.state?.from` si existe y, si no, a la ruta de inicio). |
+| `/login`, `/register` | `LoginPage`, `RegisterPage` | Públicas (`AuthLayout`; con sesión activa redirige a la ruta de inicio). |
 | `/profile` | `ProfilePage` | Autenticado. |
-| `/`, `/accounts`, `/transactions`, `/recurring`, `/budgets`, `/debts`, `/debts/:debtId`, `/reports` | Finanzas | `FINANCE_READ`. |
+| `/`, `/accounts`, `/transactions`, `/recurring`, `/budgets`, `/debts`, `/debts/:debtId`, `/reports` | Finanzas | `FINANCE_READ` y moneda base (`requiresCurrency`). |
 | `/categories` | Categorías | `FINANCE_READ` o `CATALOG_ADMIN` (el ADMIN gestiona solo las globales). |
-| `/savings-plans`, `/savings-plans/invitations`, `/savings-plans/:planId` | Ahorro | `SAVINGS_MANAGE`. |
-| `/admin/currencies`, `/admin/academic-programs`, `/admin/account-types` | Administración | Rol `ADMIN`. |
+| `/savings-plans`, `/savings-plans/invitations`, `/savings-plans/:planId` | Ahorro | `SAVINGS_MANAGE` y moneda base. |
+| `/admin/account-types` | Administración | Rol `ADMIN`. |
 | `/forbidden`, `*` | 403, 404 | Públicas. Botones según la sesión: sin sesión «Iniciar sesión»; con `FINANCE_READ` «Volver al inicio»; sin `FINANCE_READ` «Ir a mi perfil» y «Cerrar sesión». |
 
-**Ruta de inicio** de una sesión: `/` si tiene `FINANCE_READ`; si es ADMIN sin finanzas, `/admin/currencies`; si no, `/profile`. La usan la redirección de `AuthLayout` tras el login o con sesión activa (así el login no navega por su cuenta) y los botones de 403/404. `sin.permisos` ve en `/profile` el aviso «Tu cuenta aún no tiene permisos asignados.». No se recuerda la ruta de origen (`state.from`): tras iniciar sesión siempre se llega a la ruta de inicio (decisión `session-simplify`, 2026-11-27).
+**Ruta de inicio** de una sesión: `/profile` si tiene la moneda base pendiente; si no, `/` con `FINANCE_READ`; si es ADMIN sin finanzas, `/admin/account-types`; si no, `/profile`. La usan la redirección de `AuthLayout` tras el login o con sesión activa (así el login no navega por su cuenta) y los botones de 403/404. `sin.permisos` ve en `/profile` el aviso «Tu cuenta aún no tiene permisos asignados.». No se recuerda la ruta de origen (`state.from`): tras iniciar sesión siempre se llega a la ruta de inicio (decisión `session-simplify`, 2026-11-27).
+
+**Moneda base pendiente** (`isCurrencyPending`): sesión con `FINANCE_READ`, `FINANCE_WRITE` o `SAVINGS_MANAGE` y sin claim `currency`. Las rutas con `requiresCurrency` la envían a `/profile`, donde la elige (`PUT /me/settings`); como el token no se reemite, al guardar se cierra la sesión. `/categories` y `/profile` no la exigen, igual que el API.
 
 `ProtectedRoute`, como `element` de una ruta sin `path` o con `path` padre:
 
 - Sin sesión válida → `<Navigate to="/login" replace />`.
 - Con sesión pero sin el rol (`roles`, basta uno), sin los permisos (`permissions`, todos) o sin ninguno de los de `anyPermissions` (basta uno) → `<Navigate to="/forbidden" replace />`.
+- Con `requiresCurrency` y la moneda base pendiente (evaluado después del rol y los permisos) → `<Navigate to="/profile" replace />`.
 - Con acceso → `<Outlet />`.
 
 Los wrappers se anidan: el exterior exige sesión y los interiores, rol o permiso.
@@ -84,7 +87,7 @@ Los wrappers se anidan: el exterior exige sesión y los interiores, rol o permis
 |---------|----------|
 | Obtención | `POST /public/auth/login` `{ email, password }` → `{ accessToken }`. |
 | Almacenamiento | `localStorage['token']`. Solo `utils/session.js` lo lee o escribe (`readSession`, `getToken`, `saveToken`, `clearToken`). `getToken()` devuelve el texto crudo o `null`. |
-| Claims | `sub` (email), `accountId`, `name`, `authorities` (`ROLE_ADMIN`/`ROLE_USER` y permisos), `iat`, `exp`. `readSession()` decodifica con `jwt-decode` y devuelve `null` si falta, no se puede decodificar o `exp * 1000 <= Date.now()`. |
+| Claims | `sub` (email), `accountId`, `name`, `authorities` (`ROLE_ADMIN`/`ROLE_USER` y permisos), `currency` (moneda base; solo si ya la eligió), `iat`, `exp`. `readSession()` decodifica con `jwt-decode` y devuelve `null` si falta, no se puede decodificar o `exp * 1000 <= Date.now()`. |
 | Estado | `AuthProvider` guarda `user` (claims decodificados) con `useState(readSession)`. Expone `{ user, isAuthenticated, login, logout }`; `login` y `logout` con `useCallback` y el objeto con `useMemo`. |
 | Envío | Interceptor de **request** en `axiosClient`: lee el token en cada petición (así login y logout aplican sin recargar) y pone `Authorization: Bearer <token>` solo si `readSession()` no es `null` (un token vencido no se envía). Ningún servicio arma ese header. |
 | 401 | Interceptor de **response** en `api/axiosClient.js`, como en el proyecto de clase: ante 401 de cualquier endpoint **excepto** `/public/auth/login` (ahí 401 significa credenciales inválidas), `clearToken()` y `window.location.href = BASE_URL + 'login?expired=1'` (recarga completa; `BASE_URL` sirve para el despliegue bajo una subruta). `LoginPage` lee `expired` con `useSearchParams` y muestra el aviso `warning` «Tu sesión expiró. Inicia sesión de nuevo.». `AuthProvider` no participa: al recargar, `readSession()` ya no encuentra token. |
@@ -137,7 +140,7 @@ Reglas:
 
 | Aspecto | Valor |
 |---------|-------|
-| Base URL | `VITE_API_URL=http://localhost:8080/finanzas-personales/rest` (`.env`, no versionado; `.env.example` sí). Los servicios escriben rutas **sin** `/rest`: `api.get('/accounts')`. |
+| Base URL | `VITE_API_URL=/finanzas-personales/rest` (`.env`, no versionado; `.env.example` sí). En desarrollo, el proxy de Vite (`vite.config.js`) reenvía ese prefijo a `http://localhost:8080`, así un túnel solo expone el puerto 5173. Los servicios escriben rutas **sin** `/rest`: `api.get('/accounts')`. |
 | Fuente de verdad | `../finanzas-personales/.claude/plan/<feature>.md` (sección «Contrato de la API»: endpoints `E1…En`, DTOs, códigos) y Swagger en `http://localhost:8080/finanzas-personales/swagger-ui.html`. El frontend **no** inventa endpoints ni campos. |
 | JSON | camelCase; fechas `yyyy-MM-dd`; montos numéricos con 2 decimales, siempre positivos (el signo lo da `categoryType`). Relaciones: se envía el id (`categoryId`), se recibe id + datos para pintar (`categoryName`). Nunca se envía `accessAccountId` ni el dueño: sale del token. |
 | Paginación | Solo `GET /transactions`: params `page`, `size` (20 por defecto, 100 máx.), `sort=date,desc` o `amount,asc`. Respuesta `{ content: [...], page: { size, number, totalElements, totalPages } }`. El resto de listados son arreglos. |
@@ -148,9 +151,9 @@ Mapa de recursos por feature del frontend:
 
 | Feature | Recursos del backend |
 |---------|---------------------|
-| `auth` | `/public/auth/login`, `/public/auth/register`, `/public/currencies`, `/public/academic-programs` |
+| `auth` | `/public/auth/login`, `/public/auth/register`, `/public/currencies` |
 | `profile` | `/me`, `/me/settings`, `/me/password` |
-| `admin-catalogs` | `/currencies`, `/academic-programs`, `/account-types` |
+| `admin-catalogs` | `/account-types` |
 | `accounts-categories` | `/account-types` (lectura), `/accounts`, `/accounts/{id}/balance`, `/accounts/balance`, `/categories` |
 | `transactions` | `/transactions`, `/recurring-transactions`, `/recurring-transactions/{id}/confirm` |
 | `budgets` | `/budgets`, `/budgets/{id}/execution`, `/budgets/execution`, `/budgets/suggestions`, `/budgets/suggestions/confirm` |

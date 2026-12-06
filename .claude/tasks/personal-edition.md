@@ -20,7 +20,7 @@
 - [x] T07 — Ayuda al invitar a un plan [P]
 - [x] T08 — Quitar la administración de monedas y programas [P]
 - [x] T09 — README, índice y skills sin la universidad [P]
-- [ ] T10 — Actualizar la memoria
+- [x] T10 — Actualizar la memoria
 - [ ] T11 — Verificación final
 
 **Para todas las tareas:** backend en perfil `dev`, frontend en `http://localhost:5173/finanzas-personales-front/`, contraseña `password123`. Mientras el backend no tenga el seed nuevo, las cuentas semilla siguen siendo las `@icesi.edu.co`; donde una tarea dice `laura.perez`, se usa el correo que traiga `data.sql`.
