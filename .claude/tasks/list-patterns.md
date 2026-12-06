@@ -16,7 +16,7 @@ Cada tarea cierra con `npm run lint` (0/0) y `npm run build` en verde. Las tarea
 - [x] T01 — `plural` y `codeFilterOptions` en `domainCodes` [P]
 - [x] T02 — `SegmentedFilter` [P]
 - [x] T03 — `ListCard` [P]
-- [ ] T04 — `DataTable`: `renderCard`, `emptyAction` y `DataTableCards`
+- [x] T04 — `DataTable`: `renderCard`, `emptyAction` y `DataTableCards`
 - [ ] T05 — Movimientos: filtro segmentado y tarjetas; se elimina `TransactionCards`
 - [ ] T06 — Cuentas: filtro segmentado y tarjetas [P]
 - [ ] T07 — Recurrentes: filtro segmentado y tarjetas [P]

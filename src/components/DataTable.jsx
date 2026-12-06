@@ -10,7 +10,10 @@ import {
   TablePagination,
   TableRow,
 } from '@mui/material';
+import { useTheme } from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
 
+import DataTableCards from './DataTableCards';
 import EmptyState from './EmptyState';
 
 const defaultGetRowId = (row) => row.id;
@@ -33,6 +36,54 @@ function formatDisplayedRows({ from, to, count }) {
   return `${from}–${to} de ${count}`;
 }
 
+function Pager({ total, page, size, onPageChange }) {
+  if (!isPaginated(total, page, onPageChange)) {
+    return null;
+  }
+  return (
+    <TablePagination
+      component="div"
+      count={total}
+      page={page}
+      rowsPerPage={size}
+      onPageChange={(_event, newPage) => onPageChange(newPage)}
+      rowsPerPageOptions={[]}
+      labelDisplayedRows={formatDisplayedRows}
+    />
+  );
+}
+
+function Grid({ columns, rows, onRowClick, getRowId }) {
+  const clickable = Boolean(onRowClick);
+  return (
+    <TableContainer>
+      <Table>
+        <TableHead>
+          <TableRow>
+            {columns.map((col) => (
+              <TableCell key={col.field}>{col.header}</TableCell>
+            ))}
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {rows.map((row) => (
+            <TableRow
+              key={getRowId(row)}
+              hover={clickable}
+              onClick={getRowHandler(onRowClick, row)}
+              sx={clickable ? CLICKABLE_ROW_SX : undefined}
+            >
+              {columns.map((col) => (
+                <TableCell key={col.field}>{renderCell(col, row)}</TableCell>
+              ))}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </TableContainer>
+  );
+}
+
 /**
  * Tabla genérica reutilizada por todos los listados.
  * Responsable: Juan José (Persona B)
@@ -41,6 +92,8 @@ function formatDisplayedRows({ from, to, count }) {
  *   rows: []
  *   loading (false), emptyMessage ('No hay registros.'), onRowClick?(row), getRowId ((row) => row.id)
  *   page?, size (20), total?, onPageChange?(page)   ← paginación del backend (Page de Spring)
+ *   renderCard?(row, { onClick }) ← en pantallas menores que `md` muestra tarjetas (ListCard) en vez de la tabla
+ *   emptyAction? ← nodo bajo el mensaje de vacío (por ejemplo, «Quitar filtros»)
  */
 export default function DataTable({
   columns,
@@ -53,7 +106,12 @@ export default function DataTable({
   size = 20,
   total,
   onPageChange,
+  renderCard,
+  emptyAction,
 }) {
+  const theme = useTheme();
+  const small = useMediaQuery(theme.breakpoints.down('md'));
+
   if (loading) {
     return (
       <Paper variant="outlined">
@@ -68,52 +126,21 @@ export default function DataTable({
   if (safeRows.length === 0) {
     return (
       <Paper variant="outlined">
-        <EmptyState message={emptyMessage} />
+        <EmptyState message={emptyMessage} action={emptyAction} />
       </Paper>
     );
   }
 
-  const clickable = Boolean(onRowClick);
-  const rowSx = clickable ? CLICKABLE_ROW_SX : undefined;
+  const body = renderCard && small ? (
+    <DataTableCards rows={safeRows} renderCard={renderCard} onRowClick={onRowClick} getRowId={getRowId} />
+  ) : (
+    <Grid columns={columns} rows={safeRows} onRowClick={onRowClick} getRowId={getRowId} />
+  );
 
   return (
     <Paper variant="outlined">
-      <TableContainer>
-        <Table>
-          <TableHead>
-            <TableRow>
-              {columns.map((col) => (
-                <TableCell key={col.field}>{col.header}</TableCell>
-              ))}
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {safeRows.map((row) => (
-              <TableRow
-                key={getRowId(row)}
-                hover={clickable}
-                onClick={getRowHandler(onRowClick, row)}
-                sx={rowSx}
-              >
-                {columns.map((col) => (
-                  <TableCell key={col.field}>{renderCell(col, row)}</TableCell>
-                ))}
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
-      {isPaginated(total, page, onPageChange) ? (
-        <TablePagination
-          component="div"
-          count={total}
-          page={page}
-          rowsPerPage={size}
-          onPageChange={(_event, newPage) => onPageChange(newPage)}
-          rowsPerPageOptions={[]}
-          labelDisplayedRows={formatDisplayedRows}
-        />
-      ) : null}
+      {body}
+      <Pager total={total} page={page} size={size} onPageChange={onPageChange} />
     </Paper>
   );
 }
