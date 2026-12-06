@@ -13,6 +13,7 @@ import MoneyText from '../../components/MoneyText';
 import PageHeader from '../../components/PageHeader';
 import { getCodeInfo, SAVINGS_PLAN_SHARED, SAVINGS_PLAN_STATUSES } from '../../constants/domainCodes';
 import { formatDate } from '../../utils/format';
+import PlanCard from './components/PlanCard';
 import SavingsPlanFormDialog from './components/SavingsPlanFormDialog';
 
 function renderCodeChip(table, code) {
@@ -82,6 +83,7 @@ export default function SavingsPlansPage() {
           rows={plans ?? []}
           loading={loading}
           onRowClick={(row) => navigate(`/savings-plans/${row.id}`)}
+          renderCard={(row, { onClick }) => <PlanCard plan={row} onClick={onClick} />}
         />
       ) : null}
       {createOpen ? (
