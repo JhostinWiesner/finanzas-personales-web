@@ -43,18 +43,23 @@
 
 | Tarea | Commit | Archivos | Verificación | Desviaciones |
 |-------|--------|----------|--------------|--------------|
-| T01 | (ver git log) | domainCodes.js | lint y build OK | — |
-| T02 | (ver git log) | SegmentedFilter.jsx | lint y build OK; prueba visual en T05 | — |
-| T03 | (ver git log) | ListCard.jsx | lint y build OK; prueba visual en T05 | — |
-| T04 | (ver git log) | DataTable.jsx, DataTableCards.jsx | lint y build OK; sin renderCard igual que antes | DataTable dividido en Grid y Pager por complejidad (RN-04) |
-| T05 | (ver git log) | TransactionCard.jsx, TransactionFilters.jsx, TransactionsPage.jsx; se elimina TransactionCards.jsx | lint y build OK; recorrido en navegador pendiente de la persona | El filtro de tipo también cuenta para «Quitar filtros» |
-| T06 | (ver git log) | AccountActions, AccountCard, AccountStatusChip (nuevos), AccountsPage | lint y build OK; recorrido en navegador pendiente de la persona | Se agregó AccountStatusChip (no estaba en la tarea) para compartir el chip entre tabla y tarjeta |
-| T07 | (ver git log) | RecurringCard, NextDate, RecurringStatusChip (nuevos), RecurringPage | lint y build OK; recorrido en navegador pendiente de la persona (status al backend, 320 px) | Se agregó RecurringStatusChip; mensaje de vacío sin filtro nuevo |
-| T08 | (ver git log) | BudgetCard.jsx, BudgetsPage.jsx | lint y build OK; recorrido en navegador pendiente de la persona | — |
-| T09 | (ver git log) | DebtCard.jsx, DebtFilters.jsx, DebtsPage.jsx | lint y build OK; recorrido en navegador pendiente de la persona | Se extrajo DebtsList en DebtsPage por complejidad |
-| T10 | (ver git log) | PaymentCard, PaymentActions (nuevos), DebtPaymentsSection | lint y build OK; recorrido en navegador pendiente de la persona | Se agregó PaymentActions para compartir los botones |
-| T11 | (ver git log) | PlanCard.jsx, SavingsPlansPage.jsx | lint y build OK; recorrido en navegador pendiente de la persona | — |
-| T12 | (ver git log) | InvitationActions, InvitationCard (nuevos), InvitationsPage | lint y build OK; recorrido en navegador pendiente de la persona | — |
-| T13 | (ver git log) | ContributionCard, WithdrawButton (nuevos), ContributionsSection | lint y build OK; recorrido en navegador pendiente de la persona | Se agregó WithdrawButton para compartir el botón |
-| T14 | (ver git log) | CategoryCard, CategoryActions, CategoryChips (nuevos), CategoryFilters, CategoriesPage | lint y build OK; recorrido en navegador pendiente de la persona | Se extrajeron CategoryActions y CategoryChips para compartir tabla y tarjeta |
-| T15 | (ver git log) | conventions.md, architecture.md | lectura: coincide con las props reales | — |
+| T01 | `017b7cf` | domainCodes.js | lint y build OK | — |
+| T02 | `f64414e` | SegmentedFilter.jsx | lint y build OK; prueba visual en T05 | — |
+| T03 | `1a1bfc9` | ListCard.jsx | lint y build OK; prueba visual en T05 | — |
+| T04 | `778ea72` | DataTable.jsx, DataTableCards.jsx | lint y build OK; sin renderCard igual que antes | DataTable dividido en Grid y Pager por complejidad (RN-04) |
+| T05 | `e43046c` | TransactionCard.jsx, TransactionFilters.jsx, TransactionsPage.jsx; se elimina TransactionCards.jsx | lint y build OK; recorrido en navegador pendiente de la persona | El filtro de tipo también cuenta para «Quitar filtros» |
+| T06 | `8791c14` | AccountActions, AccountCard, AccountStatusChip (nuevos), AccountsPage | lint y build OK; recorrido en navegador pendiente de la persona | Se agregó AccountStatusChip (no estaba en la tarea) para compartir el chip entre tabla y tarjeta |
+| T07 | `45d76db` | RecurringCard, NextDate, RecurringStatusChip (nuevos), RecurringPage | lint y build OK; recorrido en navegador pendiente de la persona (status al backend, 320 px) | Se agregó RecurringStatusChip; mensaje de vacío sin filtro nuevo |
+| T08 | `e407f43` | BudgetCard.jsx, BudgetsPage.jsx | lint y build OK; recorrido en navegador pendiente de la persona | — |
+| T09 | `680cb0f` | DebtCard.jsx, DebtFilters.jsx, DebtsPage.jsx | lint y build OK; recorrido en navegador pendiente de la persona | Se extrajo DebtsList en DebtsPage por complejidad |
+| T10 | `123ec82` | PaymentCard, PaymentActions (nuevos), DebtPaymentsSection | lint y build OK; recorrido en navegador pendiente de la persona | Se agregó PaymentActions para compartir los botones |
+| T11 | `96136bb` | PlanCard.jsx, SavingsPlansPage.jsx | lint y build OK; recorrido en navegador pendiente de la persona | — |
+| T12 | `8c0c0cc` | InvitationActions, InvitationCard (nuevos), InvitationsPage | lint y build OK; recorrido en navegador pendiente de la persona | — |
+| T13 | `12dc4e4` | ContributionCard, WithdrawButton (nuevos), ContributionsSection | lint y build OK; recorrido en navegador pendiente de la persona | Se agregó WithdrawButton para compartir el botón |
+| T14 | `7e1b2f6` | CategoryCard, CategoryActions, CategoryChips (nuevos), CategoryFilters, CategoriesPage | lint y build OK; recorrido en navegador pendiente de la persona | Se extrajeron CategoryActions y CategoryChips para compartir tabla y tarjeta |
+| T15 | `5c2a630` | conventions.md, architecture.md | lectura: coincide con las props reales | — |
+
+## 3. Pendiente
+
+- T16 (verificación final): recorrido del plan §12 en el navegador (1280, 375 y 320 px; claro y oscuro; Tab por teclado) con `laura.perez`, `mateo`, `admin.sistema` y `sin.permisos`. No hay navegador disponible para el agente; lo confirma la persona.
+- Los estados de spec, plan y tasks siguen en `Clarificada` / `Aprobado` / `Pendiente` hasta ese recorrido.
