@@ -13,7 +13,7 @@ Cada tarea cierra con `npm run lint` (0/0) y `npm run build` en verde. Las tarea
 
 ## Progreso
 
-- [ ] T01 — `plural` y `codeFilterOptions` en `domainCodes` [P]
+- [x] T01 — `plural` y `codeFilterOptions` en `domainCodes` [P]
 - [ ] T02 — `SegmentedFilter` [P]
 - [ ] T03 — `ListCard` [P]
 - [ ] T04 — `DataTable`: `renderCard`, `emptyAction` y `DataTableCards`

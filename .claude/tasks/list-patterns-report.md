@@ -1,0 +1,46 @@
+# Informe de implementación: Patrones de listas
+
+| Campo | Valor |
+|-------|-------|
+| Slug | `list-patterns` |
+| Rama | `feature/front-list-patterns` |
+| Fecha de inicio | 2026-12-06 |
+
+## 1. Análisis de reutilización
+
+### Se reutiliza tal cual
+
+| Elemento | Ubicación | Para qué |
+|----------|-----------|----------|
+| `EmptyState` (`message`, `action`) | `components/` | vacío en tabla y tarjetas, con «Quitar filtros» |
+| `MoneyText`, `getCodeInfo`, `formatDate`, `formatPercent` | `components/`, `constants/`, `utils/` | montos y chips en las tarjetas |
+| `FinanceActions` | `pages/transactions/components/` | acciones de Movimientos, Recurrentes y Presupuestos (tabla y tarjeta) |
+| `ToggleButtonGroup` de MUI | — | base de `SegmentedFilter` |
+
+### Se extiende
+
+| Elemento | Ubicación | Cambio necesario |
+|----------|-----------|------------------|
+| `DataTable` | `components/` | `renderCard`, `emptyAction` |
+| `domainCodes.js` | `constants/` | `plural` y `codeFilterOptions` |
+
+### Se crea nuevo (y por qué no existía nada reutilizable)
+
+| Elemento | Motivo |
+|----------|--------|
+| `SegmentedFilter`, `ListCard`, `DataTableCards` | Solo existían un `ToggleButtonGroup` suelto en Movimientos y `TransactionCards` con datos mezclados con estructura. |
+
+### Contradicciones entre el código, la memoria y el backend
+
+- `RecurringPage` ya tenía un filtro de estado (resuelto como C-05 en la spec).
+- `codeOptions` (`transactionFields.js`) devuelve solo `label`; no se toca: sirve a los formularios. `codeFilterOptions` es aparte porque usa `plural`.
+
+### Impacto en el plan
+
+- Ninguno.
+
+## 2. Bitácora
+
+| Tarea | Commit | Archivos | Verificación | Desviaciones |
+|-------|--------|----------|--------------|--------------|
+| T01 | (ver git log) | domainCodes.js | lint y build OK | — |
