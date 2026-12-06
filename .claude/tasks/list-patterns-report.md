@@ -51,3 +51,4 @@
 | T06 | (ver git log) | AccountActions, AccountCard, AccountStatusChip (nuevos), AccountsPage | lint y build OK; recorrido en navegador pendiente de la persona | Se agregó AccountStatusChip (no estaba en la tarea) para compartir el chip entre tabla y tarjeta |
 | T07 | (ver git log) | RecurringCard, NextDate, RecurringStatusChip (nuevos), RecurringPage | lint y build OK; recorrido en navegador pendiente de la persona (status al backend, 320 px) | Se agregó RecurringStatusChip; mensaje de vacío sin filtro nuevo |
 | T08 | (ver git log) | BudgetCard.jsx, BudgetsPage.jsx | lint y build OK; recorrido en navegador pendiente de la persona | — |
+| T09 | (ver git log) | DebtCard.jsx, DebtFilters.jsx, DebtsPage.jsx | lint y build OK; recorrido en navegador pendiente de la persona | Se extrajo DebtsList en DebtsPage por complejidad |
