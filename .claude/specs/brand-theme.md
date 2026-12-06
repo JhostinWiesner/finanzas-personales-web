@@ -37,7 +37,7 @@ Como visitante quiero ver una marca clara para recordar la app.
 - **CA-01** — Dado cualquier lugar donde hoy dice «Finanzas Personales» (barra superior, `AuthBrand`, `<title>`, README, `AGENTS.md`, `.claude/memory`), cuando se revisa, entonces dice **Squared²**. En identificadores técnicos (rutas, nombres de archivo, `base` de Vite, nombre del WAR) **no** se cambia nada (ver Fuera de alcance).
 - **CA-02** — Dado el logo, cuando se muestra, entonces es un componente `BrandLogo` reutilizable: un ícono cuadrado (marca propia en SVG, no un ícono de MUI) y la palabra «Squared» con el «²» en el color de acento (lima), como superíndice real (`<sup>`), y con `aria-label="Squared²"`.
 - **CA-03** — Dado el `<title>` del documento, cuando se carga la app, entonces es «Squared²», y la pestaña muestra un favicon nuevo con la misma marca cuadrada.
-- **CA-04** — Dado el panel de bienvenida del login (escritorio), cuando se ve, entonces muestra `BrandLogo` y el lema «Tus cuentas, cuadradas.» debajo, con los cuatro puntos actuales.
+- **CA-04** — Dado el panel de bienvenida del login (escritorio), cuando se ve, entonces muestra `BrandLogo` y el lema «Tus cuentas, cuadradas.» debajo, con los cuatro puntos actuales. En pantallas pequeñas, donde el panel se oculta, el lema aparece bajo el logo, sobre el formulario (cambio del 2026-12-06).
 
 ### HU-02: Una paleta y una fuente propias
 Como persona usuaria quiero una interfaz con personalidad, cómoda de leer.

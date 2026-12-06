@@ -1,4 +1,4 @@
-import { Box, Stack, Typography } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 import SwapHorizIcon from '@mui/icons-material/SwapHoriz';
 import PieChartIcon from '@mui/icons-material/PieChart';
 import CreditCardIcon from '@mui/icons-material/CreditCard';
@@ -19,7 +19,7 @@ const HIGHLIGHTS = [
  * Identidad de la app para las pantallas de acceso: `BrandLogo` de Squared².
  * Responsable: Jhostin (Persona A)
  * Props: variant — `'panel'` (texto claro sobre el fondo grafito del panel, con el lema y la presentación de
- *        4 puntos) o `'inline'` (colores del tema sobre el fondo de la página, para el formulario en móvil).
+ *        4 puntos) o `'inline'` (colores del tema sobre el fondo de la página, para el formulario en móvil; también lleva el lema).
  */
 export default function AuthBrand({ variant = 'inline' }) {
   if (variant === 'panel') {
@@ -42,8 +42,9 @@ export default function AuthBrand({ variant = 'inline' }) {
   }
 
   return (
-    <Box sx={{ color: 'text.primary' }}>
+    <Stack spacing={0.5} sx={{ alignItems: 'center', color: 'text.primary' }}>
       <BrandLogo />
-    </Box>
+      <Typography color="text.secondary">{TAGLINE}</Typography>
+    </Stack>
   );
 }
