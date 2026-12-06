@@ -4,7 +4,7 @@
 |-------|-------|
 | Slug | `brand-theme` |
 | Responsable | A — Jhostin |
-| Estado | Clarificada |
+| Estado | Implementado |
 | Última actualización | 2026-12-05 |
 | Fuentes | `src/theme/theme.js`, `src/layouts/AppLayout.jsx`, `UserMenu.jsx`, `AuthBrand.jsx`, `index.html`, `public/favicon.svg`, `README.md`; `conventions.md` (§Diseño); `specs/ui-polish.md` (contraste, colores con significado). No consume endpoints. |
 

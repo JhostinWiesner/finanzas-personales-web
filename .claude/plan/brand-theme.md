@@ -6,7 +6,7 @@
 | Spec | [`specs/brand-theme.md`](../specs/brand-theme.md) |
 | Responsable | A — Jhostin |
 | Rama | `feature/front-brand-theme` |
-| Estado | Aprobado |
+| Estado | Implementado |
 | Última actualización | 2026-12-05 |
 
 ## 1. Resumen y trazabilidad

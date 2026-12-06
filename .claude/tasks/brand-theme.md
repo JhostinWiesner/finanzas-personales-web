@@ -6,7 +6,7 @@
 | Plan | [`plan/brand-theme.md`](../plan/brand-theme.md) |
 | Responsable | A — Jhostin |
 | Rama | `feature/front-brand-theme` |
-| Estado | Pendiente |
+| Estado | Implementado |
 | Bloqueos externos | Ninguno (no consume endpoints; el backend solo se necesita para iniciar sesión en los recorridos). |
 
 ## Progreso
@@ -20,7 +20,7 @@
 - [x] T07 — Colores de las gráficas desde el tema
 - [x] T08 — Barrido del modo oscuro en todas las pantallas
 - [x] T09 — Nombre Squared² en documentos y memoria [P]
-- [ ] T10 — Verificación final
+- [x] T10 — Verificación final
 
 **Para todas las tareas:** backend en perfil `dev`, frontend en `http://localhost:5173/finanzas-personales-front/`, contraseña `password123`. Los colores de §12 paso 1 se miden en T01. Los guiones de medición viven en el *scratchpad*, no en el repo.
 
