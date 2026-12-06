@@ -1,10 +1,7 @@
 import { useState } from 'react';
-import { Box, Button, Chip, IconButton, MenuItem, Stack, TextField, Tooltip } from '@mui/material';
+import { Box, Button } from '@mui/material';
 import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 import AddIcon from '@mui/icons-material/Add';
-import DeleteIcon from '@mui/icons-material/Delete';
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 
 import * as accountService from '../../services/accountService';
 import useAuth from '../../hooks/useAuth';
@@ -16,16 +13,20 @@ import EmptyState from '../../components/EmptyState';
 import ErrorAlert from '../../components/ErrorAlert';
 import MoneyText from '../../components/MoneyText';
 import PageHeader from '../../components/PageHeader';
+import SegmentedFilter from '../../components/SegmentedFilter';
 import StatCard from '../../components/StatCard';
-import { ACCOUNT_STATUSES, getCodeInfo } from '../../constants/domainCodes';
+import { ACCOUNT_STATUSES, codeFilterOptions } from '../../constants/domainCodes';
 import { getErrorMessage } from '../../utils/apiError';
 import { hasPermission, PERMISSIONS } from '../../utils/authorities';
+import AccountActions from './components/AccountActions';
 import AccountBalanceDialog from './components/AccountBalanceDialog';
+import AccountCard from './components/AccountCard';
 import AccountFormDialog from './components/AccountFormDialog';
+import AccountStatusChip from './components/AccountStatusChip';
 
-const STATUS_OPTIONS = Object.entries(ACCOUNT_STATUSES);
+const STATUS_OPTIONS = codeFilterOptions(ACCOUNT_STATUSES);
 const SUMMARY_SX = { mb: 3, maxWidth: { xs: '100%', sm: 360 } };
-const FILTER_SX = { minWidth: 180, mb: 2 };
+const FILTER_SX = { mb: 2 };
 
 function buildBalancesById(consolidated) {
   const balances = {};
@@ -33,11 +34,6 @@ function buildBalancesById(consolidated) {
     balances[item.accountId] = item.currentBalance;
   });
   return balances;
-}
-
-function renderStatusChip(status) {
-  const info = getCodeInfo(ACCOUNT_STATUSES, status);
-  return <Chip label={info.label} color={info.color} size="small" />;
 }
 
 function renderCurrentBalance(row, balancesById) {
@@ -55,53 +51,18 @@ function applyStatusFilter(accounts, statusFilter) {
   return (accounts ?? []).filter((account) => account.status === statusFilter);
 }
 
-function stopAndCall(handler, row) {
-  return (event) => {
-    event.stopPropagation();
-    handler(row);
-  };
-}
-
 function buildColumns({ balancesById, canWrite, onViewBalance, onEdit, onDelete }) {
   return [
     { field: 'name', header: 'Nombre' },
     { field: 'accountTypeName', header: 'Tipo' },
-    { field: 'status', header: 'Estado', render: (row) => renderStatusChip(row.status) },
+    { field: 'status', header: 'Estado', render: (row) => <AccountStatusChip status={row.status} /> },
     { field: 'currentBalance', header: 'Saldo actual', render: (row) => renderCurrentBalance(row, balancesById) },
     {
       field: 'actions',
       header: 'Acciones',
       render: (row) => (
-        <Stack direction="row" spacing={0.5}>
-          <Tooltip title="Ver saldo">
-            <IconButton
-              size="small"
-              aria-label={`Ver saldo de ${row.name}`}
-              onClick={stopAndCall(onViewBalance, row)}
-            >
-              <VisibilityIcon fontSize="small" />
-            </IconButton>
-          </Tooltip>
-          {canWrite ? (
-            <>
-              <Tooltip title="Editar">
-                <IconButton size="small" aria-label={`Editar ${row.name}`} onClick={stopAndCall(onEdit, row)}>
-                  <EditIcon fontSize="small" />
-                </IconButton>
-              </Tooltip>
-              <Tooltip title="Eliminar">
-                <IconButton
-                  size="small"
-                  color="error"
-                  aria-label={`Eliminar ${row.name}`}
-                  onClick={stopAndCall(onDelete, row)}
-                >
-                  <DeleteIcon fontSize="small" />
-                </IconButton>
-              </Tooltip>
-            </>
-          ) : null}
-        </Stack>
+        <AccountActions account={row} canWrite={canWrite} onViewBalance={onViewBalance} onEdit={onEdit}
+          onDelete={onDelete} />
       ),
     },
   ];
@@ -129,7 +90,7 @@ function renderConsolidatedSection(consolidated) {
 }
 
 function renderAccountsSection({
-  accounts, loading, error, reload, statusFilter, onFilterChange, columns, createButton, onRowClick,
+  accounts, loading, error, reload, statusFilter, onFilterChange, columns, createButton, onRowClick, renderCard,
 }) {
   if (error) {
     return <ErrorAlert error={error} onRetry={reload} />;
@@ -139,25 +100,18 @@ function renderAccountsSection({
   }
   return (
     <>
-      <TextField
-        select
-        size="small"
-        label="Estado"
-        value={statusFilter}
-        onChange={(event) => onFilterChange(event.target.value)}
-        sx={FILTER_SX}
-      >
-        <MenuItem value="">Todas</MenuItem>
-        {STATUS_OPTIONS.map(([code, info]) => (
-          <MenuItem key={code} value={code}>{info.label}</MenuItem>
-        ))}
-      </TextField>
+      <Box sx={FILTER_SX}>
+        <SegmentedFilter value={statusFilter} onChange={onFilterChange} options={STATUS_OPTIONS} allLabel="Todas"
+          aria-label="Estado de la cuenta" />
+      </Box>
       <DataTable
         columns={columns}
         rows={applyStatusFilter(accounts, statusFilter)}
         loading={loading}
-        emptyMessage="No hay cuentas con este estado."
+        emptyMessage="No hay cuentas con estos filtros."
+        emptyAction={statusFilter ? <Button onClick={() => onFilterChange('')}>Quitar filtros</Button> : undefined}
         onRowClick={onRowClick}
+        renderCard={renderCard}
       />
     </>
   );
@@ -208,13 +162,17 @@ export default function AccountsPage() {
     }
   };
 
-  const columns = buildColumns({
-    balancesById: buildBalancesById(consolidated.data),
+  const balancesById = buildBalancesById(consolidated.data);
+  const actionProps = {
     canWrite,
     onViewBalance: setBalanceAccount,
     onEdit: setFormAccount,
     onDelete: setDeleteTarget,
-  });
+  };
+  const columns = buildColumns({ balancesById, ...actionProps });
+  const renderCard = (row, { onClick }) => (
+    <AccountCard account={row} balance={renderCurrentBalance(row, balancesById)} onClick={onClick} {...actionProps} />
+  );
 
   const createButton = canWrite ? (
     <Button variant="contained" startIcon={<AddIcon />} onClick={() => setFormAccount(null)}>
@@ -236,6 +194,7 @@ export default function AccountsPage() {
         columns,
         createButton,
         onRowClick: setBalanceAccount,
+        renderCard,
       })}
 
       {balanceAccount ? (

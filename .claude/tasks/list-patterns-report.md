@@ -48,3 +48,4 @@
 | T03 | (ver git log) | ListCard.jsx | lint y build OK; prueba visual en T05 | — |
 | T04 | (ver git log) | DataTable.jsx, DataTableCards.jsx | lint y build OK; sin renderCard igual que antes | DataTable dividido en Grid y Pager por complejidad (RN-04) |
 | T05 | (ver git log) | TransactionCard.jsx, TransactionFilters.jsx, TransactionsPage.jsx; se elimina TransactionCards.jsx | lint y build OK; recorrido en navegador pendiente de la persona | El filtro de tipo también cuenta para «Quitar filtros» |
+| T06 | (ver git log) | AccountActions, AccountCard, AccountStatusChip (nuevos), AccountsPage | lint y build OK; recorrido en navegador pendiente de la persona | Se agregó AccountStatusChip (no estaba en la tarea) para compartir el chip entre tabla y tarjeta |

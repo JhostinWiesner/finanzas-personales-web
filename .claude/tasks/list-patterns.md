@@ -18,7 +18,7 @@ Cada tarea cierra con `npm run lint` (0/0) y `npm run build` en verde. Las tarea
 - [x] T03 — `ListCard` [P]
 - [x] T04 — `DataTable`: `renderCard`, `emptyAction` y `DataTableCards`
 - [x] T05 — Movimientos: filtro segmentado y tarjetas; se elimina `TransactionCards`
-- [ ] T06 — Cuentas: filtro segmentado y tarjetas [P]
+- [x] T06 — Cuentas: filtro segmentado y tarjetas [P]
 - [ ] T07 — Recurrentes: filtro segmentado y tarjetas [P]
 - [ ] T08 — Presupuestos: tarjetas [P]
 - [ ] T09 — Deudas: filtros segmentados y tarjetas [P]
