@@ -5,10 +5,12 @@ import FilterListIcon from '@mui/icons-material/FilterList';
 import SortIcon from '@mui/icons-material/Sort';
 import {
   Badge, Box, Button, Chip, Collapse, Drawer, IconButton, ListItemIcon, Menu, MenuItem, Paper, Stack,
-  ToggleButton, ToggleButtonGroup, Tooltip, Typography, useMediaQuery,
+  Tooltip, Typography, useMediaQuery,
 } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 
+import SegmentedFilter from '../../../components/SegmentedFilter';
+import { CATEGORY_TYPES, codeFilterOptions } from '../../../constants/domainCodes';
 import { formatDate } from '../../../utils/format';
 import TransactionFilterPanel from './TransactionFilterPanel';
 
@@ -18,7 +20,7 @@ const SORT = [
   { value: 'amount,desc', label: 'Monto: mayor primero' },
   { value: 'amount,asc', label: 'Monto: menor primero' },
 ];
-const TYPES = [{ value: 'all', label: 'Todos' }, { value: 'G', label: 'Gastos' }, { value: 'I', label: 'Ingresos' }];
+const TYPES = codeFilterOptions(CATEGORY_TYPES, ['G', 'I']);
 const PANEL_FIELDS = ['accountId', 'categoryId', 'from', 'to'];
 const DRAWER_PAPER_SX = { borderTopLeftRadius: 16, borderTopRightRadius: 16, p: 2 };
 
@@ -103,11 +105,7 @@ export default function TransactionFilters({ filters, onChange, accounts, catego
   const set = (name, value) => onChange({ target: { name, value } });
   const activeCount = PANEL_FIELDS.filter((name) => filters[name] !== '').length;
 
-  const changeType = (_event, next) => {
-    if (next === null) {
-      return;
-    }
-    const type = next === 'all' ? '' : next;
+  const changeType = (type) => {
     set('type', type);
     const category = categories.find((item) => String(item.id) === String(filters.categoryId));
     if (type && category && category.type !== type) {
@@ -118,10 +116,8 @@ export default function TransactionFilters({ filters, onChange, accounts, catego
   return (
     <Stack spacing={1.5}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-        <ToggleButtonGroup exclusive size="small" value={filters.type || 'all'} onChange={changeType}
-          aria-label="Tipo de movimiento">
-          {TYPES.map(({ value, label }) => <ToggleButton key={value} value={value}>{label}</ToggleButton>)}
-        </ToggleButtonGroup>
+        <SegmentedFilter value={filters.type} onChange={changeType} options={TYPES} allLabel="Todos"
+          aria-label="Tipo de movimiento" />
         <Box sx={{ flexGrow: 1 }} />
         <Badge badgeContent={activeCount} color="primary">
           <Button variant={panelOpen ? 'contained' : 'outlined'} size="small" startIcon={<FilterListIcon />}
