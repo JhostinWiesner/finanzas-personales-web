@@ -7,7 +7,7 @@
  * - getCurrencySymbol('USD') → «US$» (adorno de los campos de dinero).
  * - formatDate('2026-11-28') → «28 de nov de 2026» (el día nunca se corre por la zona horaria).
  * - todayInBogota() → '2026-11-28' y currentMonthInBogota() → { month: 11, year: 2026 }, en hora de Colombia.
- * - formatCompactMoney(134000) → «$134 k», formatCompactMoney(1500000) → «$1,5 M» (ejes de las gráficas).
+ * - formatCompactNumber(134000) → «134 k», formatCompactNumber(1500000) → «1,5 M» (ejes de las gráficas, sin símbolo).
  * - formatPercent(73.88) → «73,88 %», formatPercent(100) → «100 %» (el porcentaje ya viene del backend).
  * - MONTH_NAMES[9] → «octubre» y shortMonth(9) → «sep» (meses 1–12).
  */
@@ -40,14 +40,9 @@ export function formatMoney(value, currency = getSessionCurrency()) {
   return formatter.format(Number(value ?? 0));
 }
 
-/** Monto abreviado para ejes de gráficas («$134 k», «$1,5 M»); `null` como 0. */
-export function formatCompactMoney(value, currency = getSessionCurrency()) {
-  const formatter = new Intl.NumberFormat(LOCALE, {
-    style: 'currency',
-    currency,
-    notation: 'compact',
-    maximumFractionDigits: 1,
-  });
+/** Número abreviado y sin símbolo para los ejes de las gráficas («134 k», «1,5 M»); `null` como 0. */
+export function formatCompactNumber(value) {
+  const formatter = new Intl.NumberFormat(LOCALE, { notation: 'compact', maximumFractionDigits: 1 });
   return formatter.format(Number(value ?? 0));
 }
 

@@ -3,10 +3,10 @@ import { LineChart, lineClasses } from '@mui/x-charts/LineChart';
 
 import ChartCard, { CHART_HEIGHT } from '../../../components/ChartCard';
 import ErrorAlert from '../../../components/ErrorAlert';
-import { formatCompactMoney, formatMoney, shortMonth } from '../../../utils/format';
+import { formatCompactNumber, formatMoney, shortMonth } from '../../../utils/format';
 
 const EMPTY_LIST = [];
-const Y_AXIS = [{ width: 64, valueFormatter: (value) => formatCompactMoney(value) }];
+const Y_AXIS = [{ width: 64, valueFormatter: (value) => formatCompactNumber(value) }];
 // El área se pinta con el color pleno de la serie: se le baja la opacidad (no es un color nuevo).
 const AREA_SX = { [`& .${lineClasses.area}`]: { fillOpacity: 0.2 } };
 

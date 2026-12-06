@@ -12,7 +12,7 @@
 ## Progreso
 
 - [x] T01 — Montos en la moneda de la sesión
-- [ ] T02 — Ejes de las gráficas sin símbolo [P]
+- [x] T02 — Ejes de las gráficas sin símbolo [P]
 - [ ] T03 — Selector de moneda y registro
 - [ ] T04 — Perfil sin preferencias, con moneda base
 - [ ] T05 — Guarda de moneda pendiente
