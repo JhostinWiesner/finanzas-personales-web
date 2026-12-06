@@ -6,6 +6,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import useAuth from '../hooks/useAuth';
 import NavList from './NavList';
 import UserMenu from './UserMenu';
+import ThemeToggle from '../components/ThemeToggle';
 
 const DRAWER_WIDTH = 248;
 
@@ -50,6 +51,7 @@ export default function AppLayout() {
             <MenuIcon />
           </IconButton>
           <Typography variant="h6" noWrap sx={{ flexGrow: 1 }}>Finanzas Personales</Typography>
+          <ThemeToggle />
           <UserMenu name={user?.name} onProfile={() => navigate('/profile')} onLogout={handleLogout} />
         </Toolbar>
       </AppBar>
