@@ -12,13 +12,14 @@ import ThemeToggle from '../components/ThemeToggle';
 const DRAWER_WIDTH = 248;
 
 /**
- * Layout de la zona privada: barra superior + menú lateral + <Outlet />.
+ * Layout de la zona privada: barra superior (logo, tema y usuario) + menú lateral + <Outlet />.
  * Responsable: Jhostin (Persona A)
  *
  * - El menú se filtra con los roles y permisos del JWT (`NavList`).
  * - Desde `md` el Drawer es permanente; en pantallas menores es temporal: se abre con el botón de la barra
  *   y se cierra al elegir un ítem.
- * - La barra muestra el nombre del JWT con el menú de usuario («Perfil» y «Cerrar sesión»).
+ * - La barra muestra `BrandLogo` (nunca se recorta), el selector de tema (desde `sm`; en `xs` va en el menú de
+ *   usuario) y el avatar con el primer nombre del JWT.
  * - No llama al API: barra y menú siguen visibles aunque la página hija cargue o falle.
  */
 export default function AppLayout() {
@@ -53,8 +54,8 @@ export default function AppLayout() {
           </IconButton>
           <BrandLogo />
           <Box sx={{ flexGrow: 1 }} />
-          <ThemeToggle />
-          <UserMenu name={user?.name} onProfile={() => navigate('/profile')} onLogout={handleLogout} />
+          <ThemeToggle sx={{ display: { xs: 'none', sm: 'inline-flex' } }} />
+          <UserMenu name={user?.name} email={user?.sub} onProfile={() => navigate('/profile')} onLogout={handleLogout} />
         </Toolbar>
       </AppBar>
 

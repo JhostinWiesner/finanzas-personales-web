@@ -15,7 +15,7 @@
 - [x] T02 — Utilidades de nombre: iniciales y primer nombre [P]
 - [x] T03 — `useThemeMode`, `ThemeToggle` y script de modo inicial
 - [x] T04 — `BrandLogo`, favicon y título
-- [ ] T05 — Barra superior y menú de usuario
+- [x] T05 — Barra superior y menú de usuario
 - [ ] T06 — Marca y selector de tema en login y registro
 - [ ] T07 — Colores de las gráficas desde el tema
 - [ ] T08 — Barrido del modo oscuro en todas las pantallas
