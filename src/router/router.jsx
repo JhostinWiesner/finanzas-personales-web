@@ -18,8 +18,6 @@ import SavingsPlanDetailPage from '../pages/savings-plans/SavingsPlanDetailPage'
 import InvitationsPage from '../pages/savings-plans/InvitationsPage';
 import ReportsPage from '../pages/reports/ReportsPage';
 import ProfilePage from '../pages/profile/ProfilePage';
-import CurrenciesPage from '../pages/admin/CurrenciesPage';
-import AcademicProgramsPage from '../pages/admin/AcademicProgramsPage';
 import AccountTypesPage from '../pages/admin/AccountTypesPage';
 import ForbiddenPage from '../pages/errors/ForbiddenPage';
 import NotFoundPage from '../pages/errors/NotFoundPage';
@@ -83,8 +81,6 @@ export const router = createBrowserRouter([
             path: 'admin',
             element: <ProtectedRoute roles={[ROLES.ADMIN]} />,
             children: [
-              { path: 'currencies', Component: CurrenciesPage },
-              { path: 'academic-programs', Component: AcademicProgramsPage },
               { path: 'account-types', Component: AccountTypesPage },
             ],
           },

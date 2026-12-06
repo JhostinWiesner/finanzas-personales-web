@@ -14,12 +14,12 @@ import PageHeader from '../../../components/PageHeader';
 import { getErrorMessage } from '../../../utils/apiError';
 import CatalogFormDialog from './CatalogFormDialog';
 
-/** «Moneda creada.» / «Tipo de cuenta creado.»: el participio concuerda con el género del sustantivo. */
+/** «Tipo de cuenta creado.»: el participio concuerda con el género del sustantivo. */
 function successMessage(config, stem) {
   return `${config.noun} ${stem}${config.feminine ? 'a' : 'o'}.`;
 }
 
-/** Texto del botón de crear: «Nueva moneda» / «Nuevo programa». */
+/** Texto del botón de crear: «Nuevo tipo de cuenta» (o «Nueva …» si el sustantivo es femenino). */
 function getNewLabel(config) {
   return `${config.feminine ? 'Nueva' : 'Nuevo'} ${config.nounLower}`;
 }
@@ -58,8 +58,8 @@ function buildColumns(config, { onEdit, onDelete }) {
 }
 
 /**
- * Pantalla de un catálogo (monedas, programas o tipos de cuenta): listado, creación, edición y eliminación con confirmación.
- * Las tres páginas de administración solo cambian la `config`, por eso la lógica vive aquí una sola vez.
+ * Pantalla de un catálogo (hoy, tipos de cuenta): listado, creación, edición y eliminación con confirmación.
+ * La página solo aporta la `config`, así que otro catálogo reutiliza esta lógica.
  * Responsable: Jhostin (Persona A)
  * Props: config { title, subtitle, noun, nounLower, feminine, columns, fields, getAll, create, update, remove, getKey, getName }
  */

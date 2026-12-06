@@ -18,7 +18,7 @@
 - [x] T05 — Guarda de moneda pendiente
 - [x] T06 — Elegir la moneda pendiente
 - [x] T07 — Ayuda al invitar a un plan [P]
-- [ ] T08 — Quitar la administración de monedas y programas [P]
+- [x] T08 — Quitar la administración de monedas y programas [P]
 - [ ] T09 — README, índice y skills sin la universidad [P]
 - [ ] T10 — Actualizar la memoria
 - [ ] T11 — Verificación final
