@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Stack, TextField } from '@mui/material';
+import { Stack, TextField, Typography } from '@mui/material';
 
 import * as savingsPlanService from '../../../services/savingsPlanService';
 import useForm from '../../../hooks/useForm';
@@ -10,6 +10,8 @@ import MoneyField from '../../../components/MoneyField';
 
 const EMPTY_VALUES = { inviteeEmail: '', individualGoal: '' };
 const GOAL_ERROR = 'El monto debe ser mayor que cero.';
+// Los planes compartidos no convierten montos: el backend responde 409 si las monedas difieren.
+const CURRENCY_HINT = 'Solo puedes invitar a personas que usen tu misma moneda.';
 
 /** Solo lo obvio, con los mensajes del backend (RN-13); el formato del correo lo valida el backend. */
 function validate(values) {
@@ -87,6 +89,7 @@ export default function InviteParticipantDialog({ planId, onClose, onSaved }) {
       error={formError}
     >
       <Stack spacing={2}>
+        <Typography variant="body2" color="text.secondary">{CURRENCY_HINT}</Typography>
         <TextField
           label="Correo" name="inviteeEmail" type="email" value={values.inviteeEmail} onChange={handleChange}
           error={Boolean(errors.inviteeEmail)} helperText={errors.inviteeEmail} disabled={submitting}

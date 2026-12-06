@@ -17,7 +17,7 @@
 - [x] T04 — Perfil sin preferencias, con moneda base
 - [x] T05 — Guarda de moneda pendiente
 - [x] T06 — Elegir la moneda pendiente
-- [ ] T07 — Ayuda al invitar a un plan [P]
+- [x] T07 — Ayuda al invitar a un plan [P]
 - [ ] T08 — Quitar la administración de monedas y programas [P]
 - [ ] T09 — README, índice y skills sin la universidad [P]
 - [ ] T10 — Actualizar la memoria
