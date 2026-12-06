@@ -1,12 +1,13 @@
 import { useState } from 'react';
 
-import { Button, Chip, MenuItem, Stack, TextField } from '@mui/material';
+import { Button, Stack } from '@mui/material';
 
 import DataTable from '../../components/DataTable';
 import ErrorAlert from '../../components/ErrorAlert';
 import MoneyText from '../../components/MoneyText';
 import PageHeader from '../../components/PageHeader';
-import { getCodeInfo, RECURRING_FREQUENCIES, RECURRING_STATUSES } from '../../constants/domainCodes';
+import SegmentedFilter from '../../components/SegmentedFilter';
+import { codeFilterOptions, getCodeInfo, RECURRING_FREQUENCIES, RECURRING_STATUSES } from '../../constants/domainCodes';
 import useAuth from '../../hooks/useAuth';
 import useFetch from '../../hooks/useFetch';
 import useNotification from '../../hooks/useNotification';
@@ -14,44 +15,14 @@ import * as accountsApi from '../../services/accountService';
 import * as categoriesApi from '../../services/categoryService';
 import * as recurring from '../../services/recurringService';
 import { hasPermission, PERMISSIONS } from '../../utils/authorities';
-import { daysFromToday, formatDate } from '../../utils/format';
 import FinanceActions from '../transactions/components/FinanceActions';
-import { codeOptions } from '../transactions/transactionFields';
+import NextDate from './components/NextDate';
+import RecurringCard from './components/RecurringCard';
 import RecurringDialogs from './components/RecurringDialogs';
+import RecurringStatusChip from './components/RecurringStatusChip';
 
 const EMPTY = [];
-
-function Status({ status }) {
-  const { label, color } = getCodeInfo(RECURRING_STATUSES, status);
-  return <Chip size="small" label={label} color={color} />;
-}
-
-const SOON_DAYS = 7;
-const plural = (n) => `${n} ${n === 1 ? 'día' : 'días'}`;
-
-// Aviso junto al próximo cobro de un recurrente activo: atrasado, hoy o pronto.
-function dueChip(days) {
-  if (days === null) {
-    return null;
-  }
-  if (days < 0) {
-    return { label: `Atrasado · ${plural(-days)}`, color: 'warning' };
-  }
-  if (days === 0) {
-    return { label: 'Hoy', color: 'primary' };
-  }
-  return days <= SOON_DAYS ? { label: `En ${plural(days)}`, color: 'default', variant: 'outlined' } : null;
-}
-
-function NextDate({ row }) {
-  const chip = dueChip(row.status === 'A' ? daysFromToday(row.nextDate) : null);
-  return (
-    <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
-      <span>{formatDate(row.nextDate) || '—'}</span>
-      {chip ? <Chip size="small" {...chip} /> : null}
-    </Stack>
-  );
-}
+const STATUS_OPTIONS = codeFilterOptions(RECURRING_STATUSES);
 
 function columnsFor(open) {
   const columns = [
@@ -61,7 +32,7 @@ function columnsFor(open) {
     { field: 'amount', header: 'Monto', render: (row) => <MoneyText value={row.amount} type={row.categoryType} /> },
     { field: 'frequency', header: 'Frecuencia', render: (row) => getCodeInfo(RECURRING_FREQUENCIES, row.frequency).label },
     { field: 'nextDate', header: 'Próximo cobro', render: (row) => <NextDate row={row} /> },
-    { field: 'status', header: 'Estado', render: (row) => <Status status={row.status} /> },
+    { field: 'status', header: 'Estado', render: (row) => <RecurringStatusChip status={row.status} /> },
   ];
   if (open) {
     columns.push({ field: 'actions', header: 'Acciones', render: (row) => (
@@ -101,14 +72,15 @@ export default function RecurringPage() {
         </Button>
       ) : null} />
       <ErrorAlert error={catalog.error} onRetry={catalog.reload} />
-      <TextField label="Estado" select size="small" sx={{ maxWidth: 240 }} value={status}
-        onChange={(event) => setStatus(event.target.value)}>
-        <MenuItem value="">Todos</MenuItem>
-        {codeOptions(RECURRING_STATUSES).map(({ value, label }) => <MenuItem key={value} value={value}>{label}</MenuItem>)}
-      </TextField>
+      <SegmentedFilter value={status} onChange={setStatus} options={STATUS_OPTIONS} allLabel="Todos"
+        aria-label="Estado del recurrente" />
       <ErrorAlert error={list.error} onRetry={list.reload} />
       {!list.error ? <DataTable columns={columnsFor(canWrite ? open : null)} rows={list.data}
-        loading={list.loading} emptyMessage="No hay recurrentes para este estado." /> : null}
+        loading={list.loading} renderCard={(row) => (
+          <RecurringCard row={row} open={canWrite ? open : null} />
+        )}
+        emptyMessage={status ? 'No hay recurrentes con estos filtros.' : 'Aún no tienes movimientos recurrentes.'}
+        emptyAction={status ? <Button onClick={() => setStatus('')}>Quitar filtros</Button> : undefined} /> : null}
       {dialog ? <RecurringDialogs dialog={dialog} accounts={accounts} categories={categories}
         onChanged={changed} onClose={close} /> : null}
     </Stack>
