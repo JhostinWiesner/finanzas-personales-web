@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Outlet, useNavigate } from 'react-router';
-import { AppBar, Box, Drawer, IconButton, Toolbar, Typography } from '@mui/material';
+import { AppBar, Box, Drawer, IconButton, Toolbar } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 
 import useAuth from '../hooks/useAuth';
 import NavList from './NavList';
 import UserMenu from './UserMenu';
+import BrandLogo from '../components/BrandLogo';
 import ThemeToggle from '../components/ThemeToggle';
 
 const DRAWER_WIDTH = 248;
@@ -50,7 +51,8 @@ export default function AppLayout() {
           >
             <MenuIcon />
           </IconButton>
-          <Typography variant="h6" noWrap sx={{ flexGrow: 1 }}>Finanzas Personales</Typography>
+          <BrandLogo />
+          <Box sx={{ flexGrow: 1 }} />
           <ThemeToggle />
           <UserMenu name={user?.name} onProfile={() => navigate('/profile')} onLogout={handleLogout} />
         </Toolbar>
