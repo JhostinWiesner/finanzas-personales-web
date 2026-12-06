@@ -48,3 +48,4 @@
 
 | Tarea | Commit | Archivos | Verificación | Desviaciones |
 |-------|--------|----------|--------------|--------------|
+| T01 | `6ff58ad` | 5 | lint 0/0 + build OK; contraste medido (todos ≥ 4.5:1, chart ≥ 4.6:1); en Node: `theme.vars`, `t.alpha` y `applyStyles('dark')` generan variables CSS. **Falta el recorrido en navegador** (pedido a la persona) | `t.alpha` sí existe en 9.6.0; no hizo falta el plan B con `mainChannel`. Contraste: nada que ajustar |
