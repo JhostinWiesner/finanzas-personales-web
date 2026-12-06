@@ -55,3 +55,11 @@
 | T07 | `866c9fb` | 1 | lint + build + Edge, plan «Viaje a Brasil» de Laura: ayuda visible; invitar cuenta USD → «Solo puedes invitar a personas con la misma moneda base del plan.»; invitar `sin.permisos` con rol `USER` y sin moneda → «La persona invitada todavía no ha elegido su moneda base.»; diálogo abierto; sin errores de consola | El botón se llama «Invitar» |
 | T08 | `75377ba` | 8 | lint + build + Edge: ADMIN llega a /admin/account-types con solo «Tipos de cuenta» en Administración; /admin/currencies y /admin/academic-programs → 404; crear, editar y eliminar un tipo de cuenta; sin errores de consola | El CRUD se probó con `admin` aún con rol `USER`; el inicio y el menú, tras quitárselo |
 | T09 | `df23919` | 7 | lint + build + búsqueda: en README, AGENTS, CONTRIBUTING y skills solo quedan «Credits» y las filas históricas de estado; correos del README iguales a la semilla | Se ajustó también la fila de la guía de patrones en AGENTS.md (D-01) |
+| T10 | `6db7d9c` | 4 | lint + build + búsqueda en `.claude/memory/` sin Icesi, universidad, programas ni `/admin/currencies` | Se actualizaron además las filas del backlog que describían catálogos borrados |
+
+## 5. Hallazgos y pendientes
+
+- **Pendiente T11:** verificación final sobre una base recién iniciada. La base usada en T01–T10 quedó con cuentas de prueba, `admin@example.com` con moneda USD (sin rol `USER`) y datos creados en los recorridos.
+- **Método de los recorridos:** sin herramientas de navegador, se hicieron con Edge sin interfaz controlado por scripts temporales (fuera del repositorio). Falta una mirada humana.
+- **Anterior a este feature:** aviso de React en consola por la prop `alignItems` en `Stack` de `ProfileSummary` (MUI 9 espera `sx`). No se corrigió.
+- **Backend:** durante la implementación el backend cambió de semilla (pasó de `@icesi.edu.co` a `@example.com`) y estuvo caído unos minutos.
