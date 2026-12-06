@@ -1,6 +1,6 @@
 import { Navigate, Outlet } from 'react-router';
 import useAuth from '../hooks/useAuth';
-import { hasPermission, hasRole } from '../utils/authorities';
+import { hasPermission, hasRole, isCurrencyPending } from '../utils/authorities';
 
 /** ¿La sesión cumple lo que la ruta exige? Basta uno de `roles`; todos los `permissions`; uno de `anyPermissions`. */
 function isAllowed(user, { roles, permissions, anyPermissions }) {
@@ -20,13 +20,15 @@ function isAllowed(user, { roles, permissions, anyPermissions }) {
  *   { element: <ProtectedRoute roles={[ROLES.ADMIN]} />, children: [...] }        → basta uno de los roles
  *   { element: <ProtectedRoute permissions={[PERMISSIONS.SAVINGS_MANAGE]} />, children: [...] } → todos los permisos
  *   { element: <ProtectedRoute anyPermissions={[PERMISSIONS.FINANCE_READ, PERMISSIONS.CATALOG_ADMIN]} />, ... } → basta uno
+ *   { element: <ProtectedRoute permissions={[...]} requiresCurrency />, ... }     → además, moneda base elegida
  *
  * - Sin sesión → /login.
  * - Sin el rol o los permisos → /forbidden.
+ * - Con `requiresCurrency` y la moneda base pendiente → /profile, donde se elige.
  * - Con acceso → <Outlet />.
  * Solo oculta pantallas: la seguridad real la aplica el backend.
  */
-export default function ProtectedRoute({ roles, permissions, anyPermissions }) {
+export default function ProtectedRoute({ roles, permissions, anyPermissions, requiresCurrency = false }) {
   const { user, isAuthenticated } = useAuth();
 
   if (!isAuthenticated) {
@@ -35,6 +37,10 @@ export default function ProtectedRoute({ roles, permissions, anyPermissions }) {
 
   if (!isAllowed(user, { roles, permissions, anyPermissions })) {
     return <Navigate to="/forbidden" replace />;
+  }
+
+  if (requiresCurrency && isCurrencyPending(user)) {
+    return <Navigate to="/profile" replace />;
   }
 
   return <Outlet />;
