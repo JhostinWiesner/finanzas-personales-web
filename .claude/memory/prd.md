@@ -1,4 +1,4 @@
-# PRD — Finanzas Personales (Frontend)
+# PRD — Squared² (Frontend)
 
 ## Propósito
 

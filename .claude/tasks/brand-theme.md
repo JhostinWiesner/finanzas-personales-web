@@ -18,7 +18,7 @@
 - [x] T05 — Barra superior y menú de usuario
 - [x] T06 — Marca y selector de tema en login y registro
 - [x] T07 — Colores de las gráficas desde el tema
-- [ ] T08 — Barrido del modo oscuro en todas las pantallas
+- [x] T08 — Barrido del modo oscuro en todas las pantallas
 - [ ] T09 — Nombre Squared² en documentos y memoria [P]
 - [ ] T10 — Verificación final
 
