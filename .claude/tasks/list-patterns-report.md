@@ -57,3 +57,4 @@
 | T12 | (ver git log) | InvitationActions, InvitationCard (nuevos), InvitationsPage | lint y build OK; recorrido en navegador pendiente de la persona | — |
 | T13 | (ver git log) | ContributionCard, WithdrawButton (nuevos), ContributionsSection | lint y build OK; recorrido en navegador pendiente de la persona | Se agregó WithdrawButton para compartir el botón |
 | T14 | (ver git log) | CategoryCard, CategoryActions, CategoryChips (nuevos), CategoryFilters, CategoriesPage | lint y build OK; recorrido en navegador pendiente de la persona | Se extrajeron CategoryActions y CategoryChips para compartir tabla y tarjeta |
+| T15 | (ver git log) | conventions.md, architecture.md | lectura: coincide con las props reales | — |

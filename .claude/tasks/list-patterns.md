@@ -27,7 +27,7 @@ Cada tarea cierra con `npm run lint` (0/0) y `npm run build` en verde. Las tarea
 - [x] T12 — Invitaciones: tarjetas [P]
 - [x] T13 — Aportes de un plan como tarjetas [P]
 - [x] T14 — Categorías: filtro segmentado y tarjetas [P]
-- [ ] T15 — Documentar en `conventions.md` y `architecture.md`
+- [x] T15 — Documentar en `conventions.md` y `architecture.md`
 - [ ] T16 — Verificación final
 
 `[P]` = no depende de otra tarea de su mismo nivel. T05 a T14 dependen de T01 a T04 y entre sí son independientes (tocan archivos distintos).
