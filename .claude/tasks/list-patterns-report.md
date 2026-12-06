@@ -50,3 +50,4 @@
 | T05 | (ver git log) | TransactionCard.jsx, TransactionFilters.jsx, TransactionsPage.jsx; se elimina TransactionCards.jsx | lint y build OK; recorrido en navegador pendiente de la persona | El filtro de tipo también cuenta para «Quitar filtros» |
 | T06 | (ver git log) | AccountActions, AccountCard, AccountStatusChip (nuevos), AccountsPage | lint y build OK; recorrido en navegador pendiente de la persona | Se agregó AccountStatusChip (no estaba en la tarea) para compartir el chip entre tabla y tarjeta |
 | T07 | (ver git log) | RecurringCard, NextDate, RecurringStatusChip (nuevos), RecurringPage | lint y build OK; recorrido en navegador pendiente de la persona (status al backend, 320 px) | Se agregó RecurringStatusChip; mensaje de vacío sin filtro nuevo |
+| T08 | (ver git log) | BudgetCard.jsx, BudgetsPage.jsx | lint y build OK; recorrido en navegador pendiente de la persona | — |
