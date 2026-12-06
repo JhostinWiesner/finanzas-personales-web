@@ -1,14 +1,19 @@
 /**
- * Formateo de dinero y fechas (zona del negocio: America/Bogota). Funciones puras, sin React.
+ * Formateo de dinero y fechas (zona del negocio: America/Bogota). Sin React.
+ * La moneda por defecto es la de la sesión (`getSessionCurrency`, lee el token); el resto son funciones puras.
  * Responsable: Persona C
  *
- * - formatMoney(1234567.5) → «$ 1.234.568» (COP sin decimales); formatMoney(1234.5, 'USD') → «US$ 1.234,50».
+ * - formatMoney(1234567.5, 'COP') → «$ 1.234.568» (sin decimales); formatMoney(1234.5, 'USD') → «US$ 1.234,50».
+ * - getCurrencySymbol('USD') → «US$» (adorno de los campos de dinero).
+ * - formatCurrencyName('Dólar estadounidense', 'US$') → «Dólar estadounidense (US$)».
  * - formatDate('2026-11-28') → «28 de nov de 2026» (el día nunca se corre por la zona horaria).
  * - todayInBogota() → '2026-11-28' y currentMonthInBogota() → { month: 11, year: 2026 }, en hora de Colombia.
- * - formatCompactMoney(134000) → «$134 k», formatCompactMoney(1500000) → «$1,5 M» (ejes de las gráficas).
+ * - formatCompactNumber(134000) → «134 k», formatCompactNumber(1500000) → «1,5 M» (ejes de las gráficas, sin símbolo).
  * - formatPercent(73.88) → «73,88 %», formatPercent(100) → «100 %» (el porcentaje ya viene del backend).
  * - MONTH_NAMES[9] → «octubre» y shortMonth(9) → «sep» (meses 1–12).
  */
+import { getSessionCurrency } from './session';
+
 const LOCALE = 'es-CO';
 const BUSINESS_TIME_ZONE = 'America/Bogota';
 const NO_DECIMALS = { minimumFractionDigits: 0, maximumFractionDigits: 0 };
@@ -30,21 +35,27 @@ export const MONTH_NAMES = [
 ];
 
 /** Monto con el formato de su moneda; COP sin decimales y `null` como 0. */
-export function formatMoney(value, currency = 'COP') {
+export function formatMoney(value, currency = getSessionCurrency()) {
   const digits = currency === 'COP' ? NO_DECIMALS : {};
   const formatter = new Intl.NumberFormat(LOCALE, { style: 'currency', currency, ...digits });
   return formatter.format(Number(value ?? 0));
 }
 
-/** Monto abreviado para ejes de gráficas («$134 k», «$1,5 M»); `null` como 0. */
-export function formatCompactMoney(value, currency = 'COP') {
-  const formatter = new Intl.NumberFormat(LOCALE, {
-    style: 'currency',
-    currency,
-    notation: 'compact',
-    maximumFractionDigits: 1,
-  });
+/** Número abreviado y sin símbolo para los ejes de las gráficas («134 k», «1,5 M»); `null` como 0. */
+export function formatCompactNumber(value) {
+  const formatter = new Intl.NumberFormat(LOCALE, { notation: 'compact', maximumFractionDigits: 1 });
   return formatter.format(Number(value ?? 0));
+}
+
+/** Símbolo con el que `formatMoney` muestra la moneda: «$», «US$», «EUR». */
+export function getCurrencySymbol(currency = getSessionCurrency()) {
+  const formatter = new Intl.NumberFormat(LOCALE, { style: 'currency', currency });
+  return formatter.formatToParts(0).find((part) => part.type === 'currency').value;
+}
+
+/** Moneda como la nombra el API (`name` y `symbol`): «Peso colombiano ($)». */
+export function formatCurrencyName(name, symbol) {
+  return `${name} (${symbol})`;
 }
 
 /** Porcentaje del backend (0–100 o más) como «73,88 %»; hasta dos decimales. */
@@ -100,4 +111,16 @@ export function todayInBogota(now = new Date()) {
 export function currentMonthInBogota(now = new Date()) {
   const { year, month } = bogotaParts(now);
   return { month: Number(month), year: Number(year) };
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Días entre hoy (Bogotá) y una fecha 'yyyy-MM-dd': negativo si ya pasó, 0 si es hoy. */
+export function daysFromToday(isoDate, now = new Date()) {
+  if (!isoDate) {
+    return null;
+  }
+  const today = Date.parse(`${todayInBogota(now)}T00:00:00Z`);
+  const target = Date.parse(`${isoDate}T00:00:00Z`);
+  return Math.round((target - today) / DAY_MS);
 }

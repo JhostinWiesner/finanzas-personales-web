@@ -14,7 +14,7 @@ import * as accountsApi from '../../services/accountService';
 import * as categoriesApi from '../../services/categoryService';
 import * as recurring from '../../services/recurringService';
 import { hasPermission, PERMISSIONS } from '../../utils/authorities';
-import { formatDate } from '../../utils/format';
+import { daysFromToday, formatDate } from '../../utils/format';
 import FinanceActions from '../transactions/components/FinanceActions';
 import { codeOptions } from '../transactions/transactionFields';
 import RecurringDialogs from './components/RecurringDialogs';
@@ -26,6 +26,33 @@ function Status({ status }) {
   return <Chip size="small" label={label} color={color} />;
 }
 
+const SOON_DAYS = 7;
+const plural = (n) => `${n} ${n === 1 ? 'día' : 'días'}`;
+
+// Aviso junto al próximo cobro de un recurrente activo: atrasado, hoy o pronto.
+function dueChip(days) {
+  if (days === null) {
+    return null;
+  }
+  if (days < 0) {
+    return { label: `Atrasado · ${plural(-days)}`, color: 'warning' };
+  }
+  if (days === 0) {
+    return { label: 'Hoy', color: 'primary' };
+  }
+  return days <= SOON_DAYS ? { label: `En ${plural(days)}`, color: 'default', variant: 'outlined' } : null;
+}
+
+function NextDate({ row }) {
+  const chip = dueChip(row.status === 'A' ? daysFromToday(row.nextDate) : null);
+  return (
+    <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
+      <span>{formatDate(row.nextDate) || '—'}</span>
+      {chip ? <Chip size="small" {...chip} /> : null}
+    </Stack>
+  );
+}
+
 function columnsFor(open) {
   const columns = [
     { field: 'name', header: 'Nombre' },
@@ -33,7 +60,7 @@ function columnsFor(open) {
     { field: 'categoryName', header: 'Categoría' },
     { field: 'amount', header: 'Monto', render: (row) => <MoneyText value={row.amount} type={row.categoryType} /> },
     { field: 'frequency', header: 'Frecuencia', render: (row) => getCodeInfo(RECURRING_FREQUENCIES, row.frequency).label },
-    { field: 'nextDate', header: 'Próxima fecha', render: (row) => formatDate(row.nextDate) || '—' },
+    { field: 'nextDate', header: 'Próximo cobro', render: (row) => <NextDate row={row} /> },
     { field: 'status', header: 'Estado', render: (row) => <Status status={row.status} /> },
   ];
   if (open) {

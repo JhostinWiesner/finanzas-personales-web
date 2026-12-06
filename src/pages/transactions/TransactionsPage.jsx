@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
-import { Alert, Button, Stack } from '@mui/material';
+import { Alert, Button, Stack, useMediaQuery } from '@mui/material';
+import { useTheme } from '@mui/material/styles';
 
 import DataTable from '../../components/DataTable';
 import ErrorAlert from '../../components/ErrorAlert';
@@ -16,21 +17,23 @@ import * as transactions from '../../services/transactionService';
 import { hasPermission, PERMISSIONS } from '../../utils/authorities';
 import { formatDate } from '../../utils/format';
 import FinanceActions from './components/FinanceActions';
+import TransactionCards from './components/TransactionCards';
 import TransactionDialogs from './components/TransactionDialogs';
 import TransactionFilters from './components/TransactionFilters';
 
 const FILTERS = { accountId: '', categoryId: '', type: '', sort: 'date,desc', from: '', to: '' };
 const EMPTY = [];
 
-function columnsFor(categories, edit, remove) {
+// Tipo (I/G) de un movimiento: el que trae la fila o el de su categoría.
+const typeOfRow = (categories) => (row) => row.categoryType ?? categories.find((item) => item.id === row.categoryId)?.type;
+
+function columnsFor(typeOf, edit, remove) {
   const columns = [
     { field: 'date', header: 'Fecha', render: (row) => formatDate(row.date) },
     { field: 'financialAccountName', header: 'Cuenta' },
     { field: 'categoryName', header: 'Categoría' },
     { field: 'description', header: 'Descripción', render: (row) => row.description || '—' },
-    { field: 'amount', header: 'Monto', render: (row) => (
-      <MoneyText value={row.amount} type={row.categoryType ?? categories.find((item) => item.id === row.categoryId)?.type} />
-    ) },
+    { field: 'amount', header: 'Monto', render: (row) => <MoneyText value={row.amount} type={typeOf(row)} /> },
   ];
   if (edit) {
     columns.push({ field: 'actions', header: 'Acciones', render: (row) => (
@@ -54,21 +57,29 @@ function invalidDates({ from, to }) {
   return Boolean(from && to && from > to);
 }
 
-function TransactionResults({ invalid, list, columns, rows, page, onPageChange }) {
+const EMPTY_MESSAGE = 'No hay movimientos para estos filtros.';
+
+function TransactionResults({ invalid, list, columns, rows, page, onPageChange, cards }) {
   if (invalid) {
     return <Alert severity="warning">La fecha inicial debe ser anterior o igual a la final.</Alert>;
   }
   if (list.error) {
     return <ErrorAlert error={list.error} onRetry={list.reload} />;
   }
+  const total = list.data?.page?.totalElements;
+  if (cards) {
+    return <TransactionCards {...cards} rows={rows} loading={list.loading} page={page} total={total}
+      onPageChange={onPageChange} emptyMessage={EMPTY_MESSAGE} />;
+  }
   return <DataTable columns={columns} rows={rows} loading={list.loading} page={page}
-    total={list.data?.page?.totalElements} onPageChange={onPageChange}
-    emptyMessage="No hay movimientos para estos filtros." />;
+    total={total} onPageChange={onPageChange} emptyMessage={EMPTY_MESSAGE} />;
 }
 // Responsable: Persona B.
 export default function TransactionsPage() {
   const { user } = useAuth();
   const { notify } = useNotification();
+  const theme = useTheme();
+  const mobile = useMediaQuery(theme.breakpoints.down('md'));
   const canWrite = hasPermission(user, PERMISSIONS.FINANCE_WRITE);
   const [filters, setFilters] = useState(FILTERS);
   const [page, setPage] = useState(0);
@@ -101,7 +112,11 @@ export default function TransactionsPage() {
     }
   }
 
-  const columns = columnsFor(categories, canWrite ? (row) => open('edit', row) : null, (row) => open('delete', row));
+  const typeOf = typeOfRow(categories);
+  const edit = canWrite ? (row) => open('edit', row) : null;
+  const remove = (row) => open('delete', row);
+  const columns = columnsFor(typeOf, edit, remove);
+  const cards = mobile ? { typeOf, onEdit: edit, onDelete: remove } : null;
 
   return (
     <Stack spacing={2}>
@@ -113,7 +128,7 @@ export default function TransactionsPage() {
       <ErrorAlert error={catalog.error} onRetry={catalog.reload} />
       <TransactionFilters filters={filters} onChange={changeFilter} accounts={accounts} categories={categories} />
       <TransactionResults invalid={invalidDates(filters)} list={list} columns={columns}
-        rows={rows} page={page} onPageChange={setPage} />
+        rows={rows} page={page} onPageChange={setPage} cards={cards} />
       {dialog ? <TransactionDialogs dialog={dialog} accounts={accounts} categories={categories}
         onClose={close} onChanged={changed} /> : null}
     </Stack>

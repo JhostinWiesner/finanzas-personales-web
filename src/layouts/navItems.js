@@ -7,8 +7,6 @@ import PieChartIcon from '@mui/icons-material/PieChart';
 import CreditCardIcon from '@mui/icons-material/CreditCard';
 import SavingsIcon from '@mui/icons-material/Savings';
 import AssessmentIcon from '@mui/icons-material/Assessment';
-import PaidIcon from '@mui/icons-material/Paid';
-import SchoolIcon from '@mui/icons-material/School';
 import AccountTreeIcon from '@mui/icons-material/AccountTree';
 import PersonIcon from '@mui/icons-material/Person';
 import { PERMISSIONS, ROLES } from '../utils/authorities';
@@ -44,8 +42,6 @@ export const NAV_SECTIONS = [
   {
     title: 'Administración',
     items: [
-      { to: '/admin/currencies', label: 'Monedas', icon: PaidIcon, role: ROLES.ADMIN },
-      { to: '/admin/academic-programs', label: 'Programas', icon: SchoolIcon, role: ROLES.ADMIN },
       { to: '/admin/account-types', label: 'Tipos de cuenta', icon: AccountTreeIcon, role: ROLES.ADMIN },
     ],
   },

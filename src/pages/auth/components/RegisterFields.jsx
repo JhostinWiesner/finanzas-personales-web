@@ -1,23 +1,17 @@
 import { Stack, TextField } from '@mui/material';
 
-import CatalogSelect from '../../../components/CatalogSelect';
+import CurrencyAutocomplete from '../../../components/CurrencyAutocomplete';
 import PasswordField from '../../../components/PasswordField';
-
-const toProgramOption = (program) => ({ value: String(program.id), label: program.name });
-const toCurrencyOption = (currency) => ({ value: currency.code, label: `${currency.name} (${currency.symbol})` });
 
 /**
  * Campos del formulario de registro. Los `name` son los del backend para que `errors[name]` caiga en su `helperText`.
  * Responsable: Jhostin (Persona A)
  *
  * Props: values, errors (campo → mensaje), onChange, disabled (false),
- *        currencyValue (valor mostrado en «Moneda»: lo elegido o COP por defecto),
- *        currencies y programs: `{ data, loading, error, reload }` de `useFetch`.
- * Un catálogo que falla muestra su `ErrorAlert` con «Reintentar» y no bloquea el resto del formulario.
+ *        currencies: `{ data, loading, error, reload }` de `useFetch`.
+ * Si la lista de monedas falla, su `ErrorAlert` ofrece «Reintentar».
  */
-export default function RegisterFields({
-  values, errors, onChange, disabled = false, currencyValue, currencies, programs,
-}) {
+export default function RegisterFields({ values, errors, onChange, disabled = false, currencies }) {
   return (
     <Stack spacing={2}>
       <TextField
@@ -64,29 +58,15 @@ export default function RegisterFields({
         helperText={errors.confirmPassword}
         disabled={disabled}
       />
-      <CatalogSelect
-        name="academicProgramId"
-        label="Programa académico"
-        value={values.academicProgramId}
-        onChange={onChange}
-        error={errors.academicProgramId}
-        hint="Opcional"
-        disabled={disabled}
-        catalog={programs}
-        toOption={toProgramOption}
-        noneLabel="Ninguno"
-      />
-      <CatalogSelect
+      <CurrencyAutocomplete
         name="currencyCode"
         label="Moneda"
-        value={currencyValue}
+        value={values.currencyCode}
         onChange={onChange}
+        currencies={currencies}
         error={errors.currencyCode}
-        hint="Si no eliges, usaremos COP"
+        hint="No se puede cambiar después."
         disabled={disabled}
-        catalog={currencies}
-        toOption={toCurrencyOption}
-        noneLabel={currencyValue === '' ? 'Sin seleccionar' : undefined}
       />
     </Stack>
   );

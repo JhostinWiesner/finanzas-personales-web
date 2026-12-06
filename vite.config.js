@@ -7,4 +7,17 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   base: '/finanzas-personales-front/',
+  // En desarrollo el API se pide por la misma URL del front (VITE_API_URL=/finanzas-personales/rest)
+  // y Vite lo reenvía al backend. Así un túnel (cloudflared) solo necesita exponer el puerto 5173.
+  server: {
+    allowedHosts: ['.trycloudflare.com'],
+    proxy: {
+      // Con la barra final: sin ella también capturaría /finanzas-personales-front/.
+      '/finanzas-personales/': {
+        target: 'http://localhost:8080',
+        // Sin Origin el backend no lo trata como CORS (la petición ya es del mismo origen).
+        configure: (proxy) => proxy.on('proxyReq', (proxyReq) => proxyReq.removeHeader('origin')),
+      },
+    },
+  },
 })

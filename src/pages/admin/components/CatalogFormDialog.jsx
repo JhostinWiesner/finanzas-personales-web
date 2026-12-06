@@ -11,11 +11,9 @@ function toFormValues(fields, editing) {
   return fields.reduce((values, field) => ({ ...values, [field.name]: editing ? editing[field.name] : '' }), {});
 }
 
-/** Body del PUT: sin los campos de solo lectura al editar (el código de una moneda sale de la ruta). */
-function toBody(fields, values, isEditing) {
-  return fields
-    .filter((field) => !(isEditing && field.readOnlyOnEdit))
-    .reduce((body, field) => ({ ...body, [field.name]: values[field.name] }), {});
+/** Body del POST y del PUT: exactamente los campos de la config. */
+function toBody(fields, values) {
+  return fields.reduce((body, field) => ({ ...body, [field.name]: values[field.name] }), {});
 }
 
 /** «Editar» al editar; «Nueva» o «Nuevo» al crear, según el género del sustantivo. */
@@ -47,7 +45,7 @@ export default function CatalogFormDialog({ config, editing = null, onClose, onS
     setSubmitting(true);
     setFormError('');
     try {
-      const body = toBody(config.fields, formValues, isEditing);
+      const body = toBody(config.fields, formValues);
       await (isEditing ? config.update(config.getKey(editing), body) : config.create(body));
       onSaved();
     } catch (error) {
@@ -85,7 +83,7 @@ export default function CatalogFormDialog({ config, editing = null, onClose, onS
             onChange={handleChange}
             error={Boolean(errors[field.name])}
             helperText={errors[field.name]}
-            disabled={submitting || (isEditing && Boolean(field.readOnlyOnEdit))}
+            disabled={submitting}
             required
             autoFocus={index === 0 && !isEditing}
             slotProps={{ htmlInput: { maxLength: field.maxLength } }}

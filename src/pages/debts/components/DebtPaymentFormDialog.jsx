@@ -7,6 +7,7 @@ import useNotification from '../../../hooks/useNotification';
 import FormDialog from '../../../components/FormDialog';
 import { getErrorMessage, getFieldErrors } from '../../../utils/apiError';
 import { todayInBogota } from '../../../utils/format';
+import MoneyField from '../../../components/MoneyField';
 
 /** Valores del formulario: monto vacío y fecha = hoy (registrar) o los del abono (editar). */
 function toFormValues(payment) {
@@ -88,10 +89,10 @@ export default function DebtPaymentFormDialog({ debt, payment = null, onClose, o
       error={formError}
     >
       <Stack spacing={2}>
-        <TextField
-          label="Monto" name="amount" type="number" value={values.amount} onChange={handleChange}
+        <MoneyField
+          label="Monto" name="amount" value={values.amount} onChange={handleChange}
           error={Boolean(errors.amount)} helperText={errors.amount} disabled={submitting}
-          required autoFocus slotProps={{ htmlInput: { min: 0, step: '0.01' } }}
+          required autoFocus
         />
         <TextField
           label="Fecha" name="date" type="date" value={values.date} onChange={handleChange}

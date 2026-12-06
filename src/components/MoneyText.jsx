@@ -14,9 +14,9 @@ const TYPE_COLORS = {
  * Muestra un monto con formato de moneda y color según su tipo. Hereda el tamaño de letra de donde
  * se ponga (por ejemplo, el valor grande de StatCard).
  * Responsable: Persona C
- * Props: value, currency ('COP'), type? ('I' ingreso | 'G' gasto | 'A' me deben | 'D' yo debo)
+ * Props: value, currency? (por defecto, la de la sesión), type? ('I' ingreso | 'G' gasto | 'A' me deben | 'D' yo debo)
  */
-export default function MoneyText({ value, currency = 'COP', type }) {
+export default function MoneyText({ value, currency, type }) {
   return (
     <Typography
       component="span"

@@ -3,10 +3,10 @@ import { BarChart } from '@mui/x-charts/BarChart';
 
 import ChartCard, { CHART_HEIGHT } from '../../../components/ChartCard';
 import ErrorAlert from '../../../components/ErrorAlert';
-import { formatCompactMoney, formatMoney, shortMonth } from '../../../utils/format';
+import { formatCompactNumber, formatMoney, shortMonth } from '../../../utils/format';
 
 const EMPTY_LIST = [];
-const Y_AXIS = [{ width: 64, valueFormatter: (value) => formatCompactMoney(value) }];
+const Y_AXIS = [{ width: 64, valueFormatter: (value) => formatCompactNumber(value) }];
 const formatSeriesValue = (value) => formatMoney(value);
 
 // Sin movimientos en el año: los 12 meses con ingresos y gastos en 0 (presentación, no un total).

@@ -1,11 +1,10 @@
-# Guía del profesor: S14–S16 (React)
+# Guía de patrones de React: S14–S16
 
-> Resumen de la documentación oficial del curso (Docukelo, Icesi), leída el 2026-11-29. Es **obligatoria** para todo código nuevo: los patrones de aquí se usan y se citan al explicar el código en la sustentación.
-> Fuentes: <https://docukelo-icesi.onrender.com/docs/category/s14---react>, `.../s15---react-hooks--react-router`, `.../s16---axios-guardas-context-api-y-despliegue`.
+> Resumen de patrones de React base, hooks y router, Axios, guardas, Context y despliegue, tomado el 2026-11-29. Es **obligatorio** para todo código nuevo.
 
 ## Cómo se combina con `architecture.md` y `conventions.md`
 
-El proyecto ya sigue el curso (Vite, `react-router` en modo Data, Axios con interceptores, `ProtectedRoute`, Context solo para sesión y notificaciones). Donde el proyecto **agrega** algo (MUI, MUI X Charts, ESLint estricto, `useFetch`, `useForm`), se respeta el proyecto. En código nuevo se prefiere siempre la forma más cercana a la clase y, al explicarlo, se nombra el concepto de la semana correspondiente.
+El proyecto ya sigue estos patrones (Vite, `react-router` en modo Data, Axios con interceptores, `ProtectedRoute`, Context solo para sesión y notificaciones). Donde el proyecto **agrega** algo (MUI, MUI X Charts, ESLint estricto, `useFetch`, `useForm`), se respeta el proyecto. En código nuevo se prefiere siempre la forma más simple de las descritas aquí.
 
 ## S14: JavaScript y React base
 

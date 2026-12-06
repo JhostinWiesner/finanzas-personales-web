@@ -13,7 +13,7 @@ Convierte una idea o petición en una spec que diga **qué** debe poder hacer la
 
 ## Antes de escribir
 
-1. Lee `.claude/memory/prd.md` (alcance, rúbrica, backlog, roles y usuarios semilla).
+1. Lee `.claude/memory/prd.md` (alcance, requisitos de calidad, backlog, roles y usuarios semilla).
 2. Lee la spec y el plan del módulo en el backend (`../finanzas-personales/.claude/specs/<x>.md` y `../finanzas-personales/.claude/plan/<x>.md`; la tabla «Mapa de recursos» de `architecture.md` dice cuáles). De ahí salen las reglas de negocio, los endpoints disponibles, los campos y los códigos de error. Si el backend no está a mano, usa Swagger (`/finanzas-personales/swagger-ui.html`).
 3. Hojea `.claude/memory/architecture.md` (rutas, protección, manejo de errores) y `.claude/memory/conventions.md` (permisos en la UI, diseño, códigos del dominio) para no especificar algo que choque con ellos.
 4. Si ya existe `.claude/specs/<feature>.md`, actualízalo en vez de crear otro.

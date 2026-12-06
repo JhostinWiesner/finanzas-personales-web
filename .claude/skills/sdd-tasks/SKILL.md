@@ -35,7 +35,7 @@ Copia `templates/tasks.md` a `.claude/tasks/<feature>.md`. Ids `T01`, `T02`, ...
 - **Validación**: `npm run lint` y `npm run build` en verde, más los pasos del recorrido manual con su resultado esperado (usuario, pantalla, acción, lo que se ve).
 - **Commit**: mensaje Conventional Commits en inglés.
 
-Cierra con una tarea **Verificación final**: lint y build, recorrido completo del feature con USER, ADMIN y `sin.permisos` sobre una base recién iniciada, requisito 8 del taller (diseño) revisado en las pantallas del feature y trazabilidad completa.
+Cierra con una tarea **Verificación final**: lint y build, recorrido completo del feature con USER, ADMIN y `sin.permisos` sobre una base recién iniciada, requisito de calidad 8 (diseño) revisado en las pantallas del feature y trazabilidad completa.
 
 ## Salida
 

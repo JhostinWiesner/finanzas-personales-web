@@ -4,7 +4,7 @@ import { toOptions } from '../../transactions/transactionFields';
 import * as budgets from '../../../services/budgetService';
 import BudgetSuggestions from './BudgetSuggestions';
 
-const CAP_FIELD = { name: 'capAmount', label: 'Tope', type: 'number', required: true };
+const CAP_FIELD = { name: 'capAmount', label: 'Tope', type: 'money', required: true };
 
 function saveBudget(row, values, period) {
   const capAmount = values.capAmount === '' ? null : Number(values.capAmount);

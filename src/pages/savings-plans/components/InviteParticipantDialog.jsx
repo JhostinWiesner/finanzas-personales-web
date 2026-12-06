@@ -1,14 +1,17 @@
 import { useState } from 'react';
-import { Stack, TextField } from '@mui/material';
+import { Stack, TextField, Typography } from '@mui/material';
 
 import * as savingsPlanService from '../../../services/savingsPlanService';
 import useForm from '../../../hooks/useForm';
 import useNotification from '../../../hooks/useNotification';
 import FormDialog from '../../../components/FormDialog';
 import { getErrorMessage, getFieldErrors } from '../../../utils/apiError';
+import MoneyField from '../../../components/MoneyField';
 
 const EMPTY_VALUES = { inviteeEmail: '', individualGoal: '' };
 const GOAL_ERROR = 'El monto debe ser mayor que cero.';
+// Los planes compartidos no convierten montos: el backend responde 409 si las monedas difieren.
+const CURRENCY_HINT = 'Solo puedes invitar a personas que usen tu misma moneda.';
 
 /** Solo lo obvio, con los mensajes del backend (RN-13); el formato del correo lo valida el backend. */
 function validate(values) {
@@ -86,16 +89,16 @@ export default function InviteParticipantDialog({ planId, onClose, onSaved }) {
       error={formError}
     >
       <Stack spacing={2}>
+        <Typography variant="body2" color="text.secondary">{CURRENCY_HINT}</Typography>
         <TextField
           label="Correo" name="inviteeEmail" type="email" value={values.inviteeEmail} onChange={handleChange}
           error={Boolean(errors.inviteeEmail)} helperText={errors.inviteeEmail} disabled={submitting}
           required autoFocus autoComplete="off"
         />
-        <TextField
-          label="Meta individual" name="individualGoal" type="number" value={values.individualGoal}
+        <MoneyField
+          label="Meta individual" name="individualGoal" value={values.individualGoal}
           onChange={handleChange} error={Boolean(errors.individualGoal)}
           helperText={errors.individualGoal ?? 'Opcional'} disabled={submitting}
-          slotProps={{ htmlInput: { min: 0, step: '0.01' } }}
         />
       </Stack>
     </FormDialog>
