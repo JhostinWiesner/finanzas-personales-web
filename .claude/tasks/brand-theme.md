@@ -11,7 +11,7 @@
 
 ## Progreso
 
-- [ ] T01 — Fuente Outfit y tema con dos esquemas
+- [x] T01 — Fuente Outfit y tema con dos esquemas
 - [ ] T02 — Utilidades de nombre: iniciales y primer nombre [P]
 - [ ] T03 — `useThemeMode`, `ThemeToggle` y script de modo inicial
 - [ ] T04 — `BrandLogo`, favicon y título
