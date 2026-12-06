@@ -1,8 +1,6 @@
 import { useState } from 'react';
-import { Button, Chip, IconButton, Stack, Tooltip } from '@mui/material';
+import { Button } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
-import DeleteIcon from '@mui/icons-material/Delete';
-import EditIcon from '@mui/icons-material/Edit';
 
 import * as categoryService from '../../services/categoryService';
 import useAuth from '../../hooks/useAuth';
@@ -13,55 +11,28 @@ import DataTable from '../../components/DataTable';
 import EmptyState from '../../components/EmptyState';
 import ErrorAlert from '../../components/ErrorAlert';
 import PageHeader from '../../components/PageHeader';
-import { CATEGORY_TYPES, getCodeInfo } from '../../constants/domainCodes';
 import { getErrorMessage } from '../../utils/apiError';
 import { hasPermission, hasRole, PERMISSIONS, ROLES } from '../../utils/authorities';
+import CategoryActions from './components/CategoryActions';
+import CategoryCard from './components/CategoryCard';
+import { ScopeChip, TypeChip } from './components/CategoryChips';
 import CategoryFilters from './components/CategoryFilters';
 import CategoryFormDialog from './components/CategoryFormDialog';
 
-function renderTypeChip(type) {
-  const info = getCodeInfo(CATEGORY_TYPES, type);
-  return <Chip label={info.label} color={info.color} size="small" />;
-}
-
-function renderScopeChip(isGlobal) {
-  return <Chip label={isGlobal ? 'Global' : 'Propia'} color={isGlobal ? 'primary' : 'default'} size="small" />;
-}
-
-const BASE_COLUMNS = [
-  { field: 'name', header: 'Nombre' },
-  { field: 'type', header: 'Tipo', render: (row) => renderTypeChip(row.type) },
-  { field: 'global', header: 'Alcance', render: (row) => renderScopeChip(row.global) },
-];
-
 function buildColumns(canWrite, isAdmin, onEdit, onDelete) {
+  const columns = [
+    { field: 'name', header: 'Nombre' },
+    { field: 'type', header: 'Tipo', render: (row) => <TypeChip type={row.type} /> },
+    { field: 'global', header: 'Alcance', render: (row) => <ScopeChip global={row.global} /> },
+  ];
   if (!canWrite) {
-    return BASE_COLUMNS;
+    return columns;
   }
-  const actionsColumn = {
+  return [...columns, {
     field: 'actions',
     header: 'Acciones',
-    render: (row) => {
-      if (row.global && !isAdmin) {
-        return null;
-      }
-      return (
-        <Stack direction="row" spacing={0.5}>
-          <Tooltip title="Editar">
-            <IconButton size="small" aria-label={`Editar ${row.name}`} onClick={() => onEdit(row)}>
-              <EditIcon fontSize="small" />
-            </IconButton>
-          </Tooltip>
-          <Tooltip title="Eliminar">
-            <IconButton size="small" color="error" aria-label={`Eliminar ${row.name}`} onClick={() => onDelete(row)}>
-              <DeleteIcon fontSize="small" />
-            </IconButton>
-          </Tooltip>
-        </Stack>
-      );
-    },
-  };
-  return [...BASE_COLUMNS, actionsColumn];
+    render: (row) => <CategoryActions category={row} isAdmin={isAdmin} onEdit={onEdit} onDelete={onDelete} />,
+  }];
 }
 
 function matchesScope(category, scope) {
@@ -82,6 +53,7 @@ function applyCategoryFilters(categories, scope, typeFilter) {
 
 function renderCategoriesBody({
   categories, loading, error, reload, scope, typeFilter, onScopeChange, onTypeChange, columns, createButton, globalOnly,
+  renderCard,
 }) {
   if (error) {
     return <ErrorAlert error={error} onRetry={reload} />;
@@ -103,6 +75,10 @@ function renderCategoriesBody({
         rows={applyCategoryFilters(categories, scope, typeFilter)}
         loading={loading}
         emptyMessage="No hay categorías con estos filtros."
+        emptyAction={typeFilter || (!globalOnly && scope !== 'all') ? (
+          <Button onClick={() => { onScopeChange('all'); onTypeChange(''); }}>Quitar filtros</Button>
+        ) : undefined}
+        renderCard={renderCard}
       />
     </>
   );
@@ -178,6 +154,10 @@ export default function CategoriesPage() {
         onScopeChange: setScope,
         onTypeChange: setTypeFilter,
         columns: buildColumns(canWrite, isAdmin, setFormCategory, setDeleteTarget),
+        renderCard: (row) => (
+          <CategoryCard category={row} canWrite={canWrite} isAdmin={isAdmin} onEdit={setFormCategory}
+            onDelete={setDeleteTarget} />
+        ),
         createButton,
       })}
 
