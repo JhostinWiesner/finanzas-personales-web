@@ -5,10 +5,12 @@ import { jwtDecode } from 'jwt-decode';
  * Responsable: Jhostin (Persona A)
  *
  * El JWT del backend trae: sub (email), accountId, name, authorities
- * (ROLE_ADMIN / ROLE_USER y permisos FINANCE_READ, FINANCE_WRITE, SAVINGS_MANAGE…), iat, exp.
+ * (ROLE_ADMIN / ROLE_USER y permisos FINANCE_READ, FINANCE_WRITE, SAVINGS_MANAGE…), iat, exp y, si la
+ * cuenta ya eligió su moneda base, currency (código ISO 4217).
  * La validez real la decide el backend; aquí solo se descarta un token que se sabe inválido o vencido.
  */
 export const TOKEN_KEY = 'token';
+const DEFAULT_CURRENCY = 'COP';
 
 /** Texto crudo del token guardado (vigente o vencido) o `null`. */
 export function getToken() {
@@ -34,6 +36,11 @@ export function readSession() {
   } catch {
     return null;
   }
+}
+
+/** Moneda base de la sesión (claim `currency`); `COP` si no hay sesión o aún no eligió moneda. */
+export function getSessionCurrency() {
+  return readSession()?.currency ?? DEFAULT_CURRENCY;
 }
 
 export function saveToken(token) {

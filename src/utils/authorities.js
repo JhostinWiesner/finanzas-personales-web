@@ -16,6 +16,8 @@ export const PERMISSIONS = {
 };
 
 const ROLE_PREFIX = 'ROLE_';
+// Permisos que dan acceso a las finanzas y, por tanto, exigen una moneda base.
+const FINANCE_PERMISSIONS = [PERMISSIONS.FINANCE_READ, PERMISSIONS.FINANCE_WRITE, PERMISSIONS.SAVINGS_MANAGE];
 
 /** ¿El usuario tiene el rol? Se escribe sin prefijo: `hasRole(user, ROLES.ADMIN)`. */
 export function hasRole(user, role) {
@@ -27,4 +29,12 @@ export function hasPermission(user, permission) {
   return Boolean(
     user && permission && !permission.startsWith(ROLE_PREFIX) && user.authorities?.includes(permission),
   );
+}
+
+/**
+ * ¿La sesión tiene acceso a las finanzas pero aún no eligió su moneda base (sin claim `currency`)?
+ * El backend responde 409 a sus operaciones financieras hasta que la elija.
+ */
+export function isCurrencyPending(user) {
+  return !user?.currency && FINANCE_PERMISSIONS.some((permission) => hasPermission(user, permission));
 }

@@ -6,13 +6,14 @@ This is the frontend. It consumes the REST API in [finanzas-personales-api](http
 
 ## Features
 
+- **One base currency per user** — chosen at sign-up from the ISO 4217 list and used to format every amount; it cannot be changed later.
 - **Accounts and categories** — balance per account and a consolidated balance; global and personal categories.
 - **Transactions** — paginated list with filters by date range, type, category and account; recurring transactions that are confirmed in one step.
 - **Budgets** — monthly cap per expense category, with consumption, remaining amount and alerts when a budget is near or over its limit; suggestions copied from the previous month.
 - **Debts** — what I owe and what I'm owed, partial payments, and upcoming or overdue due dates.
-- **Savings plans** — individual or shared goals, invitations by email, contributions from any account and progress tracking.
+- **Savings plans** — individual or shared goals (shared plans require the same currency), invitations by email, contributions from any account and progress tracking.
 - **Dashboard and reports** — monthly summary plus charts for expenses by category, income vs. expenses and savings evolution.
-- **Profile** — personal data, preferences and password change.
+- **Profile** — personal data, base currency (read-only) and password change.
 - **Administration** — catalog management (account types, global categories) for administrators.
 - **Role- and permission-based access** — the menu and routes adapt to the permissions carried in the JWT.
 
@@ -72,7 +73,7 @@ src/
 
 ```bash
 npm install
-cp .env.example .env   # VITE_API_URL=http://localhost:8080/finanzas-personales/rest
+cp .env.example .env   # VITE_API_URL=/finanzas-personales/rest (the dev server proxies it to :8080)
 npm run dev            # http://localhost:5173/finanzas-personales-front/
 ```
 
@@ -89,10 +90,10 @@ The API's development profile seeds these accounts. All use the password `passwo
 
 | Email | Role |
 |-------|------|
-| `laura.perez@icesi.edu.co` | User with sample accounts, transactions, debts and a shared savings plan |
-| `mateo.rios@icesi.edu.co` | Second user (shared plan participant) |
-| `admin.sistema@icesi.edu.co` | Administrator |
-| `sin.permisos@icesi.edu.co` | Active account without permissions |
+| `laura.perez@example.com` | User with sample accounts, transactions, debts and a shared savings plan |
+| `mateo.rios@example.com` | Second user (shared plan participant) |
+| `admin@example.com` | Administrator |
+| `sin.permisos@example.com` | Active account without permissions |
 
 ## Deployment
 

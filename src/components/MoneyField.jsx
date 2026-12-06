@@ -1,5 +1,7 @@
 import { InputAdornment, TextField } from '@mui/material';
 
+import { getCurrencySymbol } from '../utils/format';
+
 // Lo que se escribe ("1.234.567,5") → valor crudo del formulario ("1234567.5").
 // El punto siempre es separador de miles y la coma, el decimal (formato es-CO): así borrar un
 // dígito de "1.234" deja "123" y no un decimal.
@@ -24,7 +26,7 @@ function toDisplay(raw) {
 }
 
 /**
- * Campo de dinero: muestra separadores de miles ("1.234.567,50"), sin flechas y sin que la rueda
+ * Campo de dinero: muestra el símbolo de la moneda de la sesión y separadores de miles ("1.234.567,50"), sin flechas y sin que la rueda
  * del mouse cambie el valor. El formulario recibe el valor crudo ("1234567.50"), así que
  * `Number(values.amount)` sigue funcionando igual que con un input numérico.
  * Responsable: Jhostin (Persona A)
@@ -43,7 +45,7 @@ export default function MoneyField({ name, value, onChange, slotProps, ...props 
       onChange={handleChange}
       slotProps={{
         ...slotProps,
-        input: { startAdornment: <InputAdornment position="start">$</InputAdornment>, ...slotProps?.input },
+        input: { startAdornment: <InputAdornment position="start">{getCurrencySymbol()}</InputAdornment>, ...slotProps?.input },
         htmlInput: { inputMode: 'decimal', autoComplete: 'off', ...slotProps?.htmlInput },
       }}
     />

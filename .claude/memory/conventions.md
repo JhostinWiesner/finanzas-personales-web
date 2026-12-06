@@ -89,7 +89,7 @@ try {
 ## Autorización en la UI
 
 - Rutas protegidas como en el router (`architecture.md#rutas`); el menú (`navItems.js`) declara el mismo `role` o `permission` que su ruta.
-- Botones de escritura (crear, editar, eliminar) solo si `hasPermission(user, FINANCE_WRITE)`; las categorías globales y los catálogos los gestiona el ADMIN: `hasRole(user, ADMIN)` y, en categorías, el permiso `CATALOG_ADMIN` (un ADMIN sin `FINANCE_WRITE` solo crea globales). Se ocultan, no se dejan visibles sin acción.
+- Botones de escritura (crear, editar, eliminar) solo si `hasPermission(user, FINANCE_WRITE)`; las categorías globales y los tipos de cuenta los gestiona el ADMIN: `hasRole(user, ADMIN)` y, en categorías, el permiso `CATALOG_ADMIN` (un ADMIN sin `FINANCE_WRITE` solo crea globales). Se ocultan, no se dejan visibles sin acción.
 - Las constantes vienen de `utils/authorities.js` (`ROLES`, `PERMISSIONS`); no se escriben strings como `'ROLE_ADMIN'` en las páginas.
 
 ## Diseño
@@ -105,7 +105,7 @@ try {
 
 ## Dinero, fechas y códigos del dominio
 
-- Montos con `MoneyText` o `formatMoney(value, currency)` (`Intl.NumberFormat('es-CO')`). Los montos se muestran siempre en `COP` («$ 1.234.568»): el backend guarda solo números y no convierte entre monedas, así que la moneda elegida en el perfil es informativa y no cambia cómo se ven los montos. La función admite otras monedas por si algún día se convierte («US$ 1.234,50»).
+- Montos con `MoneyText` o `formatMoney(value)` (`Intl.NumberFormat('es-CO')`). La moneda por defecto es la **base de la sesión** (`getSessionCurrency()` en `utils/session`, claim `currency`; `COP` si no hay): las páginas no la pasan. `COP` sin decimales («$ 1.234.568»); las demás con los de `Intl` («US$ 1.234,50»). No se convierte entre monedas y ningún texto la fija. Ejes de gráficas con `formatCompactNumber` (sin símbolo); adorno de los campos con `getCurrencySymbol()`; una moneda del API se nombra con `formatCurrencyName(name, symbol)`.
 - Fechas `yyyy-MM-dd` del backend con `formatDate` → «28 de nov de 2026» (formato medio de `es-CO`; el día no se corre por la zona horaria).
 - «Hoy» y el mes en curso con `todayInBogota()` / `currentMonthInBogota()` de `utils/format`; nunca `new Date().toISOString().slice(0, 10)`.
 - Los códigos que devuelve la API se traducen con `constants/domainCodes.js`; nunca se pintan crudos (`'G'`, `'accepted'`):

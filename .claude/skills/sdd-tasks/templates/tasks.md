@@ -51,7 +51,7 @@
 - [ ] `npm run lint` (0 errores, 0 warnings) y `npm run build` en verde.
 - [ ] Recorrido completo del plan (§12) sobre una base recién iniciada del backend, con USER, ADMIN y `sin.permisos`.
 - [ ] Errores del API vistos en pantalla según `architecture.md` (400 por campo, 403, 404, 409).
-- [ ] Requisito 8 del taller en las pantallas del feature: estilos del tema, colores semánticos, todo botón con acción, hover/foco/deshabilitado/carga, navegación clara.
+- [ ] Requisito de calidad 8 (diseño) en las pantallas del feature: estilos del tema, colores semánticos, todo botón con acción, hover/foco/deshabilitado/carga, navegación clara.
 - [ ] Toda HU y RN de la spec está cubierta (tabla de trazabilidad del plan).
 - [ ] Estados actualizados: spec, plan y tasks → `Implementado`.
 

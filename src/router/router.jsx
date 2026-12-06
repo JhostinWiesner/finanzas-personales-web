@@ -18,8 +18,6 @@ import SavingsPlanDetailPage from '../pages/savings-plans/SavingsPlanDetailPage'
 import InvitationsPage from '../pages/savings-plans/InvitationsPage';
 import ReportsPage from '../pages/reports/ReportsPage';
 import ProfilePage from '../pages/profile/ProfilePage';
-import CurrenciesPage from '../pages/admin/CurrenciesPage';
-import AcademicProgramsPage from '../pages/admin/AcademicProgramsPage';
 import AccountTypesPage from '../pages/admin/AccountTypesPage';
 import ForbiddenPage from '../pages/errors/ForbiddenPage';
 import NotFoundPage from '../pages/errors/NotFoundPage';
@@ -46,9 +44,9 @@ export const router = createBrowserRouter([
         children: [
           { path: 'profile', Component: ProfilePage },
 
-          // Finanzas (FINANCE_READ)
+          // Finanzas (FINANCE_READ y moneda base)
           {
-            element: <ProtectedRoute permissions={[FINANCE_READ]} />,
+            element: <ProtectedRoute permissions={[FINANCE_READ]} requiresCurrency />,
             children: [
               { index: true, Component: DashboardPage },
               { path: 'accounts', Component: AccountsPage },
@@ -61,16 +59,16 @@ export const router = createBrowserRouter([
             ],
           },
 
-          // Categorías: FINANCE_READ (usuarios) o CATALOG_ADMIN (el ADMIN gestiona las globales)
+          // Categorías: FINANCE_READ (usuarios) o CATALOG_ADMIN (el ADMIN gestiona las globales); no exige moneda
           {
             element: <ProtectedRoute anyPermissions={[FINANCE_READ, CATALOG_ADMIN]} />,
             children: [{ path: 'categories', Component: CategoriesPage }],
           },
 
-          // Planes de ahorro (SAVINGS_MANAGE)
+          // Planes de ahorro (SAVINGS_MANAGE y moneda base)
           {
             path: 'savings-plans',
-            element: <ProtectedRoute permissions={[SAVINGS_MANAGE]} />,
+            element: <ProtectedRoute permissions={[SAVINGS_MANAGE]} requiresCurrency />,
             children: [
               { index: true, Component: SavingsPlansPage },
               { path: 'invitations', Component: InvitationsPage },
@@ -83,8 +81,6 @@ export const router = createBrowserRouter([
             path: 'admin',
             element: <ProtectedRoute roles={[ROLES.ADMIN]} />,
             children: [
-              { path: 'currencies', Component: CurrenciesPage },
-              { path: 'academic-programs', Component: AcademicProgramsPage },
               { path: 'account-types', Component: AccountTypesPage },
             ],
           },
