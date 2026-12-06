@@ -8,6 +8,7 @@ import FormDialog from '../../../components/FormDialog';
 import { DEBT_TYPES } from '../../../constants/domainCodes';
 import { getErrorMessage, getFieldErrors } from '../../../utils/apiError';
 import { todayInBogota } from '../../../utils/format';
+import MoneyField from '../../../components/MoneyField';
 
 const EMPTY_VALUES = { counterparty: '', type: 'D', totalAmount: '', originDate: '', dueDate: '', description: '' };
 const TYPE_OPTIONS = Object.entries(DEBT_TYPES);
@@ -126,10 +127,10 @@ export default function DebtFormDialog({ debt = null, onClose, onSaved }) {
             <MenuItem key={code} value={code}>{info.label}</MenuItem>
           ))}
         </TextField>
-        <TextField
-          label="Monto total" name="totalAmount" type="number" value={values.totalAmount} onChange={handleChange}
+        <MoneyField
+          label="Monto total" name="totalAmount" value={values.totalAmount} onChange={handleChange}
           error={Boolean(errors.totalAmount)} helperText={errors.totalAmount} disabled={submitting}
-          required slotProps={{ htmlInput: { min: 0, step: '0.01' } }}
+          required
         />
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
           <TextField

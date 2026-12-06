@@ -18,7 +18,7 @@ export default function RecurringDialogs({ dialog, accounts, categories, onClose
   }
   return (
     <FinanceForm title={row ? 'Editar recurrente' : 'Nuevo recurrente'}
-      fields={recurringFields(accounts, categories, row)} initial={recurringValues(row)}
+      fields={recurringFields(accounts, categories, row)} initial={recurringValues(row, categories)}
       save={(values) => row ? recurring.update(row.id, recurringBody(values)) : recurring.create(recurringBody(values))}
       onClose={onClose} onSaved={(success) => onChanged(success, row ? 'Recurrente actualizado.' : 'Recurrente creado.')} />
   );

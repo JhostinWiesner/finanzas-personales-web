@@ -2,7 +2,8 @@ import FinanceDelete from './FinanceDelete';
 import FinanceForm from './FinanceForm';
 import * as transactions from '../../../services/transactionService';
 import {
-  AMOUNT_FIELD, catalogFields, DATE_FIELD, DESCRIPTION_FIELD, RECEIPT_FIELD, transactionBody, transactionValues,
+  AMOUNT_FIELD, catalogFields, categoryTypeOf, DATE_FIELD, DESCRIPTION_FIELD, RECEIPT_FIELD, transactionBody,
+  transactionValues,
 } from '../transactionFields';
 
 // Responsable: Persona B.
@@ -20,7 +21,7 @@ export default function TransactionDialogs({ dialog, accounts, categories, onClo
     <FinanceForm
       title={row ? 'Editar movimiento' : 'Nuevo movimiento'}
       fields={fields}
-      initial={transactionValues(row)}
+      initial={{ ...transactionValues(row), categoryType: categoryTypeOf(categories, row) }}
       save={(values) => row ? transactions.update(row.id, transactionBody(values)) : transactions.create(transactionBody(values))}
       onSaved={(success) => onChanged(success, row ? 'Movimiento actualizado.' : 'Movimiento creado.')}
       onClose={onClose}

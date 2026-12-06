@@ -1,7 +1,7 @@
 import { RECURRING_FREQUENCIES, RECURRING_STATUSES } from '../../constants/domainCodes';
 import { todayInBogota } from '../../utils/format';
 import {
-  AMOUNT_FIELD, catalogFields, codeOptions, DATE_FIELD, DESCRIPTION_FIELD, RECEIPT_FIELD,
+  AMOUNT_FIELD, catalogFields, categoryTypeOf, codeOptions, DATE_FIELD, DESCRIPTION_FIELD, RECEIPT_FIELD,
 } from '../transactions/transactionFields';
 
 const OCCURRENCE = { name: 'occurrence', label: 'Ocurrencia programada', type: 'date', required: true };
@@ -14,8 +14,8 @@ export function recurringFields(accounts, categories, row) {
     DESCRIPTION_FIELD,
     AMOUNT_FIELD,
     { name: 'frequency', label: 'Frecuencia', options: codeOptions(RECURRING_FREQUENCIES), required: true },
-    { name: 'cutoffDate', label: 'Fecha de corte', type: 'date', required: true },
-    { name: 'nextDate', label: 'Próxima fecha', type: 'date', required: true },
+    // cutoffDate no se pide: en el backend es solo informativa (no tiene reglas ni cambia al confirmar).
+    { name: 'nextDate', label: 'Próximo cobro', type: 'date', required: true },
   ];
   if (row) {
     fields.push({ name: 'status', label: 'Estado', options: codeOptions(RECURRING_STATUSES), required: true });
@@ -23,7 +23,7 @@ export function recurringFields(accounts, categories, row) {
   return fields;
 }
 
-export function recurringValues(row) {
+export function recurringValues(row, categories = []) {
   const defaults = {
     financialAccountId: '',
     categoryId: '',
@@ -31,8 +31,9 @@ export function recurringValues(row) {
     description: '',
     amount: '',
     frequency: 'M',
-    cutoffDate: todayInBogota(),
+    cutoffDate: '',
     nextDate: todayInBogota(),
+    categoryType: categoryTypeOf(categories, row),
   };
   if (!row) {
     return defaults;
@@ -43,14 +44,16 @@ export function recurringValues(row) {
   return { ...defaults, status: row.status };
 }
 export function recurringBody(values) {
+  const { categoryType, ...rest } = values;
   return {
-    ...values,
+    ...rest,
     financialAccountId: Number(values.financialAccountId) || null,
     categoryId: Number(values.categoryId) || null,
     name: values.name.trim(),
     description: values.description.trim() || null,
     amount: values.amount === '' ? null : Number(values.amount),
-    cutoffDate: values.cutoffDate || null,
+    // Al crear, la fecha informativa toma el primer cobro; al editar se conserva la que ya tenía.
+    cutoffDate: values.cutoffDate || values.nextDate || null,
     nextDate: values.nextDate || null,
   };
 }

@@ -13,7 +13,7 @@ function SuggestionForm({ rows, period, onClose, onSaved }) {
   const fields = rows.map((row, index) => {
     const name = fieldName(index);
     values[name] = row.capAmount;
-    return { name, label: `Tope para ${row.categoryName}`, type: 'number', required: true };
+    return { name, label: `Tope para ${row.categoryName}`, type: 'money', required: true };
   });
 
   function save(edited) {
