@@ -4,7 +4,7 @@
 |-------|-------|
 | Slug | `personal-edition` |
 | Responsable | A — Jhostin |
-| Estado | Clarificada |
+| Estado | Implementado |
 | Última actualización | 2026-12-05 |
 | Fuentes | Backend: `specs/personal-edition.md` (Clarificada, C-01 a C-13), `plan/personal-edition.md` (E1–E7, DTOs, mensajes de los 409). Front: `specs/auth.md`, `specs/profile.md`, `specs/admin-catalogs.md`, `specs/savings-plans.md`, `conventions.md` (§Dinero, §Errores). |
 

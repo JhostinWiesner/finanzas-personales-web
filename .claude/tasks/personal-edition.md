@@ -6,7 +6,7 @@
 | Plan | [`plan/personal-edition.md`](../plan/personal-edition.md) |
 | Responsable | A — Jhostin |
 | Rama | `feature/front-personal-edition` |
-| Estado | Pendiente |
+| Estado | Implementado |
 | Bloqueos externos | Backend `feature/rest-personal-edition`: claim `currency`, moneda al registrarse y planes en la misma moneda ya tienen commit; faltan el bloqueo de finanzas sin moneda (T05, T06, T11), el MVC para asignar roles sin catálogos (T05, T06) y el seed con correos `@example.com` (T11). |
 
 ## Progreso
@@ -21,7 +21,7 @@
 - [x] T08 — Quitar la administración de monedas y programas [P]
 - [x] T09 — README, índice y skills sin la universidad [P]
 - [x] T10 — Actualizar la memoria
-- [ ] T11 — Verificación final
+- [x] T11 — Verificación final
 
 **Para todas las tareas:** backend en perfil `dev`, frontend en `http://localhost:5173/finanzas-personales-front/`, contraseña `password123`. Mientras el backend no tenga el seed nuevo, las cuentas semilla siguen siendo las `@icesi.edu.co`; donde una tarea dice `laura.perez`, se usa el correo que traiga `data.sql`.
 
@@ -319,13 +319,13 @@ Son 8 archivos porque borrar las páginas obliga a quitar en el mismo commit sus
 
 **Validación**
 
-- [ ] `npm run lint` (0 errores, 0 warnings) y `npm run build` en verde.
-- [ ] Recorrido completo del plan (§12, pasos 1–18) sobre una base recién iniciada, con USER (COP y USD), ADMIN, la cuenta pendiente y `sin.permisos`.
-- [ ] `camilo.inactivo@example.com` → «Credenciales inválidas.».
-- [ ] Errores del API vistos en pantalla según `architecture.md` (400 por campo, 403, 404, 409).
-- [ ] Calidad visual en registro, perfil, tarjeta, diálogo e invitación, a 375 y 1280 px: estilos del tema, todo botón con acción, hover/foco/deshabilitado/carga, navegación clara.
-- [ ] Búsqueda en `src/` de `COP` (solo el respaldo y la regla de decimales), `pesos`, `academicProgram` y las funciones borradas.
-- [ ] Toda HU y RN de la spec está cubierta (tabla de trazabilidad del plan).
-- [ ] Informe `tasks/personal-edition-report.md`; estados de spec, plan, tasks y `AGENTS.md` → `Implementado`.
+- [x] `npm run lint` (0 errores, 0 warnings) y `npm run build` en verde.
+- [x] Recorrido completo del plan (§12, pasos 1–18) sobre una base recién iniciada, con USER (COP y USD), ADMIN, la cuenta pendiente y `sin.permisos`.
+- [x] `camilo.inactivo@example.com` → «Credenciales inválidas.».
+- [x] Errores del API vistos en pantalla según `architecture.md` (400 por campo, 403, 404, 409).
+- [x] Calidad visual en registro, perfil, tarjeta, diálogo e invitación, a 375 y 1280 px: estilos del tema, todo botón con acción, hover/foco/deshabilitado/carga, navegación clara.
+- [x] Búsqueda en `src/` de `COP` (solo el respaldo y la regla de decimales), `pesos`, `academicProgram` y las funciones borradas.
+- [x] Toda HU y RN de la spec está cubierta (tabla de trazabilidad del plan).
+- [x] Informe `tasks/personal-edition-report.md`; estados de spec, plan, tasks y `AGENTS.md` → `Implementado`.
 
 **Commit:** `chore(personal-edition): verify feature (personal-edition T11)`
