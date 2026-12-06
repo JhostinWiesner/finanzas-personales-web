@@ -44,3 +44,4 @@
 | Tarea | Commit | Archivos | Verificación | Desviaciones |
 |-------|--------|----------|--------------|--------------|
 | T01 | (ver git log) | domainCodes.js | lint y build OK | — |
+| T02 | (ver git log) | SegmentedFilter.jsx | lint y build OK; prueba visual en T05 | — |
