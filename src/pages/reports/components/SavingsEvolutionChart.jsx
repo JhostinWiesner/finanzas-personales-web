@@ -36,7 +36,7 @@ export default function SavingsEvolutionChart({ report, year, loading, error, on
       data: months.map((m) => Number(m.accumulated)),
       label: 'Ahorro acumulado',
       area: true,
-      color: theme.palette.primary.main,
+      color: theme.vars.palette.primary.main,
       valueFormatter: (value, { dataIndex }) =>
         `${formatMoney(value)} (aporte del mes: ${formatMoney(months[dataIndex].contributed)})`,
     },
