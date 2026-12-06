@@ -1,8 +1,6 @@
 import { useState } from 'react';
-import { Box, Button, IconButton, Paper, Stack, Tooltip, Typography } from '@mui/material';
+import { Box, Button, Paper, Stack, Typography } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
-import DeleteIcon from '@mui/icons-material/Delete';
-import EditIcon from '@mui/icons-material/Edit';
 
 import * as debtService from '../../../services/debtService';
 import useFetch from '../../../hooks/useFetch';
@@ -15,6 +13,8 @@ import MoneyText from '../../../components/MoneyText';
 import { getErrorMessage } from '../../../utils/apiError';
 import { formatDate, formatMoney } from '../../../utils/format';
 import DebtPaymentFormDialog from './DebtPaymentFormDialog';
+import PaymentActions from './PaymentActions';
+import PaymentCard from './PaymentCard';
 
 const BASE_COLUMNS = [
   { field: 'date', header: 'Fecha', render: (row) => formatDate(row.date) },
@@ -29,26 +29,13 @@ function buildColumns(canWrite, onEdit, onDelete) {
   const actions = {
     field: 'actions',
     header: 'Acciones',
-    render: (row) => (
-      <Stack direction="row" spacing={0.5}>
-        <Tooltip title="Editar">
-          <IconButton size="small" aria-label="Editar abono" onClick={() => onEdit(row)}>
-            <EditIcon fontSize="small" />
-          </IconButton>
-        </Tooltip>
-        <Tooltip title="Eliminar">
-          <IconButton size="small" color="error" aria-label="Eliminar abono" onClick={() => onDelete(row)}>
-            <DeleteIcon fontSize="small" />
-          </IconButton>
-        </Tooltip>
-      </Stack>
-    ),
+    render: (row) => <PaymentActions payment={row} onEdit={onEdit} onDelete={onDelete} />,
   };
   return [...BASE_COLUMNS, actions];
 }
 
 /** Cuerpo de la sección: error de carga, estado vacío o tabla. */
-function PaymentsBody({ paymentsFetch, columns, emptyAction }) {
+function PaymentsBody({ paymentsFetch, columns, emptyAction, cardProps }) {
   const { data: payments, loading, error, reload } = paymentsFetch;
   if (error) {
     return <ErrorAlert error={error} onRetry={reload} />;
@@ -56,7 +43,10 @@ function PaymentsBody({ paymentsFetch, columns, emptyAction }) {
   if (!loading && payments?.length === 0) {
     return <Paper variant="outlined"><EmptyState message="Aún no hay abonos" action={emptyAction} /></Paper>;
   }
-  return <DataTable columns={columns} rows={payments ?? []} loading={loading} />;
+  return (
+    <DataTable columns={columns} rows={payments ?? []} loading={loading}
+      renderCard={(row) => <PaymentCard payment={row} {...cardProps} />} />
+  );
 }
 
 /**
@@ -114,6 +104,7 @@ export default function DebtPaymentsSection({ debt, canWrite, onChanged }) {
         paymentsFetch={paymentsFetch}
         columns={buildColumns(canWrite, setFormPayment, setToDelete)}
         emptyAction={registerButton}
+        cardProps={{ canWrite, onEdit: setFormPayment, onDelete: setToDelete }}
       />
       {formPayment === undefined ? null : (
         <DebtPaymentFormDialog

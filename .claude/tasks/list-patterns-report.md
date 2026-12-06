@@ -52,3 +52,4 @@
 | T07 | (ver git log) | RecurringCard, NextDate, RecurringStatusChip (nuevos), RecurringPage | lint y build OK; recorrido en navegador pendiente de la persona (status al backend, 320 px) | Se agregó RecurringStatusChip; mensaje de vacío sin filtro nuevo |
 | T08 | (ver git log) | BudgetCard.jsx, BudgetsPage.jsx | lint y build OK; recorrido en navegador pendiente de la persona | — |
 | T09 | (ver git log) | DebtCard.jsx, DebtFilters.jsx, DebtsPage.jsx | lint y build OK; recorrido en navegador pendiente de la persona | Se extrajo DebtsList en DebtsPage por complejidad |
+| T10 | (ver git log) | PaymentCard, PaymentActions (nuevos), DebtPaymentsSection | lint y build OK; recorrido en navegador pendiente de la persona | Se agregó PaymentActions para compartir los botones |

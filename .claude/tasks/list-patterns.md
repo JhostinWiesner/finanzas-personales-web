@@ -22,7 +22,7 @@ Cada tarea cierra con `npm run lint` (0/0) y `npm run build` en verde. Las tarea
 - [x] T07 — Recurrentes: filtro segmentado y tarjetas [P]
 - [x] T08 — Presupuestos: tarjetas [P]
 - [x] T09 — Deudas: filtros segmentados y tarjetas [P]
-- [ ] T10 — Abonos de una deuda como tarjetas [P]
+- [x] T10 — Abonos de una deuda como tarjetas [P]
 - [ ] T11 — Planes de ahorro: tarjetas [P]
 - [ ] T12 — Invitaciones: tarjetas [P]
 - [ ] T13 — Aportes de un plan como tarjetas [P]
