@@ -36,7 +36,7 @@ export default function BudgetCard({ row, open }) {
       subtitle={`${formatMoney(row.consumedAmount)} de ${formatMoney(row.capAmount)}`}
       trailing={formatPercent(row.percentage)}
       meta={<BudgetMeta row={row} />}
-      actions={open ? <FinanceActions onEdit={() => open('edit', row)} onDelete={() => open('delete', row)} /> : null}
+      actions={open ? <FinanceActions neutral onEdit={() => open('edit', row)} onDelete={() => open('delete', row)} /> : null}
     />
   );
 }

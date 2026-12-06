@@ -24,7 +24,7 @@ export default function RecurringCard({ row, open, onClick }) {
         </>
       )}
       actions={open ? (
-        <FinanceActions onEdit={() => open('edit', row)} onDelete={() => open('delete', row)}
+        <FinanceActions neutral onEdit={() => open('edit', row)} onDelete={() => open('delete', row)}
           onConfirm={row.status === 'A' ? () => open('confirm', row) : undefined} />
       ) : null}
       onClick={onClick}

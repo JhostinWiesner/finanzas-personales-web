@@ -131,16 +131,21 @@ export default function DataTable({
     );
   }
 
-  const body = renderCard && small ? (
-    <DataTableCards rows={safeRows} renderCard={renderCard} onRowClick={onRowClick} getRowId={getRowId} />
-  ) : (
-    <Grid columns={columns} rows={safeRows} onRowClick={onRowClick} getRowId={getRowId} />
-  );
+  const pager = <Pager total={total} page={page} size={size} onPageChange={onPageChange} />;
+
+  if (renderCard && small) {
+    return (
+      <Box>
+        <DataTableCards rows={safeRows} renderCard={renderCard} onRowClick={onRowClick} getRowId={getRowId} />
+        {pager}
+      </Box>
+    );
+  }
 
   return (
     <Paper variant="outlined">
-      {body}
-      <Pager total={total} page={page} size={size} onPageChange={onPageChange} />
+      <Grid columns={columns} rows={safeRows} onRowClick={onRowClick} getRowId={getRowId} />
+      {pager}
     </Paper>
   );
 }

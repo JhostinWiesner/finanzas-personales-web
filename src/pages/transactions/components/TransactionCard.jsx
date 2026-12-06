@@ -15,7 +15,7 @@ export default function TransactionCard({ row, type, onEdit, onDelete, onClick }
       subtitle={`${row.categoryName} · ${row.financialAccountName}`}
       trailing={<MoneyText value={row.amount} type={type} />}
       meta={<span>{formatDate(row.date)}</span>}
-      actions={onEdit ? <FinanceActions onEdit={() => onEdit(row)} onDelete={() => onDelete(row)} /> : null}
+      actions={onEdit ? <FinanceActions neutral onEdit={() => onEdit(row)} onDelete={() => onDelete(row)} /> : null}
       onClick={onClick}
     />
   );
