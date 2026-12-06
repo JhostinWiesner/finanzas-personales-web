@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { Button, Stack } from '@mui/material';
-import CheckIcon from '@mui/icons-material/Check';
-import CloseIcon from '@mui/icons-material/Close';
+import { Button } from '@mui/material';
 
 import * as savingsPlanService from '../../services/savingsPlanService';
 import useFetch from '../../hooks/useFetch';
@@ -11,34 +9,14 @@ import ConfirmDialog from '../../components/ConfirmDialog';
 import DataTable from '../../components/DataTable';
 import EmptyState from '../../components/EmptyState';
 import ErrorAlert from '../../components/ErrorAlert';
-import LoadingButton from '../../components/LoadingButton';
 import PageHeader from '../../components/PageHeader';
 import { getErrorMessage } from '../../utils/apiError';
+import InvitationActions from './components/InvitationActions';
+import InvitationCard from './components/InvitationCard';
 
 /** Severidad de la notificación de una acción fallida (architecture.md → Manejo de errores). */
 function errorSeverity(error) {
   return error.response?.status === 403 ? 'warning' : 'error';
-}
-
-/** «Aceptar» con carga en la fila en curso y todos los botones deshabilitados mientras tanto (CA-38). */
-function InvitationActions({ invitation, acceptingId, onAccept, onReject }) {
-  const busy = acceptingId !== null;
-  return (
-    <Stack direction="row" spacing={1}>
-      <LoadingButton
-        variant="contained" size="small" startIcon={<CheckIcon />}
-        loading={acceptingId === invitation.planId} disabled={busy} onClick={() => onAccept(invitation)}
-      >
-        Aceptar
-      </LoadingButton>
-      <Button
-        variant="outlined" color="error" size="small" startIcon={<CloseIcon />}
-        disabled={busy} onClick={() => onReject(invitation)}
-      >
-        Rechazar
-      </Button>
-    </Stack>
-  );
 }
 
 /** Columnas; la de acciones recibe el estado de la página por parámetro. */
@@ -55,7 +33,7 @@ function buildColumns(actionProps) {
 }
 
 /** Cuerpo: error de carga, vacío con «Ir a mis planes» (CA-41) o tabla. */
-function InvitationsBody({ invitationsFetch, columns }) {
+function InvitationsBody({ invitationsFetch, columns, actionProps }) {
   const { data, loading, error, reload } = invitationsFetch;
   if (error) {
     return <ErrorAlert error={error} onRetry={reload} />;
@@ -69,7 +47,8 @@ function InvitationsBody({ invitationsFetch, columns }) {
     );
   }
   return (
-    <DataTable columns={columns} rows={data ?? []} loading={loading} getRowId={(row) => row.participantId} />
+    <DataTable columns={columns} rows={data ?? []} loading={loading} getRowId={(row) => row.participantId}
+      renderCard={(row) => <InvitationCard invitation={row} {...actionProps} />} />
   );
 }
 
@@ -113,12 +92,13 @@ export default function InvitationsPage() {
     }
   };
 
-  const columns = buildColumns({ acceptingId, onAccept: handleAccept, onReject: setToReject });
+  const actionProps = { acceptingId, onAccept: handleAccept, onReject: setToReject };
+  const columns = buildColumns(actionProps);
 
   return (
     <>
       <PageHeader title="Invitaciones" subtitle="Planes compartidos a los que te invitaron" backTo="/savings-plans" />
-      <InvitationsBody invitationsFetch={invitationsFetch} columns={columns} />
+      <InvitationsBody invitationsFetch={invitationsFetch} columns={columns} actionProps={actionProps} />
       <ConfirmDialog
         open={Boolean(toReject)}
         title="Rechazar invitación"
