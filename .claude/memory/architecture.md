@@ -34,7 +34,7 @@ Flujo de una pantalla: la página pide datos con `useFetch(() => xService.getAll
 | jwt-decode | 4 | Solo para leer claims; la validez real la decide el backend. |
 | MUI | 9 (`@mui/material`, `@mui/icons-material`, Emotion) | Única librería de UI. `Button` trae la prop `loading`. |
 | MUI X Charts | 9 | Gráficas de dashboard y reportes. |
-| Roboto | `@fontsource/roboto` 400/500/700 | Importada en `main.jsx`. |
+| Outfit | `@fontsource-variable/outfit` | Fuente autoalojada (sin Google Fonts), importada en `main.jsx`. |
 | ESLint | 10 + `@eslint/js`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`, `@eslint-react/eslint-plugin` (preset `strict`) | `eslint-plugin-react` no soporta ESLint 10. |
 
 No se agregan dependencias sin que un plan aprobado lo pida y lo justifique.
@@ -46,13 +46,13 @@ No se agregan dependencias sin que un plan aprobado lo pida y lo justifique.
 | `api/` | `axiosClient.js`: instancia con `baseURL = VITE_API_URL`, interceptor de request que agrega el token e interceptor de response de 401 (borra el token y recarga en `/login?expired=1`). | Nadie más importa `axios`. | `front-foundation` |
 | `services/` | Un archivo por recurso del backend (`<recurso>Service.js`), una función `async` por endpoint que devuelve `res.data`. | Sin estado, sin `try/catch`, sin UI. Los errores suben a quien llama. | cada feature |
 | `context/` | `AuthContext.js` + `AuthProvider.jsx`; `NotificationContext.js` + `NotificationProvider.jsx`. El objeto de contexto va en `.js` aparte por `react-refresh/only-export-components`. | Solo estado realmente global. | `auth`, `front-foundation` |
-| `hooks/` | `useAuth`, `useNotification`, `useFetch`, `useForm`, `useDebounce` y los que agregue un plan. | Un hook = una responsabilidad; empieza por `use` y llama a otros hooks. | varios |
+| `hooks/` | `useAuth`, `useNotification`, `useFetch`, `useForm`, `useDebounce`, `useThemeMode` (modo claro/oscuro) y los que agregue un plan. | Un hook = una responsabilidad; empieza por `use` y llama a otros hooks. | varios |
 | `router/` | `router.jsx` (árbol de rutas) y `ProtectedRoute.jsx` (wrapper). | Toda ruta nueva se registra aquí. | `auth` |
 | `layouts/` | `AppLayout` (AppBar + Drawer + `<Outlet />`) con `NavList` (menú filtrado) y `UserMenu` (nombre, Perfil, Cerrar sesión), `AuthLayout` (pantalla dividida) con `AuthBrand`, `navItems.js` (menú con el rol o permiso de cada ítem y el ítem fijo `PROFILE_ITEM`). | El menú oculta lo que el usuario no puede abrir; el ítem fijo «Perfil» (sin rol ni permiso) es visible para toda sesión. | `front-foundation` |
 | `components/` | Componentes reutilizables de presentación (`DataTable`, `FormDialog`, `ConfirmDialog`, `StatCard`, `MoneyText`, …). | No llaman servicios ni leen contextos de dominio; todo entra por props. Solo se suben aquí si los usan ≥ 2 features. | `ui-kit`, `data-display`, `front-foundation` |
 | `pages/<feature>/` | `<Nombre>Page.jsx` (una por ruta) y, si hace falta, `components/` propios de esa página (`AccountForm.jsx`). | La página orquesta: datos, acciones, permisos y navegación. | cada feature |
-| `theme/theme.js` | `createTheme`: paleta, tipografía, `shape` y overrides. | Única fuente de colores. | `front-foundation` |
-| `utils/` | `session` (token y `getSessionCurrency`), `authorities` (`hasRole`, `hasPermission`, `isCurrencyPending`), `homeRoute` (`getHomeRoute`: ruta de inicio de una sesión, regla única que reutiliza el login), `apiError` (lectura de `ProblemDetail`), `format` (dinero y fechas; toma la moneda de la sesión). | Sin React. | varios |
+| `theme/theme.js` | `createTheme` con `cssVariables` y dos esquemas (claro y oscuro): paleta, tokens `brand` y `chart`, tipografía, `shape` y overrides. | Única fuente de colores. | `front-foundation` |
+| `utils/` | `session` (token y `getSessionCurrency`), `authorities` (`hasRole`, `hasPermission`, `isCurrencyPending`), `homeRoute` (`getHomeRoute`: ruta de inicio de una sesión, regla única que reutiliza el login), `apiError` (lectura de `ProblemDetail`), `format` (dinero y fechas; toma la moneda de la sesión), `person` (`getInitials`, `getFirstName`). | Sin React. | varios |
 | `constants/` | `domainCodes.js`: códigos del dominio → etiqueta en español y color. | Los códigos no se escriben sueltos en las páginas. | `data-display` |
 
 ## Rutas

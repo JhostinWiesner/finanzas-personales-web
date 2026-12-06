@@ -9,17 +9,12 @@ import { formatMoney, formatPercent, MONTH_NAMES } from '../../../utils/format';
 const PIE_HEIGHT = CHART_HEIGHT - 32;
 const EMPTY_LIST = [];
 const HIGHLIGHT_SCOPE = { fade: 'global', highlight: 'item' };
-// Los colores sin significado van primero; success/error/warning (ingreso, gasto, aviso) quedan al
-// final para que con pocas categorías no se confundan con esos significados.
-const PALETTE_KEYS = ['primary', 'secondary', 'info', 'warning', 'success', 'error'];
+const CHART_COLOR_KEYS = [1, 2, 3, 4, 5, 6, 7, 8];
 
-// Colores de las porciones tomados del tema (ningún color suelto): primero los `main` de los seis
-// colores, luego sus `dark` y por último sus `light` (18 colores; MUI X los repite si hay más categorías).
-function themeChartColors(palette) {
-  const mains = PALETTE_KEYS.map((key) => palette[key].main);
-  const darks = PALETTE_KEYS.map((key) => palette[key].dark);
-  const lights = PALETTE_KEYS.map((key) => palette[key].light);
-  return [...mains, ...darks, ...lights];
+// Colores de las porciones: la paleta categórica `chart` del tema (8 colores por modo, sin verde, rojo ni
+// ámbar, que significan ingreso, gasto y aviso). MUI X los repite si hay más categorías.
+function themeChartColors(vars) {
+  return CHART_COLOR_KEYS.map((key) => vars.palette.chart[key]);
 }
 
 /**
@@ -60,7 +55,7 @@ export default function ExpensesByCategoryChart({ report, month, year, loading, 
       <Typography variant="body2" color="text.secondary">
         {`Total de gastos: ${formatMoney(report?.totalExpense)}`}
       </Typography>
-      <PieChart height={PIE_HEIGHT} series={series} colors={themeChartColors(theme.palette)} />
+      <PieChart height={PIE_HEIGHT} series={series} colors={themeChartColors(theme.vars)} />
     </ChartCard>
   );
 }

@@ -1,4 +1,4 @@
-# Finanzas Personales — Web
+# Squared² — Web
 
 A personal finance single-page application built with **React 19** and **Material UI**. It lets people track income and expenses across their accounts, set monthly budgets, keep tabs on debts, and save toward goals — alone or with others through shared savings plans.
 
@@ -25,7 +25,7 @@ This is the frontend. It consumes the REST API in [finanzas-personales-api](http
 | Routing | React Router 8 (`react-router`, data mode) |
 | HTTP | Axios, one shared instance with interceptors |
 | Auth | JWT stored client-side, decoded with `jwt-decode` |
-| UI | Material UI 9, MUI X Charts |
+| UI | Material UI 9 (light and dark themes, Outfit font), MUI X Charts |
 | Code quality | ESLint 10 with a strict configuration (`--max-warnings 0`) |
 
 ## Architecture

@@ -1,11 +1,12 @@
-import { Box, Stack, Typography } from '@mui/material';
-import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
+import { Stack, Typography } from '@mui/material';
 import SwapHorizIcon from '@mui/icons-material/SwapHoriz';
 import PieChartIcon from '@mui/icons-material/PieChart';
 import CreditCardIcon from '@mui/icons-material/CreditCard';
 import SavingsIcon from '@mui/icons-material/Savings';
 
-const APP_NAME = 'Finanzas Personales';
+import BrandLogo from '../components/BrandLogo';
+
+const TAGLINE = 'Tus cuentas, cuadradas.';
 
 const HIGHLIGHTS = [
   { icon: SwapHorizIcon, text: 'Registra tus ingresos y gastos.' },
@@ -15,18 +16,18 @@ const HIGHLIGHTS = [
 ];
 
 /**
- * Identidad de la app para las pantallas de acceso: icono de MUI + «Finanzas Personales» (sin logo de imagen).
+ * Identidad de la app para las pantallas de acceso: `BrandLogo` de Squared².
  * Responsable: Jhostin (Persona A)
- * Props: variant — `'panel'` (texto claro sobre el fondo del panel, con la presentación de 4 puntos)
- *        o `'inline'` (colores del tema sobre fondo claro, para el formulario en móvil).
+ * Props: variant — `'panel'` (texto claro sobre el fondo grafito del panel, con el lema y la presentación de
+ *        4 puntos) o `'inline'` (colores del tema sobre el fondo de la página, para el formulario en móvil; también lleva el lema).
  */
 export default function AuthBrand({ variant = 'inline' }) {
   if (variant === 'panel') {
     return (
-      <Stack spacing={4} sx={{ color: 'primary.contrastText', maxWidth: 420 }}>
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
-          <AccountBalanceWalletIcon fontSize="large" />
-          <Typography variant="h4" component="p">{APP_NAME}</Typography>
+      <Stack spacing={4} sx={{ color: 'brand.contrastText', maxWidth: 420 }}>
+        <Stack spacing={1}>
+          <BrandLogo size="large" />
+          <Typography variant="h5" component="p" sx={{ opacity: 0.8 }}>{TAGLINE}</Typography>
         </Stack>
         <Stack component="ul" spacing={2} sx={{ listStyle: 'none', m: 0, p: 0 }}>
           {HIGHLIGHTS.map(({ icon: Icon, text }) => (
@@ -41,9 +42,9 @@ export default function AuthBrand({ variant = 'inline' }) {
   }
 
   return (
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, color: 'primary.main' }}>
-      <AccountBalanceWalletIcon />
-      <Typography variant="h5" component="p">{APP_NAME}</Typography>
-    </Box>
+    <Stack spacing={0.5} sx={{ alignItems: 'center', color: 'text.primary' }}>
+      <BrandLogo />
+      <Typography color="text.secondary">{TAGLINE}</Typography>
+    </Stack>
   );
 }

@@ -48,13 +48,13 @@ export default function IncomeExpenseChart({ report, year, loading, error, onRet
     {
       data: months.map((m) => Number(m.totalIncome)),
       label: 'Ingresos',
-      color: theme.palette.success.main,
+      color: theme.vars.palette.success.main,
       valueFormatter: formatSeriesValue,
     },
     {
       data: months.map((m) => Number(m.totalExpense)),
       label: 'Gastos',
-      color: theme.palette.error.main,
+      color: theme.vars.palette.error.main,
       valueFormatter: formatSeriesValue,
     },
   ];
