@@ -52,3 +52,4 @@
 | T02 | `64e3903` | 1 | lint 0/0 + build OK; Node: LP, MF, A, vacío/null/espacios → '', primer nombre María (CA-20) | Ninguna |
 | T03 | `6a0b9bf` | 4 | lint 0/0 + build OK; recorrido en navegador pendiente de la persona (cambio de modo, recarga sin parpadeo, sigue al sistema) | ThemeToggle montado provisionalmente en AppLayout (se rehace en T05) |
 | T04 | `fb67f84` | 4 | lint 0/0 + build OK; recorrido en navegador pendiente de la persona (pestaña «Squared²», favicon, logo en ambos modos, role=img) | BrandLogo montado provisionalmente en AppLayout (se rehace en T05) |
+| T05 | `8e0d033` | 2 | lint 0/0 + build OK; recorrido en navegador pendiente de la persona (1280/375/320 px, nombre largo, nombre vacío, oscuro) | Ninguna |
