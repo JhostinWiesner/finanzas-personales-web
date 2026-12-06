@@ -59,5 +59,6 @@ Cuentas semilla del backend en `dev` (contraseña `password123`):
 | `savings-plans` | Planes, progreso, participantes, invitaciones y aportes. | C | `accounts-categories` (cuentas para aportar) |
 | `dashboard-reports` | Inicio (resumen del mes) y los cuatro reportes con gráficas. | C | `data-display` |
 | `ui-polish` | Revisión visual transversal contra el requisito 8 y recorrido completo con USER, ADMIN y sin permisos. | Todos | todos los anteriores |
+| `personal-edition` | Edición personal: registro con moneda base, montos en la moneda de la sesión, moneda pendiente, sin programas ni catálogo de monedas, sin Icesi. | A — Jhostin | backend `personal-edition`, `ui-polish` |
 
 Requisito del curso: commits de los tres integrantes y participación homogénea (ver `CONTRIBUTING.md`).
