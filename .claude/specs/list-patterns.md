@@ -4,7 +4,7 @@
 |-------|-------|
 | Slug | `list-patterns` |
 | Responsable | A — Jhostin |
-| Estado | Clarificada |
+| Estado | Implementado |
 | Última actualización | 2026-12-06 |
 | Fuentes | `components/DataTable.jsx`; `pages/transactions/components/TransactionFilters.jsx`, `TransactionCards.jsx`; `DebtFilters.jsx`, `CategoryFilters.jsx`; páginas de cuentas, deudas, recurrentes, presupuestos, planes, invitaciones y categorías; `constants/domainCodes.js`; `specs/ui-polish.md` (HU-03 celular); `specs/brand-theme.md`. No consume endpoints nuevos. |
 

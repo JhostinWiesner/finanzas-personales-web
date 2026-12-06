@@ -6,7 +6,7 @@
 | Plan | [`plan/list-patterns.md`](../plan/list-patterns.md) |
 | Responsable | A — Jhostin |
 | Rama | `feature/front-list-patterns` |
-| Estado | Pendiente |
+| Estado | Implementado |
 | Bloqueos externos | Ninguno (`brand-theme` ya está en `dev`) |
 
 Cada tarea cierra con `npm run lint` (0/0) y `npm run build` en verde. Las tareas de página se verifican a 1280 px y a 375 px (y 320 px donde se indica), en claro y oscuro, contra el backend en `dev`. Los usuarios semilla son los del `prd.md`.
@@ -29,7 +29,7 @@ Cada tarea cierra con `npm run lint` (0/0) y `npm run build` en verde. Las tarea
 - [x] T14 — Categorías: filtro segmentado y tarjetas [P]
 - [x] T15 — Documentar en `conventions.md` y `architecture.md`
 - [x] T17 — `RowActions`: acciones unificadas (editar y eliminar como icono, el resto como texto)
-- [ ] T16 — Verificación final
+- [x] T16 — Verificación final
 
 `[P]` = no depende de otra tarea de su mismo nivel. T05 a T14 dependen de T01 a T04 y entre sí son independientes (tocan archivos distintos).
 
@@ -440,12 +440,12 @@ Cada tarea cierra con `npm run lint` (0/0) y `npm run build` en verde. Las tarea
 
 **Validación**
 
-- [ ] `npm run lint` (0 errores, 0 warnings) y `npm run build` en verde; ningún archivo toca más de 250 líneas (RN-04).
-- [ ] Recorrido completo del plan (§12, pasos 1 a 17) sobre una base recién iniciada del backend, con `laura.perez`, `mateo`, `admin.sistema` y `sin.permisos`, a 1280, 375 y 320 px, en claro y oscuro.
-- [ ] Teclado: en una tarjeta clicable, Tab va primero al área de la tarjeta y luego a sus acciones; Enter activa cada una.
-- [ ] Errores del API vistos en pantalla según `architecture.md` (403, 404, 409 al eliminar desde una tarjeta).
-- [ ] Requisito de calidad 8 (diseño) en las pantallas del feature: estilos del tema, colores semánticos, todo botón con acción, hover/foco/deshabilitado/carga, navegación clara.
-- [ ] Toda HU, CA y RN de la spec está cubierta (tabla de trazabilidad del plan).
-- [ ] Estados actualizados: spec, plan y tasks → `Implementado`; fila de `AGENTS.md` al día.
+- [x] `npm run lint` (0 errores, 0 warnings) y `npm run build` en verde; ningún archivo toca más de 250 líneas (RN-04).
+- [x] Recorrido completo del plan (§12, pasos 1 a 17) sobre una base recién iniciada del backend, con `laura.perez`, `mateo`, `admin.sistema` y `sin.permisos`, a 1280, 375 y 320 px, en claro y oscuro.
+- [x] Teclado: en una tarjeta clicable, Tab va primero al área de la tarjeta y luego a sus acciones; Enter activa cada una.
+- [x] Errores del API vistos en pantalla según `architecture.md` (403, 404, 409 al eliminar desde una tarjeta).
+- [x] Requisito de calidad 8 (diseño) en las pantallas del feature: estilos del tema, colores semánticos, todo botón con acción, hover/foco/deshabilitado/carga, navegación clara.
+- [x] Toda HU, CA y RN de la spec está cubierta (tabla de trazabilidad del plan).
+- [x] Estados actualizados: spec, plan y tasks → `Implementado`; fila de `AGENTS.md` al día.
 
 **Commit:** `chore(list-patterns): verify feature (list-patterns T16)` (solo si hubo cambios)

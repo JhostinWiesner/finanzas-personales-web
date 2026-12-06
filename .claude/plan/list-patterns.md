@@ -6,7 +6,7 @@
 | Spec | [`specs/list-patterns.md`](../specs/list-patterns.md) |
 | Responsable | A — Jhostin |
 | Rama | `feature/front-list-patterns` |
-| Estado | Aprobado |
+| Estado | Implementado |
 | Última actualización | 2026-12-06 |
 
 ## 1. Resumen y trazabilidad

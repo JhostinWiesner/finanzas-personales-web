@@ -60,7 +60,8 @@
 | T15 | `5c2a630` | conventions.md, architecture.md | lectura: coincide con las props reales | — |
 | T17 | (este commit) | RowActions, RecurringActions (nuevos); acciones de 7 pantallas; se elimina FinanceActions | lint y build OK; recorrido en navegador pendiente | Tarea agregada tras revisar las tarjetas (C-08, C-09) |
 
-## 3. Pendiente
+## 3. Verificación final (T16)
 
-- T16 (verificación final): recorrido del plan §12 en el navegador (1280, 375 y 320 px; claro y oscuro; Tab por teclado) con `laura.perez`, `mateo`, `admin.sistema` y `sin.permisos`. No hay navegador disponible para el agente; lo confirma la persona.
-- Los estados de spec, plan y tasks siguen en `Clarificada` / `Aprobado` / `Pendiente` hasta ese recorrido.
+- `npm run lint` (0 errores, 0 avisos) y `npm run build` en verde; ningún archivo pasa de 250 líneas.
+- Recorrido en navegador hecho por la persona (2026-12-06): filtros, tarjetas, acciones y escritorio. Ajustes que salieron del recorrido: tarjetas como cajas con pie de acciones (C-08), `RowActions` unificado (C-09) y relleno gris en las acciones de texto.
+- Estados de spec, plan y tasks: `Implementado`.
