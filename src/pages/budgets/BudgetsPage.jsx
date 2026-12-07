@@ -6,6 +6,7 @@ import DataTable from '../../components/DataTable';
 import ErrorAlert from '../../components/ErrorAlert';
 import MoneyText from '../../components/MoneyText';
 import PageHeader from '../../components/PageHeader';
+import RowActions from '../../components/RowActions';
 import { BUDGET_ALERT_LEVELS, getCodeInfo } from '../../constants/domainCodes';
 import useAuth from '../../hooks/useAuth';
 import useDebounce from '../../hooks/useDebounce';
@@ -15,7 +16,7 @@ import * as budgets from '../../services/budgetService';
 import * as categoriesApi from '../../services/categoryService';
 import { hasPermission, PERMISSIONS } from '../../utils/authorities';
 import { currentMonthInBogota, formatPercent } from '../../utils/format';
-import FinanceActions from '../transactions/components/FinanceActions';
+import BudgetCard from './components/BudgetCard';
 import BudgetDialogs from './components/BudgetDialogs';
 import BudgetPeriod from './components/BudgetPeriod';
 
@@ -49,7 +50,7 @@ function columnsFor(open) {
   ];
   if (open) {
     columns.push({ field: 'actions', header: 'Acciones', render: (row) => (
-      <FinanceActions onEdit={() => open('edit', row)} onDelete={() => open('delete', row)} />
+      <RowActions name={row.categoryName} onEdit={() => open('edit', row)} onDelete={() => open('delete', row)} />
     ) });
   }
   return columns;
@@ -59,7 +60,7 @@ function allowedYear(value) {
   return Number.isInteger(Number(value)) && Number(value) >= MIN_YEAR && Number(value) <= MAX_YEAR;
 }
 
-function Results({ valid, list, columns }) {
+function Results({ valid, list, columns, open }) {
   if (!valid) {
     return <Alert severity="warning">Ingresa un año válido (4 dígitos).</Alert>;
   }
@@ -67,7 +68,7 @@ function Results({ valid, list, columns }) {
     return <ErrorAlert error={list.error} onRetry={list.reload} />;
   }
   return <DataTable columns={columns} rows={list.data} loading={list.loading} getRowId={budgetId}
-    emptyMessage="No hay presupuestos en este periodo." />;
+    renderCard={(row) => <BudgetCard row={row} open={open} />} emptyMessage="No hay presupuestos en este periodo." />;
 }
 
 function BudgetButtons({ disabled, catalog, open }) {
@@ -111,7 +112,8 @@ export default function BudgetsPage() {
       ) : null} />
       <BudgetPeriod month={month} year={year} onMonthChange={setMonth} onYearChange={setYear} />
       <ErrorAlert error={catalog.error} onRetry={catalog.reload} />
-      <Results valid={allowedYear(year)} list={list} columns={columnsFor(canWrite && !periodPending ? open : null)} />
+      <Results valid={allowedYear(year)} list={list} columns={columnsFor(canWrite && !periodPending ? open : null)}
+        open={canWrite && !periodPending ? open : null} />
       {dialog ? <BudgetDialogs dialog={dialog} period={period} categories={catalog.data ?? EMPTY}
         onClose={close} onChanged={changed} /> : null}
     </Stack>

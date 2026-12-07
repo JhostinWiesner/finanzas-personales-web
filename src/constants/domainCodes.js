@@ -7,17 +7,19 @@
  * pendiente/invitado/suspendido → warning; cerrado/archivado/retirado → default.
  * Niveles de presupuesto: en rango → success; cerca del tope → warning; excedido → error.
  *
+ * Filtros: `plural` es el texto de las opciones de un SegmentedFilter; se lee con codeFilterOptions(TABLA, orden?).
+ *
  * Uso: const info = getCodeInfo(DEBT_STATUSES, debt.status);
  *      <Chip label={info.label} color={info.color} size="small" />
  */
 export const CATEGORY_TYPES = {
-  I: { label: 'Ingreso', color: 'success' },
-  G: { label: 'Gasto', color: 'error' },
+  I: { label: 'Ingreso', plural: 'Ingresos', color: 'success' },
+  G: { label: 'Gasto', plural: 'Gastos', color: 'error' },
 };
 
 export const ACCOUNT_STATUSES = {
-  A: { label: 'Activa', color: 'success' },
-  R: { label: 'Archivada', color: 'default' },
+  A: { label: 'Activa', plural: 'Activas', color: 'success' },
+  R: { label: 'Archivada', plural: 'Archivadas', color: 'default' },
 };
 
 export const RECURRING_FREQUENCIES = {
@@ -30,19 +32,19 @@ export const RECURRING_FREQUENCIES = {
 };
 
 export const RECURRING_STATUSES = {
-  A: { label: 'Activo', color: 'success' },
-  S: { label: 'Suspendido', color: 'warning' },
-  B: { label: 'Descontinuado', color: 'default' },
+  A: { label: 'Activo', plural: 'Activos', color: 'success' },
+  S: { label: 'Suspendido', plural: 'Suspendidos', color: 'warning' },
+  B: { label: 'Descontinuado', plural: 'Descontinuados', color: 'default' },
 };
 
 export const DEBT_TYPES = {
-  D: { label: 'Yo debo', color: 'error' },
-  A: { label: 'Me deben', color: 'success' },
+  D: { label: 'Yo debo', plural: 'Yo debo', color: 'error' },
+  A: { label: 'Me deben', plural: 'Me deben', color: 'success' },
 };
 
 export const DEBT_STATUSES = {
-  P: { label: 'Pendiente', color: 'warning' },
-  C: { label: 'Cerrada', color: 'default' },
+  P: { label: 'Pendiente', plural: 'Pendientes', color: 'warning' },
+  C: { label: 'Cerrada', plural: 'Cerradas', color: 'default' },
 };
 
 export const SAVINGS_PLAN_SHARED = {
@@ -77,4 +79,12 @@ export const BUDGET_ALERT_LEVELS = {
 /** Etiqueta y color de un código; si no está en la tabla, el código tal cual y color neutro. */
 export function getCodeInfo(table, code) {
   return table[code] ?? { label: code ?? '', color: 'default' };
+}
+
+/**
+ * Opciones de un SegmentedFilter a partir de una tabla de códigos: `plural` si existe, si no `label`.
+ * `order` (arreglo de códigos) fija el orden; sin él, el de la tabla.
+ */
+export function codeFilterOptions(table, order = Object.keys(table)) {
+  return order.map((code) => ({ value: code, label: table[code].plural ?? table[code].label }));
 }

@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { Box, Button, Chip, IconButton, Paper, Stack, Tooltip, Typography } from '@mui/material';
+import { Box, Button, Chip, Paper, Stack, Typography } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
-import UndoIcon from '@mui/icons-material/Undo';
 
 import * as savingsPlanService from '../../../services/savingsPlanService';
 import useFetch from '../../../hooks/useFetch';
@@ -14,7 +13,9 @@ import MoneyText from '../../../components/MoneyText';
 import { CONTRIBUTION_STATUSES, getCodeInfo } from '../../../constants/domainCodes';
 import { getErrorMessage } from '../../../utils/apiError';
 import { formatDate, formatMoney } from '../../../utils/format';
+import ContributionCard from './ContributionCard';
 import ContributionFormDialog from './ContributionFormDialog';
+import WithdrawButton from './WithdrawButton';
 
 /** Las filas «Retirado» se ven en gris (RN-04: el retiro no borra el aporte). */
 function cellSx(row) {
@@ -51,11 +52,7 @@ function buildColumns(myIds, onWithdraw) {
     field: 'actions',
     header: 'Acciones',
     render: (row) => (myIds.includes(row.id) && row.status === 'A' ? (
-      <Tooltip title="Retirar aporte">
-        <IconButton size="small" color="error" aria-label="Retirar aporte" onClick={() => onWithdraw(row)}>
-          <UndoIcon fontSize="small" />
-        </IconButton>
-      </Tooltip>
+      <WithdrawButton contribution={row} onWithdraw={onWithdraw} />
     ) : null),
   };
   return [...BASE_COLUMNS, actions];
@@ -73,7 +70,7 @@ function byNewest(a, b) {
 }
 
 /** Cuerpo de la sección: error de carga, estado vacío o tabla. */
-function ContributionsBody({ contributionsFetch, rows, columns, emptyAction }) {
+function ContributionsBody({ contributionsFetch, rows, columns, emptyAction, myIds, onWithdraw }) {
   const { loading, error, reload } = contributionsFetch;
   if (error) {
     return <ErrorAlert error={error} onRetry={reload} />;
@@ -81,7 +78,10 @@ function ContributionsBody({ contributionsFetch, rows, columns, emptyAction }) {
   if (!loading && rows.length === 0) {
     return <Paper variant="outlined"><EmptyState message="Aún no hay aportes" action={emptyAction} /></Paper>;
   }
-  return <DataTable columns={columns} rows={rows} loading={loading} />;
+  return (
+    <DataTable columns={columns} rows={rows} loading={loading}
+      renderCard={(row) => <ContributionCard contribution={row} mine={myIds.includes(row.id)} onWithdraw={onWithdraw} />} />
+  );
 }
 
 /**
@@ -147,7 +147,7 @@ export default function ContributionsSection({ plan, onChanged }) {
       </Stack>
       <ContributionsBody
         contributionsFetch={contributionsFetch} rows={rows} columns={buildColumns(myIds, setToWithdraw)}
-        emptyAction={contributeButton}
+        emptyAction={contributeButton} myIds={myIds} onWithdraw={setToWithdraw}
       />
       {formOpen ? (
         <ContributionFormDialog planId={plan.id} onClose={() => setFormOpen(false)} onSaved={handleSaved} />

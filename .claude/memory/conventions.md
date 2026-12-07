@@ -128,6 +128,22 @@ En `domainCodes.js` cada tabla es `{ código: { label, color } }` y se lee con `
 
 Si el backend agrega un código, se actualiza esta tabla y `domainCodes.js` en el mismo commit.
 
+## Listados: filtros segmentados y tarjetas en celular
+
+- **`SegmentedFilter`** (`components/`): filtro de una opción entre pocas, siempre visible (no se usa `select` para 2 a 4 opciones). Props: `value` (`''` = todos), `onChange(next)`, `options: [{ value, label }]`, `allLabel` («Todos» / «Todas») y `aria-label`. Si no cabe, se desplaza dentro de sí mismo. Las opciones salen de `codeFilterOptions(TABLA, orden?)` de `domainCodes.js`, que usa el campo `plural` de cada código (`Activas`, `Pendientes`); un código sin `plural` usa su `label`.
+- **`DataTable` con `renderCard(row, { onClick })`**: desde `md` hacia abajo muestra tarjetas en vez de la tabla, con la misma carga, vacío y paginación. Sin `renderCard` se comporta como siempre. `emptyAction` (nodo) va bajo el mensaje de vacío: cuando el vacío viene de un filtro se pasa «Quitar filtros» y el mensaje dice «No hay <registros> con estos filtros.»; sin filtros, el mensaje de vacío de la página.
+- **`ListCard`**: la estructura de toda tarjeta (`title`, `subtitle`, `trailing`, `meta`, `actions`, `onClick`). Con `onClick`, un `ButtonBase` envuelve todo menos `actions`, que va abajo fuera del botón (un botón dentro de otro no es válido). Nada interactivo dentro del área clicable. Cada página arma su tarjeta en `pages/<feature>/components/<X>Card.jsx` y comparte con la tabla sus acciones y chips (`<X>Actions`, `<X>StatusChip`); no copia JSX.
+
+- **`RowActions`** (`components/`): las acciones de una fila o tarjeta. Editar y eliminar siempre como icono neutro (`onEdit`, `onDelete`; `name` arma el `aria-label` «Editar Netflix»); las acciones del dominio como texto con `extra: [{ label, onClick }]`. No se escriben `IconButton` de editar o eliminar sueltos en las páginas.
+
+```jsx
+<SegmentedFilter value={status} onChange={setStatus} options={codeFilterOptions(DEBT_STATUSES)}
+  allLabel="Todas" aria-label="Estado de la deuda" />
+<DataTable columns={columns} rows={rows} emptyMessage="No hay deudas con estos filtros."
+  emptyAction={status ? <Button onClick={() => setStatus('')}>Quitar filtros</Button> : undefined}
+  renderCard={(row, { onClick }) => <DebtCard debt={row} onClick={onClick} />} />
+```
+
 ## Calidad (ESLint)
 
 - `npm run lint` (`eslint . --max-warnings 0`) termina sin errores ni warnings antes de cada commit.
