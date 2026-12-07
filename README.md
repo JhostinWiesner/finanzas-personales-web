@@ -13,6 +13,7 @@ This is the frontend. It consumes the REST API in [finanzas-personales-api](http
 - **Debts** — what I owe and what I'm owed, partial payments, and upcoming or overdue due dates.
 - **Savings plans** — individual or shared goals (shared plans require the same currency), invitations by email, contributions from any account and progress tracking.
 - **Dashboard and reports** — monthly summary plus charts for expenses by category, income vs. expenses and savings evolution.
+- **Responsive lists** — tables on desktop, cards on mobile, and segmented filters that stay in view; light and dark themes that follow the system by default.
 - **Profile** — personal data, base currency (read-only) and password change.
 - **Administration** — catalog management (account types, global categories) for administrators.
 - **Role- and permission-based access** — the menu and routes adapt to the permissions carried in the JWT.
@@ -62,6 +63,7 @@ src/
 
 - **Global state only where it is truly global.** React Context holds the session and the notification snackbar. Server data lives in each page through `useFetch`, so the API stays the single source of truth — no Redux or Zustand needed.
 - **One data-loading hook.** `useFetch(fetcher, deps)` returns `{ data, loading, error, reload }`, reloads when its dependencies change and discards stale responses, so every screen handles loading, empty and error states the same way.
+- **One list component for every screen size.** `DataTable` takes the columns for desktop and an optional `renderCard(row)` for phones, and shares loading, empty, error, click and pagination handling between both views, so pages never build their own mobile layout.
 - **Errors in one place.** The API answers with RFC 9457 `ProblemDetail`. `utils/apiError.js` turns it into a message, and per-field validation errors land under the matching form input.
 - **Guards hide, the API decides.** `ProtectedRoute` and permission checks keep users away from screens they can't use; the backend still enforces every rule and answers 403/404 when needed.
 - **Session handling.** The request interceptor sends the token only while it is valid; a 401 clears it and returns the user to the login page with a notice.
@@ -69,7 +71,7 @@ src/
 
 ## Getting started
 
-**Prerequisites:** Node.js 20+ and the [API](https://github.com/JhostinWiesner/finanzas-personales-api) running locally on port 8080.
+**Prerequisites:** Node.js 20.19+ or 22.12+ (required by Vite 8) and the [API](https://github.com/JhostinWiesner/finanzas-personales-api) running locally on port 8080.
 
 ```bash
 npm install
