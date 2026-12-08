@@ -117,6 +117,7 @@ El backend responde `ProblemDetail` (RFC 9457, `application/problem+json`):
 `utils/apiError.js` es la única lectura de ese formato:
 
 - `getErrorMessage(error)` → si `error.failedWhileWaking`, «El servidor todavía está arrancando. Intenta de nuevo en un momento.»; si no, `detail` si existe; si no, un mensaje por estado (tabla de abajo); sin `error.response` (backend caído, CORS, red) → «No se pudo conectar con el servidor.».
+- `getMessageSeverity(message, severity = 'error')` → `warning` para el mensaje de arranque; si no, `severity`. Todo `Alert` de error de un envío lo usa.
 - `getFieldErrors(error)` → `errors` (objeto `campo → mensaje`) o `{}`.
 
 | Estado | Cuándo | Cómo se muestra |
@@ -142,7 +143,7 @@ En Render (plan gratis) el backend se duerme tras 15 minutos sin tráfico. `api/
 
 - **Calentamiento:** `GET /public/currencies` (corte a 60 s) al montar `AuthLayout` o `AppLayout`, y de nuevo cuando una petición sale tras 15 minutos sin respuestas del API.
 - **Estados:** `up` → `checking` → `waking` (a los 3 s) → `ready` (4 s) → `up`. Reintentos a 5, 10, 20 y luego cada 30 s; a los 6 minutos `failed`, con «Reintentar». Cualquier respuesta distinta de 502, 503 y 504 termina el ciclo.
-- **Errores:** un fallo sin respuesta útil durante el ciclo se marca con `error.failedWhileWaking`. `apiError` cambia el mensaje y `useFetch` repite la carga cuando el servidor responde. Los envíos no se repiten.
+- **Errores:** un fallo sin respuesta útil durante el ciclo se marca con `error.failedWhileWaking`. En una **carga**, `useFetch` sigue en `loading` sin `error` y la repite cuando el servidor responde. En un **envío** (no se repite), `apiError` da el mensaje de arranque y `getMessageSeverity` lo baja a `warning` (lo usan `NotificationProvider`, `FormDialog` y los `Alert` de formulario). Si el ciclo se rinde, los errores se ven como siempre.
 - **Interfaz:** los layouts leen `useServerWake()` y pasan el estado a `ServerWakeNotice`.
 
 ## Despliegue

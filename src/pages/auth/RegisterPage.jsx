@@ -7,7 +7,7 @@ import useFetch from '../../hooks/useFetch';
 import useNotification from '../../hooks/useNotification';
 import * as authService from '../../services/authService';
 import * as catalogService from '../../services/catalogService';
-import { getErrorMessage, getFieldErrors } from '../../utils/apiError';
+import { getErrorMessage, getFieldErrors, getMessageSeverity } from '../../utils/apiError';
 import RegisterFields from './components/RegisterFields';
 
 const INITIAL_VALUES = { fullName: '', email: '', password: '', confirmPassword: '', currencyCode: '' };
@@ -83,7 +83,7 @@ export default function RegisterPage() {
     <form noValidate onSubmit={handleSubmit}>
       <Stack spacing={2}>
         <Typography variant="h4" component="h1">Crear cuenta</Typography>
-        {formError ? <Alert severity="error">{formError}</Alert> : null}
+        {formError ? <Alert severity={getMessageSeverity(formError)}>{formError}</Alert> : null}
         <RegisterFields
           values={values}
           errors={fieldErrors}

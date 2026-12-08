@@ -1,6 +1,7 @@
 import { Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material';
 
 import LoadingButton from './LoadingButton';
+import { getMessageSeverity } from '../utils/apiError';
 
 /**
  * Diálogo para crear o editar registros (los campos van como `children`).
@@ -24,7 +25,7 @@ export default function FormDialog({
         <DialogContent>
           {/* Espacio superior para que el label flotante del primer TextField no se recorte. */}
           <Box sx={{ pt: 1 }}>
-            {error ? <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert> : null}
+            {error ? <Alert severity={getMessageSeverity(error)} sx={{ mb: 2 }}>{error}</Alert> : null}
             {children}
           </Box>
         </DialogContent>

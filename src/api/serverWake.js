@@ -11,7 +11,8 @@ import { api } from './axiosClient';
  * - Solo funciona con `VITE_SERVER_WAKE=true`. Apagado no registra interceptores y el estado queda en `up`.
  * - Toda petición pasa por aquí: si hace 15 min que el API no responde, vuelve a calentar.
  * - Un fallo sin respuesta útil durante el calentamiento se marca con `error.failedWhileWaking`:
- *   `utils/apiError` cambia el mensaje y `useFetch` repite la carga.
+ *   `utils/apiError` cambia el mensaje y `useFetch` mantiene la carga en espera y la repite.
+ * - Si el ciclo se rinde, esos errores se marcan con `error.wakeGaveUp` y vuelven a su mensaje habitual.
  */
 const ENABLED = import.meta.env.VITE_SERVER_WAKE === 'true';
 const PING_URL = '/public/currencies';
@@ -29,6 +30,7 @@ let status = 'up';
 let lastResponseAt = 0;
 let cycle = 0; // Los pings de un ciclo anterior se ignoran.
 let timers = [];
+let markedErrors = []; // Fallos del ciclo en curso.
 
 const isInProgress = () => status === 'checking' || status === 'waking';
 const isServerUp = () => status === 'up' || status === 'ready';
@@ -59,20 +61,27 @@ async function ping(current, attempt) {
   }
 }
 
+function giveUp() {
+  endCycle();
+  markedErrors.forEach((error) => {
+    error.wakeGaveUp = true;
+  });
+  markedErrors = [];
+  setStatus('failed');
+}
+
 function startCycle() {
   endCycle();
   // El estado cambia antes del ping: su propio interceptor ya no inicia otro ciclo.
   setStatus('checking');
   schedule(() => setStatus('waking'), NOTICE_DELAY);
-  schedule(() => {
-    endCycle();
-    setStatus('failed');
-  }, GIVE_UP_AFTER);
+  schedule(giveUp, GIVE_UP_AFTER);
   ping(cycle, 0);
 }
 
 function markAlive() {
   lastResponseAt = Date.now();
+  markedErrors = [];
   if (status === 'checking') {
     endCycle();
     setStatus('up');
@@ -90,6 +99,10 @@ export function subscribeServerWake(listener) {
 
 export function getServerWakeStatus() {
   return status;
+}
+
+export function hasWakeGivenUp() {
+  return status === 'failed';
 }
 
 export function ensureServerAwake() {
@@ -140,6 +153,7 @@ if (ENABLED) {
         markAlive();
       } else if (error.code !== 'ERR_CANCELED' && isInProgress()) {
         error.failedWhileWaking = true;
+        markedErrors.push(error);
       }
       return Promise.reject(error);
     },

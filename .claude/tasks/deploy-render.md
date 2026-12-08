@@ -17,7 +17,7 @@
 - [x] T04 — Aviso en login, registro y app
 - [x] T05 — Documentación y memoria [P]
 - [ ] T06 — Verificación final
-- [ ] T07 — Cargas en espera y envíos sin tono de error (C-10)
+- [x] T07 — Cargas en espera y envíos sin tono de error (C-10)
 
 ---
 

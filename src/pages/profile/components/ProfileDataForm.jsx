@@ -5,7 +5,7 @@ import LoadingButton from '../../../components/LoadingButton';
 import useForm from '../../../hooks/useForm';
 import useNotification from '../../../hooks/useNotification';
 import * as profileService from '../../../services/profileService';
-import { getErrorMessage, getFieldErrors } from '../../../utils/apiError';
+import { getErrorMessage, getFieldErrors, getMessageSeverity } from '../../../utils/apiError';
 
 // Mismo mensaje que el backend (ProfileUpdateRequest). La URL de la foto la valida solo el servidor.
 const NAME_REQUIRED = 'El nombre completo es obligatorio.';
@@ -60,7 +60,7 @@ export default function ProfileDataForm({ profile, onSaved }) {
         <form noValidate onSubmit={handleSubmit(save)}>
           <Stack spacing={2}>
             <Typography variant="h6" component="h2">Mis datos</Typography>
-            {formError ? <Alert severity="error">{formError}</Alert> : null}
+            {formError ? <Alert severity={getMessageSeverity(formError)}>{formError}</Alert> : null}
             {saved ? <Alert severity="info">{NAME_NOTICE}</Alert> : null}
             <TextField label="Correo" value={profile.email} disabled fullWidth />
             <TextField

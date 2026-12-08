@@ -31,7 +31,7 @@ export function getErrorMessage(error) {
   if (error?.isAxiosError !== true) {
     return UNEXPECTED;
   }
-  if (error.failedWhileWaking) {
+  if (error.failedWhileWaking && !error.wakeGaveUp) {
     return SERVER_WAKING;
   }
   if (!error.response) {
@@ -43,6 +43,11 @@ export function getErrorMessage(error) {
     return detail;
   }
   return messageForStatus(status);
+}
+
+/** Severidad de un mensaje de error: el de arranque es una espera (`warning`), no un fallo. */
+export function getMessageSeverity(message, severity = 'error') {
+  return message === SERVER_WAKING ? 'warning' : severity;
 }
 
 /** Errores de Bean Validation como objeto `campo → mensaje`; `{}` si no hay. */
