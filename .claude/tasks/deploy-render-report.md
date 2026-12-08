@@ -45,6 +45,7 @@
 | T04 | `caaed72` | lint, build y plan §12 pasos 3 a 12 | Ninguna |
 | T05 | `b5bc85d` | lint, build y lectura del README | Ninguna |
 | T06 | — | parcial: faltan los pasos en Render | Pendiente |
+| T07 | `7c2b25e` | lint, build y recorrido de C-10 en navegador | Agregada tras la clarificación C-10 |
 
 ## 3. Resultado
 
@@ -58,6 +59,10 @@ Recorridos en Edge sin interfaz (`playwright-core`, instalado fuera del reposito
 | USER, ADMIN y `sin.permisos` con el backend encendido | OK, sin aviso |
 | Petición retenida más de 60 s | OK: el ping se corta y se reintenta; al liberarse, carga |
 | 375 y 1280 px, claro y oscuro | OK, sin desbordes |
+| C-10: cargas con el servidor sin responder (14 rutas con sesión y `/register`) | OK: siguen cargando, sin `ErrorAlert` ni listas vacías falsas, y se recuperan solas |
+| C-10: login, registro, crear y eliminar categoría | OK: mensaje de arranque en `warning` |
+| C-10: tras rendirse y fuera del arranque | OK: errores en rojo con su mensaje habitual |
+| Pasos 3 a 10 repetidos después de T07 | OK |
 | Plan §12, pasos 13 a 15 y 17 (Render) | **Pendiente** |
 | Comportamiento de Render mientras despierta | **Pendiente de observar**: ¿retiene la petición, responde 502/503 u otra cosa? |
 
@@ -71,11 +76,12 @@ Recorridos en Edge sin interfaz (`playwright-core`, instalado fuera del reposito
 
 ## 5. Hallazgos y pendientes
 
-- Una carga que falló durante un ciclo conserva el texto «todavía está arrancando» aunque después el aviso pase a «no respondió». Se actualiza al reintentar.
-- Mientras el servidor responde con error (no cuando retiene la petición) se ven a la vez el aviso informativo y el error rojo de la carga con «Reintentar». Cumple CA-07 y CA-10.
+- Resueltos con C-10 (T07): el error rojo junto al aviso informativo y las cargas que seguían diciendo «todavía está arrancando» tras rendirse.
+- El login borra la contraseña tras cualquier fallo (comportamiento previo de `auth`), también con el aviso de arranque: hay que escribirla de nuevo para reintentar.
 - En `npm run dev`, `StrictMode` duplica las cargas; el calentamiento no se duplica.
 - Pendiente de la persona: PR a `dev` y a `main`, crear el Static Site y las variables del backend.
 
 ## 6. Cambios en la memoria
 
 - `architecture.md`: `serverWake.js`, `useServerWake`, mensaje de arranque y secciones «Arranque en frío» y «Despliegue».
+- `architecture.md` (T07): cargas en espera y `getMessageSeverity`.
