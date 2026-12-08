@@ -25,7 +25,7 @@ El despliegue es configuración: `base` por variable, Static Site en Render y do
 | CA-05 | `README.md` |
 | CA-06, CA-09, CA-14 | `api/serverWake.js` |
 | CA-07, CA-08, CA-11 | `ServerWakeNotice` |
-| CA-10 | `api/serverWake.js` (marca) + `utils/apiError.js` (mensaje) |
+| CA-10 | `api/serverWake.js` (marca), `hooks/useFetch.js` (cargas) y `utils/apiError.js` (mensaje y severidad de los envíos) |
 | CA-12 | `VITE_SERVER_WAKE` |
 | CA-13 | `hooks/useFetch.js` |
 
@@ -70,6 +70,8 @@ Reglas del módulo:
 - **Sin respuesta útil:** error sin `response` (red, CORS o timeout; no las canceladas) o estado 502, 503 o 504. Cualquier otra respuesta significa que el servidor está arriba.
 - **Interceptor de request:** llama `ensureServerAwake()` (CA-14). El estado cambia a `checking` antes de lanzar el propio ping, así no hay recursión.
 - **Interceptor de response:** toda respuesta útil, del ping o de cualquier petición, anota la hora y termina el ciclo. Un fallo sin respuesta útil durante `checking` o `waking` se marca con `error.failedWhileWaking = true`.
+- Al rendirse (6 min), los errores marcados reciben además `wakeGaveUp = true`: vuelven a su mensaje habitual, pero siguen repitiéndose si «Reintentar» funciona.
+- `hasWakeGivenUp()` → `true` en estado `failed`.
 - Al terminar o reiniciar un ciclo se limpian sus temporizadores y se ignora el resultado de los pings anteriores.
 
 ## 5. Hooks
@@ -77,7 +79,7 @@ Reglas del módulo:
 | Hook | Nuevo / existente | Firma | Uso |
 |------|-------------------|-------|-----|
 | `useServerWake` | nuevo | `useServerWake()` → `{ status, retry }` | `useSyncExternalStore` sobre el módulo y `ensureServerAwake()` al montar. Lo usan los dos layouts (CA-06). |
-| `useFetch` | existente, se amplía | sin cambios | Si el error vigente trae `failedWhileWaking`, un `useEffect` registra `onServerReady(reload)` y lo limpia al desmontar o cambiar la petición (CA-13). |
+| `useFetch` | existente, se amplía | sin cambios | Si el error vigente trae `failedWhileWaking`, un `useEffect` registra `onServerReady(reload)` y lo limpia al desmontar o cambiar la petición (CA-13). Mientras el calentamiento no se rinda, devuelve `loading: true` y `error: null` (CA-10). |
 
 `useFetch` es la única vía de carga de la app (no hay otros `useEffect` que pidan datos), así que CA-13 queda cubierto sin tocar páginas. Los envíos no pasan por él y no se repiten.
 
@@ -122,10 +124,12 @@ No hay formularios nuevos ni campos distintos.
 | Calentamiento | 3 s a 6 min | `Alert` `info` + `LinearProgress`, texto del layout (CA-07) |
 | Calentamiento | responde tras mostrarse | `Alert` `success` 4 s (CA-08) |
 | Calentamiento | 6 min sin respuesta | `Alert` `error` + «Reintentar» (CA-09) |
-| Cualquier petición | fallo marcado `failedWhileWaking` | «El servidor todavía está arrancando. Intenta de nuevo en un momento.» donde hoy va el mensaje de error (`Alert`, notificación o `ErrorAlert`) |
+| Carga | fallo marcado, sin rendirse | estado de carga normal de la pantalla; no hay `ErrorAlert` |
+| Carga | fallo marcado, tras rendirse | `ErrorAlert` habitual |
+| Envío | fallo marcado | «El servidor todavía está arrancando. Intenta de nuevo en un momento.» con severidad `warning`, en el `Alert` del formulario o en la notificación |
 | Cualquier petición | resto de errores | sin cambios |
 
-En `apiError.getErrorMessage`, la marca se revisa antes que `error.response`.
+En `apiError`, la marca se revisa antes que `error.response`. `getMessageSeverity(message, severity)` devuelve `warning` para el mensaje de arranque; lo usan `NotificationProvider`, `FormDialog` y los `Alert` de formulario, así las páginas no cambian su lógica de errores.
 
 ## 10. Permisos en la interfaz
 

@@ -17,6 +17,7 @@
 - [x] T04 — Aviso en login, registro y app
 - [x] T05 — Documentación y memoria [P]
 - [ ] T06 — Verificación final
+- [ ] T07 — Cargas en espera y envíos sin tono de error (C-10)
 
 ---
 
@@ -157,3 +158,31 @@
 - [ ] Estados actualizados: spec, plan y tasks → `Implementado`.
 
 **Commit:** `chore(deploy-render): verify feature (deploy-render T06)`
+
+---
+
+## T07 — Cargas en espera y envíos sin tono de error (C-10)
+
+**Cubre:** CA-10, CA-13, RN-03; plan §4, §5, §9
+**Depende de:** T04
+
+**Archivos**
+
+- `[modificar]` `src/api/serverWake.js`, `src/hooks/useFetch.js`, `src/utils/apiError.js`
+- `[modificar]` `src/context/NotificationProvider.jsx`, `src/components/FormDialog.jsx`
+- `[modificar]` `src/pages/auth/LoginPage.jsx`, `src/pages/auth/RegisterPage.jsx`
+- `[modificar]` `src/pages/profile/components/{CurrencyChoiceCard,PasswordForm,ProfileDataForm}.jsx`
+- `[modificar]` `.claude/memory/architecture.md`
+
+**Cambios**
+
+- `useFetch`: cargando y sin error mientras la carga marcada espera al servidor.
+- `serverWake`: al rendirse, los errores marcados vuelven a su mensaje habitual.
+- `getMessageSeverity` y su uso en notificaciones y `Alert` de formulario.
+
+**Validación**
+
+- `npm run lint` y `npm run build` en verde.
+- Recorrido: con el servidor sin responder, ninguna pantalla muestra error de carga; login y un diálogo de crear muestran el aviso en `warning`; al rendirse o fuera del arranque, los errores salen como siempre.
+
+**Commit:** `fix(deploy-render): keep loads pending and soften submit errors while waking (deploy-render T07)`

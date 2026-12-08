@@ -50,7 +50,11 @@ Como visitante quiero saber que la app no está rota sino arrancando, y cuánto 
   - Dentro de la app: «El servidor estaba en reposo y está arrancando. Puede tardar hasta 5 minutos la primera vez; tus datos aparecerán cuando responda.»
 - **CA-08** — Dado el aviso, cuando el servidor responde (cualquier estado distinto de `502`, `503` o `504`), entonces cambia a «Listo, el servidor ya responde.» (`severity="success"`) y se oculta solo a los 4 segundos.
 - **CA-09** — Dada la petición de calentamiento, cuando responde `502`, `503` o `504`, hay un error de red o pasan 60 s sin respuesta, entonces se reintenta tras 5 s, 10 s, 20 s y luego cada 30 s, con el aviso visible. A los 6 minutos del primer intento, el aviso pasa a error: «El servidor no respondió. Revisa tu conexión a internet e intenta de nuevo.», con el botón «Reintentar», que reinicia el ciclo.
-- **CA-10** — Dado el servidor despertando (el calentamiento sigue sin respuesta y no se ha rendido), cuando en cualquier pantalla una petición falla con `502`, `503`, `504` o error de red, entonces el mensaje es «El servidor todavía está arrancando. Intenta de nuevo en un momento.» y el botón que la envió queda disponible. Fuera de ese estado se conservan los mensajes actuales.
+- **CA-10** — Dado el servidor despertando (el calentamiento sigue sin respuesta y no se ha rendido), cuando una petición falla con `502`, `503`, `504` o error de red:
+  - Si es una **carga de datos**, no se muestra `ErrorAlert`: la pantalla se queda en su estado de carga y el aviso explica la espera, porque CA-13 la vuelve a pedir sola.
+  - Si es un **envío** (login, registro, crear, editar, eliminar y demás acciones), se muestra «El servidor todavía está arrancando. Intenta de nuevo en un momento.» con severidad `warning`, no `error`, y el botón que lo envió queda disponible.
+
+  Fuera del arranque los errores se ven como siempre; si el calentamiento se rinde (CA-09), las cargas que esperaban muestran su error habitual.
 - **CA-11** — Dado el aviso, cuando lo lee un lector de pantalla, entonces se anuncia con `role="status"` (no interrumpe) y el texto no depende solo del color.
 - **CA-12** — Dado el desarrollo local o el despliegue en Tomcat (sin la variable de activación), cuando se usa la app, entonces no hay petición de calentamiento ni aviso, y los mensajes de error son los de siempre, aunque el backend esté apagado.
 - **CA-13** — Dada una carga de datos que falló mientras el servidor despertaba (lista de monedas del registro, datos de una página), cuando el servidor responde, entonces se vuelve a pedir sola, sin que la persona pulse «Reintentar» y sin borrar lo escrito en los formularios. Los envíos (login, registro, crear, editar, eliminar) no se repiten solos.
@@ -62,7 +66,7 @@ Como visitante quiero saber que la app no está rota sino arrancando, y cuánto 
 |----|-------|--------|
 | RN-01 | Hay como máximo un calentamiento en curso, compartido por los dos layouts. Se hace al cargar la app y solo se repite tras 15 minutos sin respuestas del API (CA-14) o con «Reintentar»; navegar entre páginas no lo repite. | C-02 |
 | RN-02 | El calentamiento no usa `/actuator/health`: está fuera de `/rest/**` y su cadena de seguridad no tiene CORS. | backend `prod-deploy` |
-| RN-03 | Los mensajes de error, incluido el de arranque (CA-10), se resuelven en `utils/apiError.js`. | `architecture.md` §Errores, C-03 |
+| RN-03 | Los mensajes de error, incluido el de arranque, y su severidad (CA-10) se resuelven en `utils/apiError.js`. | `architecture.md` §Errores, C-03, C-10 |
 | RN-04 | Ningún valor de despliegue (URLs, rutas) queda escrito en el código: sale de variables de entorno. | `conventions.md` |
 | RN-05 | El calentamiento, su aviso y el mensaje de arranque solo existen donde la variable de entorno los activa (Render). | C-07 |
 
@@ -132,3 +136,11 @@ Ninguna.
 
 - `architecture.md`: mensaje de arranque en la tabla de errores, calentamiento y despliegue en Render.
 - `.env.example` y `README.md`: la variable de activación.
+
+### Ronda 4 — 2026-12-07
+
+Ajuste pedido por la persona al ver la implementación.
+
+| # | Pregunta | Opciones consideradas | Decisión | Afecta a |
+|---|----------|-----------------------|----------|----------|
+| C-10 | ¿Cómo se ve un fallo mientras el servidor despierta? | A) El mensaje de arranque como error en cargas y envíos · B) Las cargas siguen cargando y los envíos avisan sin tono de error | B: el aviso ya explica la espera y la carga se repite sola; un recuadro rojo hacía parecer que algo se rompió. Reemplaza la forma de mostrarlo de C-03, no cuándo aplica. | CA-10, RN-03 |
