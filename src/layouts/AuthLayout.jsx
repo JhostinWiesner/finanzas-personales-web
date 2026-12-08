@@ -2,9 +2,14 @@ import { Navigate, Outlet } from 'react-router';
 import { Box, Paper } from '@mui/material';
 
 import useAuth from '../hooks/useAuth';
+import useServerWake from '../hooks/useServerWake';
 import { getHomeRoute } from '../utils/homeRoute';
 import ThemeToggle from '../components/ThemeToggle';
+import ServerWakeNotice from '../components/ServerWakeNotice';
 import AuthBrand from './AuthBrand';
+
+const WAITING_TEXT = 'El servidor estaba en reposo y está arrancando. Puede tardar hasta 5 minutos la primera vez; '
+  + 'puedes ir llenando el formulario.';
 
 /**
  * Layout de login y registro: pantalla dividida (presentación a la izquierda, formulario a la derecha).
@@ -15,9 +20,11 @@ import AuthBrand from './AuthBrand';
  * - En pantallas pequeñas la presentación se oculta y el logo queda sobre el formulario.
  * - El selector de tema está siempre visible (arriba a la derecha): aquí no hay menú de usuario.
  * - El panel pertenece al layout: al pasar de /login a /register no se vuelve a pintar.
+ * - Calienta el backend al montar y avisa sobre el formulario si estaba dormido.
  */
 export default function AuthLayout() {
   const { user, isAuthenticated } = useAuth();
+  const { status, retry } = useServerWake();
 
   if (isAuthenticated) {
     return <Navigate to={getHomeRoute(user)} replace />;
@@ -59,9 +66,12 @@ export default function AuthLayout() {
         <Box sx={{ display: { xs: 'block', md: 'none' } }}>
           <AuthBrand variant="inline" />
         </Box>
-        <Paper sx={{ p: 4, width: '100%', maxWidth: 420 }}>
-          <Outlet />
-        </Paper>
+        <Box sx={{ width: '100%', maxWidth: 420 }}>
+          <ServerWakeNotice status={status} waitingText={WAITING_TEXT} onRetry={retry} />
+          <Paper sx={{ p: 4 }}>
+            <Outlet />
+          </Paper>
+        </Box>
       </Box>
     </Box>
   );

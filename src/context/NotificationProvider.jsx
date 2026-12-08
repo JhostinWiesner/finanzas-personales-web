@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Alert, Snackbar } from '@mui/material';
 import { NotificationContext } from './NotificationContext';
+import { getMessageSeverity } from '../utils/apiError';
 
 const AUTO_HIDE_MS = 5000;
 const INITIAL_STATE = { open: false, message: '', severity: 'info' };
@@ -11,12 +12,13 @@ const INITIAL_STATE = { open: false, message: '', severity: 'info' };
  *
  * Expone `notify(message, severity = 'info')` con severity `success | error | warning | info`.
  * Hay un solo aviso a la vez: uno nuevo reemplaza al visible.
+ * El mensaje de arranque del backend siempre sale como `warning`, aunque llegue como `error`.
  */
 export default function NotificationProvider({ children }) {
   const [state, setState] = useState(INITIAL_STATE);
 
   const notify = useCallback((message, severity = 'info') => {
-    setState({ open: true, message, severity });
+    setState({ open: true, message, severity: getMessageSeverity(message, severity) });
   }, []);
 
   const handleClose = useCallback((_event, reason) => {

@@ -4,7 +4,7 @@ import { Alert, Link, Stack, TextField, Typography } from '@mui/material';
 
 import LoadingButton from '../../components/LoadingButton';
 import useAuth from '../../hooks/useAuth';
-import { getErrorMessage, getFieldErrors } from '../../utils/apiError';
+import { getErrorMessage, getFieldErrors, getMessageSeverity } from '../../utils/apiError';
 import PasswordField from '../../components/PasswordField';
 
 // Mismos mensajes que el backend (auth-jwt, LoginRequest).
@@ -70,7 +70,7 @@ export default function LoginPage() {
       <Stack spacing={2}>
         <Typography variant="h4" component="h1">Iniciar sesión</Typography>
         {expired && !formError ? <Alert severity="warning">{EXPIRED_MESSAGE}</Alert> : null}
-        {formError ? <Alert severity="error">{formError}</Alert> : null}
+        {formError ? <Alert severity={getMessageSeverity(formError)}>{formError}</Alert> : null}
         <TextField
           name="email"
           label="Correo"

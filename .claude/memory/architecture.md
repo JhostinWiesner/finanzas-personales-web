@@ -43,10 +43,10 @@ No se agregan dependencias sin que un plan aprobado lo pida y lo justifique.
 
 | Carpeta | Contenido | Regla | Feature |
 |---------|-----------|-------|---------|
-| `api/` | `axiosClient.js`: instancia con `baseURL = VITE_API_URL`, interceptor de request que agrega el token e interceptor de response de 401 (borra el token y recarga en `/login?expired=1`). | Nadie más importa `axios`. | `front-foundation` |
+| `api/` | `axiosClient.js`: instancia con `baseURL = VITE_API_URL`, interceptor de request que agrega el token e interceptor de response de 401 (borra el token y recarga en `/login?expired=1`). `serverWake.js`: calentamiento del backend dormido (ver «Arranque en frío»). | Nadie más importa `axios`. | `front-foundation`, `deploy-render` |
 | `services/` | Un archivo por recurso del backend (`<recurso>Service.js`), una función `async` por endpoint que devuelve `res.data`. | Sin estado, sin `try/catch`, sin UI. Los errores suben a quien llama. | cada feature |
 | `context/` | `AuthContext.js` + `AuthProvider.jsx`; `NotificationContext.js` + `NotificationProvider.jsx`. El objeto de contexto va en `.js` aparte por `react-refresh/only-export-components`. | Solo estado realmente global. | `auth`, `front-foundation` |
-| `hooks/` | `useAuth`, `useNotification`, `useFetch`, `useForm`, `useDebounce`, `useThemeMode` (modo claro/oscuro) y los que agregue un plan. | Un hook = una responsabilidad; empieza por `use` y llama a otros hooks. | varios |
+| `hooks/` | `useAuth`, `useNotification`, `useFetch`, `useForm`, `useDebounce`, `useThemeMode` (modo claro/oscuro), `useServerWake` (estado del calentamiento) y los que agregue un plan. | Un hook = una responsabilidad; empieza por `use` y llama a otros hooks. | varios |
 | `router/` | `router.jsx` (árbol de rutas) y `ProtectedRoute.jsx` (wrapper). | Toda ruta nueva se registra aquí. | `auth` |
 | `layouts/` | `AppLayout` (AppBar + Drawer + `<Outlet />`) con `NavList` (menú filtrado) y `UserMenu` (nombre, Perfil, Cerrar sesión), `AuthLayout` (pantalla dividida) con `AuthBrand`, `navItems.js` (menú con el rol o permiso de cada ítem y el ítem fijo `PROFILE_ITEM`). | El menú oculta lo que el usuario no puede abrir; el ítem fijo «Perfil» (sin rol ni permiso) es visible para toda sesión. | `front-foundation` |
 | `components/` | Componentes reutilizables de presentación (`DataTable` con su modo tarjetas `DataTableCards`, `SegmentedFilter`, `ListCard`, `FormDialog`, `ConfirmDialog`, `StatCard`, `MoneyText`, …). | No llaman servicios ni leen contextos de dominio; todo entra por props. Solo se suben aquí si los usan ≥ 2 features. | `ui-kit`, `data-display`, `front-foundation` |
@@ -116,7 +116,8 @@ El backend responde `ProblemDetail` (RFC 9457, `application/problem+json`):
 
 `utils/apiError.js` es la única lectura de ese formato:
 
-- `getErrorMessage(error)` → `detail` si existe; si no, un mensaje por estado (tabla de abajo); sin `error.response` (backend caído, CORS, red) → «No se pudo conectar con el servidor.».
+- `getErrorMessage(error)` → si `error.failedWhileWaking`, «El servidor todavía está arrancando. Intenta de nuevo en un momento.»; si no, `detail` si existe; si no, un mensaje por estado (tabla de abajo); sin `error.response` (backend caído, CORS, red) → «No se pudo conectar con el servidor.».
+- `getMessageSeverity(message, severity = 'error')` → `warning` para el mensaje de arranque; si no, `severity`. Todo `Alert` de error de un envío lo usa.
 - `getFieldErrors(error)` → `errors` (objeto `campo → mensaje`) o `{}`.
 
 | Estado | Cuándo | Cómo se muestra |
@@ -135,6 +136,22 @@ Reglas:
 - **Carga** de datos (`useFetch`): el error se muestra en la página con `ErrorAlert`, no como notificación.
 - **Acciones** (crear, editar, eliminar, confirmar): éxito → notificación `success` con un texto corto («Cuenta creada.»); error → según la tabla.
 - Nunca se muestra el `title`, el `status` crudo ni el stack de Axios al usuario.
+
+## Arranque en frío
+
+En Render (plan gratis) el backend se duerme tras 15 minutos sin tráfico. `api/serverWake.js` solo actúa con `VITE_SERVER_WAKE=true`; apagado no registra interceptores.
+
+- **Calentamiento:** `GET /public/currencies` (corte a 60 s) al montar `AuthLayout` o `AppLayout`, y de nuevo cuando una petición sale tras 15 minutos sin respuestas del API.
+- **Estados:** `up` → `checking` → `waking` (a los 3 s) → `ready` (4 s) → `up`. Reintentos a 5, 10, 20 y luego cada 30 s; a los 6 minutos `failed`, con «Reintentar». Cualquier respuesta distinta de 502, 503 y 504 termina el ciclo.
+- **Errores:** un fallo sin respuesta útil durante el ciclo se marca con `error.failedWhileWaking`. En una **carga**, `useFetch` sigue en `loading` sin `error` y la repite cuando el servidor responde. En un **envío** (no se repite), `apiError` da el mensaje de arranque y `getMessageSeverity` lo baja a `warning` (lo usan `NotificationProvider`, `FormDialog` y los `Alert` de formulario). Si el ciclo se rinde, los errores se ven como siempre.
+- **Interfaz:** los layouts leen `useServerWake()` y pasan el estado a `ServerWakeNotice`.
+
+## Despliegue
+
+| Destino | Configuración |
+|---------|---------------|
+| Render Static Site (`main`, automático) | `npm ci && npm run build`, publica `dist/`, reescritura `/*` → `/index.html`; `BASE_PATH=/`, `VITE_API_URL` absoluta, `VITE_SERVER_WAKE=true`. Node sale de `.nvmrc`. |
+| Tomcat (WAR) | Sin `BASE_PATH`: base `/finanzas-personales-front/` y `VITE_API_URL` relativa de `.env.production`. |
 
 ## Contrato con el backend
 

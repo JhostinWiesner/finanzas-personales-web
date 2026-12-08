@@ -5,7 +5,7 @@ import LoadingButton from '../../../components/LoadingButton';
 import useForm from '../../../hooks/useForm';
 import useNotification from '../../../hooks/useNotification';
 import * as profileService from '../../../services/profileService';
-import { getErrorMessage, getFieldErrors } from '../../../utils/apiError';
+import { getErrorMessage, getFieldErrors, getMessageSeverity } from '../../../utils/apiError';
 import PasswordField from '../../../components/PasswordField';
 
 const INITIAL_VALUES = { currentPassword: '', newPassword: '', confirmPassword: '' };
@@ -70,7 +70,7 @@ export default function PasswordForm() {
         <form noValidate onSubmit={handleSubmit(save)}>
           <Stack spacing={2}>
             <Typography variant="h6" component="h2">Cambiar contraseña</Typography>
-            {formError ? <Alert severity="error">{formError}</Alert> : null}
+            {formError ? <Alert severity={getMessageSeverity(formError)}>{formError}</Alert> : null}
             <PasswordField
               name="currentPassword"
               label="Contraseña actual"
