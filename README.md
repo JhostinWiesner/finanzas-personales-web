@@ -4,6 +4,10 @@ A personal finance single-page application built with **React 19** and **Materia
 
 This is the frontend. It consumes the REST API in [finanzas-personales-api](https://github.com/JhostinWiesner/finanzas-personales-api), authenticating with JWT.
 
+**Live demo:** [squared-3tek.onrender.com](https://squared-3tek.onrender.com/) — sign up with any email to try it.
+
+> The API runs on Render's free plan, which sleeps after 15 minutes without traffic. If it is asleep, the first visit can take a few minutes while it starts; the app shows a notice in the meantime and continues on its own when the server is ready.
+
 ## Features
 
 - **One base currency per user** — chosen at sign-up from the ISO 4217 list and used to format every amount; it cannot be changed later.
