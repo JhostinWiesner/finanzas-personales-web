@@ -6,7 +6,7 @@
 | Spec | [`specs/deploy-render.md`](../specs/deploy-render.md) |
 | Responsable | A — Jhostin |
 | Rama | `feature/front-deploy-render` |
-| Estado | Aprobado |
+| Estado | Implementado |
 | Última actualización | 2026-12-07 |
 
 ## 1. Resumen y trazabilidad

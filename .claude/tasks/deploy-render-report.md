@@ -44,7 +44,7 @@
 | T03 | `d0b886f` | lint, build y registro en navegador | Ninguna |
 | T04 | `caaed72` | lint, build y plan §12 pasos 3 a 12 | Ninguna |
 | T05 | `b5bc85d` | lint, build y lectura del README | Ninguna |
-| T06 | — | parcial: faltan los pasos en Render | Pendiente |
+| T06 | cierre | lint, build, recorridos locales y pasos en Render (los hizo la persona) | No se anotó cómo responde Render mientras despierta |
 | T07 | `7c2b25e` | lint, build y recorrido de C-10 en navegador | Agregada tras la clarificación C-10 |
 
 ## 3. Resultado
@@ -63,14 +63,14 @@ Recorridos en Edge sin interfaz (`playwright-core`, instalado fuera del reposito
 | C-10: login, registro, crear y eliminar categoría | OK: mensaje de arranque en `warning` |
 | C-10: tras rendirse y fuera del arranque | OK: errores en rojo con su mensaje habitual |
 | Pasos 3 a 10 repetidos después de T07 | OK |
-| Plan §12, pasos 13 a 15 y 17 (Render) | **Pendiente** |
-| Comportamiento de Render mientras despierta | **Pendiente de observar**: ¿retiene la petición, responde 502/503 u otra cosa? |
+| Plan §12, pasos 13 a 15 y 17 (Render, 2026-12-07) | OK según la persona: build con Node 22 y todo lo esperado |
+| Comportamiento de Render mientras despierta | Sin anotar: no se registró si retiene la petición o responde 502/503. El código cubre ambos casos |
 
 ## 4. Trazabilidad final
 
 | HU / RN | Dónde | Paso de verificación |
 |---------|-------|----------------------|
-| HU-01 | `vite.config.js`, `.nvmrc`, `README.md` | §12 1, 2, 16 (13 a 15 y 17 pendientes) |
+| HU-01 | `vite.config.js`, `.nvmrc`, `README.md` | §12 1, 2, 13 a 17 |
 | HU-02 | `serverWake.js`, `useServerWake`, `ServerWakeNotice`, `useFetch`, `apiError` | §12 3 a 12 |
 | RN-01 a RN-05 | `serverWake.js`, `apiError.js` | §12 3, 8, 9, 11 |
 
@@ -79,7 +79,7 @@ Recorridos en Edge sin interfaz (`playwright-core`, instalado fuera del reposito
 - Resueltos con C-10 (T07): el error rojo junto al aviso informativo y las cargas que seguían diciendo «todavía está arrancando» tras rendirse.
 - El login borra la contraseña tras cualquier fallo (comportamiento previo de `auth`), también con el aviso de arranque: hay que escribirla de nuevo para reintentar.
 - En `npm run dev`, `StrictMode` duplica las cargas; el calentamiento no se duplica.
-- Pendiente de la persona: PR a `dev` y a `main`, crear el Static Site y las variables del backend.
+- Publicado: PR #11 (a `dev`) y #12 (a `main`).
 
 ## 6. Cambios en la memoria
 

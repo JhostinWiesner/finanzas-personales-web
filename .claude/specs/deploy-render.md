@@ -4,7 +4,7 @@
 |-------|-------|
 | Slug | `deploy-render` |
 | Responsable | A — Jhostin |
-| Estado | Clarificada |
+| Estado | Implementado |
 | Última actualización | 2026-12-07 |
 | Fuentes | Backend `prod-deploy` (README §Deployment: plan Free de Render, 0,1 CPU, arranque medido de 259 s, primer login ~11 s); `vite.config.js`, `.env.production`, `src/api/axiosClient.js`, `src/utils/apiError.js`, `router/router.jsx`, `layouts/AuthLayout.jsx`, `layouts/AppLayout.jsx`, `pages/auth/LoginPage.jsx`, `RegisterPage.jsx`; `specs/auth.md`. |
 
