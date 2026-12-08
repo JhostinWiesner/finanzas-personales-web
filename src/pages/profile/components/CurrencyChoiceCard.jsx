@@ -11,7 +11,7 @@ import useForm from '../../../hooks/useForm';
 import useNotification from '../../../hooks/useNotification';
 import * as catalogService from '../../../services/catalogService';
 import * as profileService from '../../../services/profileService';
-import { getErrorMessage, getFieldErrors } from '../../../utils/apiError';
+import { getErrorMessage, getFieldErrors, getMessageSeverity } from '../../../utils/apiError';
 import { formatCurrencyName } from '../../../utils/format';
 
 const INITIAL_VALUES = { currencyCode: '' };
@@ -74,7 +74,7 @@ export default function CurrencyChoiceCard() {
         <form noValidate onSubmit={handleSubmit(askConfirmation)}>
           <Stack spacing={2}>
             <Alert severity="info">{NOTICE}</Alert>
-            {formError ? <Alert severity="error">{formError}</Alert> : null}
+            {formError ? <Alert severity={getMessageSeverity(formError)}>{formError}</Alert> : null}
             <CurrencyAutocomplete
               name="currencyCode"
               label="Moneda"

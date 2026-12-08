@@ -4,12 +4,16 @@ import { AppBar, Box, Drawer, IconButton, Toolbar } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 
 import useAuth from '../hooks/useAuth';
+import useServerWake from '../hooks/useServerWake';
 import NavList from './NavList';
 import UserMenu from './UserMenu';
 import BrandLogo from '../components/BrandLogo';
 import ThemeToggle from '../components/ThemeToggle';
+import ServerWakeNotice from '../components/ServerWakeNotice';
 
 const DRAWER_WIDTH = 248;
+const WAITING_TEXT = 'El servidor estaba en reposo y está arrancando. Puede tardar hasta 5 minutos la primera vez; '
+  + 'tus datos aparecerán cuando responda.';
 
 /**
  * Layout de la zona privada: barra superior (logo, tema y usuario) + menú lateral + <Outlet />.
@@ -20,11 +24,13 @@ const DRAWER_WIDTH = 248;
  *   y se cierra al elegir un ítem.
  * - La barra muestra `BrandLogo` (nunca se recorta), el selector de tema (desde `sm`; en `xs` va en el menú de
  *   usuario) y el avatar con el primer nombre del JWT.
- * - No llama al API: barra y menú siguen visibles aunque la página hija cargue o falle.
+ * - No pide datos: barra y menú siguen visibles aunque la página hija cargue o falle.
+ * - Calienta el backend al montar y avisa sobre la página si estaba dormido.
  */
 export default function AppLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const { status, retry } = useServerWake();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const closeMobile = () => setMobileOpen(false);
@@ -83,6 +89,7 @@ export default function AppLayout() {
 
       <Box component="main" sx={{ flexGrow: 1, minWidth: 0, p: { xs: 2, md: 3 } }}>
         <Toolbar />
+        <ServerWakeNotice status={status} waitingText={WAITING_TEXT} onRetry={retry} />
         <Outlet />
       </Box>
     </Box>
