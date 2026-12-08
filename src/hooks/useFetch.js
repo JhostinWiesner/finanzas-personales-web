@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { onServerReady } from '../api/serverWake';
+
 const INITIAL_RESULT = { key: null, data: null, error: null };
 
 /**
@@ -16,6 +18,7 @@ const INITIAL_RESULT = { key: null, data: null, error: null };
  *   contenido, así un objeto de filtros nuevo pero igual no vuelve a pedir los datos).
  * - `loading` es verdadero mientras la petición vigente no ha respondido (en la primera carga, al cambiar
  *   `deps` y tras `reload()`); durante una recarga `data` conserva el valor anterior y `error` es `null`.
+ * - Una carga que falló mientras el backend despertaba se repite sola cuando responde (`api/serverWake`).
  * - Una respuesta de una petición ya reemplazada o de un componente desmontado se descarta.
  * - `error` es el error de Axios tal cual (`getErrorMessage` lo traduce). El 401 lo maneja el interceptor de api/axiosClient.js.
  */
@@ -53,5 +56,12 @@ export default function useFetch(fetcher, deps = []) {
   const reload = useCallback(() => setReloadCount((count) => count + 1), []);
 
   const loading = result.key !== requestKey;
+  const failedWhileWaking = !loading && Boolean(result.error?.failedWhileWaking);
+
+  useEffect(
+    () => (failedWhileWaking ? onServerReady(reload) : undefined),
+    [failedWhileWaking, reload],
+  );
+
   return { data: result.data, loading, error: loading ? null : result.error, reload };
 }
