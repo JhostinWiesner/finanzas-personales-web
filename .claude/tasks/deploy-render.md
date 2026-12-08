@@ -6,8 +6,8 @@
 | Plan | [`plan/deploy-render.md`](../plan/deploy-render.md) |
 | Responsable | A — Jhostin |
 | Rama | `feature/front-deploy-render` |
-| Estado | En progreso (falta T06: pasos en Render) |
-| Bloqueos externos | T06: los pasos 13 a 15 y 17 del plan necesitan el Static Site creado en Render y el PR a `main` (los hace la persona). |
+| Estado | Implementado |
+| Bloqueos externos | Ninguno. |
 
 ## Progreso
 
@@ -16,7 +16,7 @@
 - [x] T03 — Hook `useServerWake` y recarga automática en `useFetch`
 - [x] T04 — Aviso en login, registro y app
 - [x] T05 — Documentación y memoria [P]
-- [ ] T06 — Verificación final
+- [x] T06 — Verificación final
 - [x] T07 — Cargas en espera y envíos sin tono de error (C-10)
 
 ---
@@ -153,9 +153,9 @@
 - [x] Recorrido del plan §12, pasos 1 a 12 y 16, contra el backend real.
 - [x] Recorrido con USER, ADMIN y `sin.permisos` con el calentamiento activo: sin aviso con el backend encendido.
 - [x] Requisito de calidad 8 en el aviso: 375 y 1280 px, tema claro y oscuro.
-- [ ] Plan §12 pasos 13 a 15 y 17 en Render; anotar en el informe qué hace Render mientras despierta.
+- [x] Plan §12 pasos 13 a 15 y 17 en Render (confirmados por la persona).
 - [x] Toda HU y RN de la spec está cubierta.
-- [ ] Estados actualizados: spec, plan y tasks → `Implementado`.
+- [x] Estados actualizados: spec, plan y tasks → `Implementado`.
 
 **Commit:** `chore(deploy-render): verify feature (deploy-render T06)`
 
