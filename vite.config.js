@@ -1,12 +1,14 @@
+import process from 'node:process'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
-// `base` debe coincidir con el nombre del WAR (finanzas-personales-front.war → /finanzas-personales-front/).
-// En `npm run dev` también se sirve bajo esa ruta: http://localhost:5173/finanzas-personales-front/
+// `base` sale de BASE_PATH (en Render, `/`). Sin la variable debe coincidir con el nombre del WAR
+// (finanzas-personales-front.war → /finanzas-personales-front/), igual en `npm run dev`:
+// http://localhost:5173/finanzas-personales-front/
 export default defineConfig({
   plugins: [react()],
-  base: '/finanzas-personales-front/',
+  base: process.env.BASE_PATH || '/finanzas-personales-front/',
   // En desarrollo el API se pide por la misma URL del front (VITE_API_URL=/finanzas-personales/rest)
   // y Vite lo reenvía al backend. Así un túnel (cloudflared) solo necesita exponer el puerto 5173.
   server: {
