@@ -64,7 +64,7 @@ Recorridos en Edge sin interfaz (`playwright-core`, instalado fuera del reposito
 | C-10: tras rendirse y fuera del arranque | OK: errores en rojo con su mensaje habitual |
 | Pasos 3 a 10 repetidos después de T07 | OK |
 | Plan §12, pasos 13 a 15 y 17 (Render, 2026-12-07) | OK según la persona: build con Node 22 y todo lo esperado |
-| Comportamiento de Render mientras despierta | Sin anotar: no se registró si retiene la petición o responde 502/503. El código cubre ambos casos |
+| Comportamiento de Render mientras despierta | En producción, la persona ve el aviso azul con la barra de carga en cualquier página (CA-07). Sin anotar: no se registró si retiene la petición o responde 502/503. El código cubre ambos casos |
 
 ## 4. Trazabilidad final
 
