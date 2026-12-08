@@ -12,7 +12,7 @@
 ## Progreso
 
 - [x] T01 — Base configurable y versión de Node
-- [ ] T02 — Módulo de calentamiento y mensaje de arranque
+- [x] T02 — Módulo de calentamiento y mensaje de arranque
 - [ ] T03 — Hook `useServerWake` y recarga automática en `useFetch`
 - [ ] T04 — Aviso en login, registro y app
 - [ ] T05 — Documentación y memoria [P]

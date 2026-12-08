@@ -6,6 +6,8 @@
  */
 const UNEXPECTED = 'Ocurrió un error inesperado.';
 const NO_CONNECTION = 'No se pudo conectar con el servidor.';
+// La marca la pone api/serverWake en los fallos ocurridos mientras el backend despertaba.
+const SERVER_WAKING = 'El servidor todavía está arrancando. Intenta de nuevo en un momento.';
 
 // Texto por estado cuando la respuesta no trae `detail` (por ejemplo, el 401 de rutas protegidas).
 const STATUS_MESSAGES = {
@@ -28,6 +30,9 @@ function messageForStatus(status) {
 export function getErrorMessage(error) {
   if (error?.isAxiosError !== true) {
     return UNEXPECTED;
+  }
+  if (error.failedWhileWaking) {
+    return SERVER_WAKING;
   }
   if (!error.response) {
     return NO_CONNECTION;
