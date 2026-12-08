@@ -15,7 +15,7 @@
 - [x] T02 — Módulo de calentamiento y mensaje de arranque
 - [x] T03 — Hook `useServerWake` y recarga automática en `useFetch`
 - [x] T04 — Aviso en login, registro y app
-- [ ] T05 — Documentación y memoria [P]
+- [x] T05 — Documentación y memoria [P]
 - [ ] T06 — Verificación final
 
 ---

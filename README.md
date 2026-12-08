@@ -71,7 +71,7 @@ src/
 
 ## Getting started
 
-**Prerequisites:** Node.js 20.19+ or 22.12+ (required by Vite 8) and the [API](https://github.com/JhostinWiesner/finanzas-personales-api) running locally on port 8080.
+**Prerequisites:** Node.js 20.19+ or 22.12+ (required by Vite 8; [`.nvmrc`](.nvmrc) pins 22) and the [API](https://github.com/JhostinWiesner/finanzas-personales-api) running locally on port 8080.
 
 ```bash
 npm install
@@ -99,9 +99,47 @@ The API's development profile seeds these accounts. All use the password `passwo
 
 ## Deployment
 
-The app is served under the `/finanzas-personales-front/` base path (`base` in `vite.config.js` and `basename` in the router).
+The base path and the API URL are set at build time through environment variables. The Node version comes from [`.nvmrc`](.nvmrc).
 
-To deploy on a servlet container such as Tomcat:
+### Render (Static Site)
+
+| Setting | Value |
+|---------|-------|
+| Service type | Static Site, connected to the `main` branch with Auto-Deploy on |
+| Build command | `npm ci && npm run build` |
+| Publish directory | `dist` |
+| Redirects/Rewrites | Source `/*`, destination `/index.html`, action **Rewrite**, so client-side routes survive a page refresh |
+
+| Environment variable | Value | Purpose |
+|----------------------|-------|---------|
+| `BASE_PATH` | `/` | Serves the app from the site root |
+| `VITE_API_URL` | `https://<api>.onrender.com/finanzas-personales/rest` | Absolute URL of the API (overrides `.env.production`) |
+| `VITE_SERVER_WAKE` | `true` | Enables the cold start handling described below |
+
+Do not set `NODE_VERSION` in Render: it would take precedence over `.nvmrc`.
+
+Then, on the **API** web service, point these variables at the site:
+
+| Variable | Value |
+|----------|-------|
+| `CORS_ALLOWED_ORIGINS` | `https://<site>.onrender.com` (origin only, no path) |
+| `APP_WEB_URL` | `https://<site>.onrender.com/` |
+
+#### Cold starts
+
+On Render's free plan the API sleeps after 15 minutes without traffic and takes several minutes to wake up. With `VITE_SERVER_WAKE=true` the app pings the API as soon as it opens, tells the user the server is starting, retries for up to 6 minutes and reloads the data that failed in the meantime. Forms are never resubmitted automatically.
+
+To try it locally, call the API directly (bypassing the dev proxy) and stop and start it while the app is open. In PowerShell:
+
+```powershell
+$env:VITE_SERVER_WAKE='true'
+$env:VITE_API_URL='http://localhost:8080/finanzas-personales/rest'
+npm run dev
+```
+
+### Tomcat (WAR)
+
+Without `BASE_PATH` the app is served under `/finanzas-personales-front/`, which must match the WAR name.
 
 ```bash
 npm run build
